@@ -1,0 +1,31 @@
+import { notFound } from "next/navigation";
+import { WORK, neighbours, workBySlug } from "@/data/work";
+import { GuestnixCaseStudy } from "@/components/GuestnixCaseStudy";
+import { XitPlanCaseStudy } from "@/components/XitPlanCaseStudy";
+import { ProjectCaseStudy } from "@/components/ProjectCaseStudy";
+
+export function generateStaticParams() {
+  return [...WORK.map((w) => ({ slug: w.slug })), { slug: "musawwir-ai" }];
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const w = workBySlug(slug);
+  if (!w) return { title: "Project not found — Faizul Hassan" };
+  return {
+    title: `${w.title} — Faizul Hassan`,
+    description: w.summary,
+    openGraph: { title: `${w.title} — Faizul Hassan`, description: w.summary, images: [w.cover] },
+  };
+}
+
+export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const w = workBySlug(slug);
+  if (!w) notFound();
+  const { prev, next } = neighbours(w.slug);
+
+  if (w.slug === "guestnix") return <GuestnixCaseStudy prevProject={prev} nextProject={next} />;
+  if (w.slug === "xitplan") return <XitPlanCaseStudy prevProject={prev} nextProject={next} />;
+  return <ProjectCaseStudy work={w} prev={prev} next={next} />;
+}

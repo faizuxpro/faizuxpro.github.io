@@ -1,0 +1,36 @@
+<svg class="bot-svg" xmlns="http://www.w3.org/2000/svg" viewBox="5 10 190 190" data-expression="idle" data-bot="reservations" data-detail="full" role="img" aria-labelledby="blu-title"><title id="blu-title">Reservations, Ready</title>
+<!-- Idle artwork from the Guestnix app's agents/crew/motion-art.ts. -->
+<style>
+.body-flat{opacity:0}.body-material{opacity:1}
+.eye-lids{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){[data-expression="idle"] .eye-lids { animation:crew-blink 4.9s var(--blink-delay,0s) infinite; }}
+@keyframes crew-blink { 0%,59%,64%,100%{transform:scaleY(1)} 61.5%{transform:scaleY(.08)} }
+</style>
+        <defs>
+          <radialGradient id="blu-body" cx=".34" cy=".2" r=".88" fx=".32" fy=".14"><stop stop-color="#A3D6FF"/><stop offset=".65" stop-color="#45A2FF"/><stop offset="1" stop-color="#1F7AE0"/></radialGradient>
+          <linearGradient id="blu-rim" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#fff" stop-opacity=".4"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#161b22" stop-opacity=".08"/></linearGradient>
+          <linearGradient id="blu-recess" x1="0" y1="0" x2=".18" y2="1"><stop stop-color="#1F7AE0" stop-opacity=".22"/><stop offset=".28" stop-color="#7BC0FF" stop-opacity=".5"/><stop offset="1" stop-color="#A3D6FF" stop-opacity=".85"/></linearGradient>
+          <linearGradient id="blu-eye" x1="0" y1="0" x2=".35" y2="1"><stop stop-color="#272A30"/><stop offset="1" stop-color="#14171D"/></linearGradient>
+          <clipPath id="blu-body-clip"><path class="body-path body-clip-path" d="M62 32H138C159 32 171 46 171 68V139C171 161 158 174 137 174H63C42 174 29 161 29 139V68C29 46 41 32 62 32Z"/></clipPath>
+        </defs>
+        <g class="shell"><g class="pose"><g class="state-body">
+          <g class="body-deform">
+            <path class="body-path body-flat" d="M62 32H138C159 32 171 46 171 68V139C171 161 158 174 137 174H63C42 174 29 161 29 139V68C29 46 41 32 62 32Z" fill="#45A2FF"/>
+            <path class="body-path body-material" d="M62 32H138C159 32 171 46 171 68V139C171 161 158 174 137 174H63C42 174 29 161 29 139V68C29 46 41 32 62 32Z" fill="url(#blu-body)"/>
+          </g>
+          <g class="body-interior" clip-path="url(#blu-body-clip)">
+            
+            <g class="face-unit"><g transform="translate(0 0)">
+              <path d="M55 98C55 85 66 79 79 83L94 87Q100 89 106 87L121 83C134 79 145 85 145 98V117C145 133 129 140 100 140C71 140 55 133 55 117Z" fill="#7BC0FF" opacity="0.9"/>
+              <path class="material-detail" d="M55 98C55 85 66 79 79 83L94 87Q100 89 106 87L121 83C134 79 145 85 145 98V117C145 133 129 140 100 140C71 140 55 133 55 117Z" fill="url(#blu-recess)"/>
+              <path class="material-detail" d="M60 124C66 135 82 140 100 140C118 140 134 135 140 124" stroke="#A3D6FF" stroke-width="1.6" fill="none" opacity=".62"/>
+              <g class="gaze"><g class="eye-lids"><g class="state-eye-0"><clipPath id="blu-sclera-0"><rect x="68.30" y="88.72" width="29.40" height="30.56" rx="14.70"/></clipPath><clipPath id="blu-lid-0"><path d="M64.30 86.72L101.70 86.72V121.28H64.30Z"/></clipPath><clipPath id="blu-pupil-bounds-0"><rect x="71.50" y="91.92" width="23.00" height="24.16" rx="11.50"/></clipPath><g clip-path="url(#blu-lid-0)"><rect x="68.30" y="88.72" width="29.40" height="30.56" rx="14.70" fill="#FFFDFA"/><g clip-path="url(#blu-pupil-bounds-0)"><g class="pupil" data-cx="83" data-cy="104"><g class="pupil-anim"><rect x="73.88" y="94.54" width="18.24" height="18.92" rx="9.12" fill="url(#blu-eye)"/><circle cx="79.72" cy="99.84" r="2.4" fill="#FFFDFA" fill-opacity=".68"/></g></g></g></g></g><g class="state-eye-1"><clipPath id="blu-sclera-1"><rect x="102.30" y="88.72" width="29.40" height="30.56" rx="14.70"/></clipPath><clipPath id="blu-lid-1"><path d="M98.30 86.72L135.70 86.72V121.28H98.30Z"/></clipPath><clipPath id="blu-pupil-bounds-1"><rect x="105.50" y="91.92" width="23.00" height="24.16" rx="11.50"/></clipPath><g clip-path="url(#blu-lid-1)"><rect x="102.30" y="88.72" width="29.40" height="30.56" rx="14.70" fill="#FFFDFA"/><g clip-path="url(#blu-pupil-bounds-1)"><g class="pupil" data-cx="117" data-cy="104"><g class="pupil-anim"><rect x="107.88" y="94.54" width="18.24" height="18.92" rx="9.12" fill="url(#blu-eye)"/><circle cx="113.72" cy="99.84" r="2.4" fill="#FFFDFA" fill-opacity=".68"/></g></g></g></g></g></g></g>
+            </g></g>
+            <g class="role-inlay" fill="#1F7AE0" stroke="#1F7AE0" stroke-width="0" opacity=".64"><rect x="64" y="44" width="9" height="20" rx="4.5"/><rect x="127" y="44" width="9" height="20" rx="4.5"/><path d="M46 74H154" fill="none" stroke-width="2.5" stroke-linecap="round"/><g class="status-seam"><rect x="70" y="148" width="13" height="10" rx="3"/><rect x="94" y="148" width="13" height="10" rx="3"/><rect x="118" y="148" width="13" height="10" rx="3"/></g></g>
+            
+          </g>
+          <g class="body-rim-group">
+            <path class="body-path material-detail" d="M62 32H138C159 32 171 46 171 68V139C171 161 158 174 137 174H63C42 174 29 161 29 139V68C29 46 41 32 62 32Z" fill="none" stroke="url(#blu-rim)" stroke-width="1.5"/>
+          </g>
+        </g></g></g>
+      </svg>

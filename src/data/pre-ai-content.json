@@ -1,0 +1,1029 @@
+{
+  "portfolios": [
+    {
+      "id": "1019",
+      "slug": "xitplan",
+      "wpSlug": "xitplan-fintech-mobile-app",
+      "title": "XitPlan - Make financial goals a reality with a new accountability app!",
+      "date": "2022-08-03",
+      "accentBg": "#FFFFFF",
+      "thumbnail": {
+        "src": "/images/wp/xitplan/Frame-9.png",
+        "alt": "Frame 9"
+      },
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<p style=\"text-align: center;\">This is a scaled-down &amp; altered version of a real project with some features and screens omitted.The purpose is to show my process without breaching NDA (expired)</p>"
+        },
+        {
+          "type": "heading",
+          "text": "Project Overview"
+        },
+        {
+          "type": "html",
+          "html": "<h5 style=\"color: #a9a8a8; text-align: center;\">Challenge</h5>\n<h2 style=\"text-align: center;\"><strong>HMW design an experience that creates a sense of community and support around <span style=\"background-color: #d0e7ff;\">financial goals</span>; Making it <span style=\"background-color: #d0e7ff;\">effective</span>, fun, and rewarding?</strong></h2>\n<p style=\"text-align: center;\">Most people have some sort of financial goal that they want to achieve, whether it’s buying a house, saving for retirement, or taking a dream vacation. However, these goals often seem out of reach because people don’t know where to start or they lack the discipline to follow through.</p>\n<p style=\"text-align: center;\">Whenever New Year’s rolls around, people usually set new financial goals for themselves. Even if they have the best intentions and know that setting and tracking financial goals is the first step to taking control of their money and achieving financial freedom, most of them will give up on their goals after a few months.</p>\n\n\n<hr />"
+        },
+        {
+          "type": "html",
+          "html": "<h5 style=\"color: #a9a8a8; text-align: center;\">Solution</h5>\n<h2 style=\"text-align: center;\"><strong>Users are <span style=\"background-color: #d0e7ff;\">95%</span> more likely to <span style=\"background-color: #d0e7ff;\">Achieve</span> their financial goals with XitPlan</strong></h2>\n<p style=\"text-align: center;\"><span data-offset-key=\"37aan-88-0\">X</span><span data-offset-key=\"37aan-89-0\">it</span><span data-offset-key=\"37aan-90-0\">Plan</span><span data-offset-key=\"37aan-91-0\"> ( </span><strong>Xit- Pronounce,  Exit ( /</strong><strong>ˈɛ</strong><strong>ks</strong><strong>ɪ</strong><strong>t,</strong><strong>ˈɛɡ</strong><strong>z</strong><strong>ɪ</strong><strong>t/ ) </strong><span data-offset-key=\"37aan-91-0\">is an app </span><span data-offset-key=\"37aan-96-0\">to</span><span data-offset-key=\"37aan-97-0\"> help</span><span data-offset-key=\"37aan-98-0\"> people</span><span data-offset-key=\"37aan-99-0\"> achieve</span><span data-offset-key=\"37aan-100-0\"> their</span><span data-offset-key=\"37aan-101-0\"> financial</span><span data-offset-key=\"37aan-102-0\"> goals</span><span data-offset-key=\"37aan-103-0\"> and</span><span data-offset-key=\"37aan-104-0\"> exit</span><span data-offset-key=\"37aan-105-0\"> happily</span><span data-offset-key=\"37aan-106-0\">.</span><span data-offset-key=\"37aan-107-0\"> With</span><span data-offset-key=\"37aan-108-0\"> its</span><span data-offset-key=\"37aan-109-0\"> partner's</span><span data-offset-key=\"37aan-110-0\"> Accountability</span><span data-offset-key=\"37aan-111-0\">,</span><span data-offset-key=\"37aan-112-0\"> Gam</span><span data-offset-key=\"37aan-113-0\">ification</span><span data-offset-key=\"37aan-114-0\">,</span><span data-offset-key=\"37aan-115-0\"> S</span><span data-offset-key=\"37aan-117-0\">ocial</span><span data-offset-key=\"37aan-118-0\">ization,</span><span data-offset-key=\"37aan-119-0\"> and</span><span data-offset-key=\"37aan-120-0\"> other</span><span data-offset-key=\"37aan-121-0\"> finance features</span><span data-offset-key=\"37aan-122-0\">,</span><span data-offset-key=\"37aan-123-0\"> people</span><span data-offset-key=\"37aan-124-0\"> can</span><span data-offset-key=\"37aan-125-0\"> manage</span><span data-offset-key=\"37aan-126-0\"> their</span><span data-offset-key=\"37aan-127-0\"> finances</span><span data-offset-key=\"37aan-128-0\"> and</span><span data-offset-key=\"37aan-129-0\"> reach their goals</span><span data-offset-key=\"37aan-131-0\"> while</span><span data-offset-key=\"37aan-132-0\"> getting</span><span data-offset-key=\"37aan-133-0\"> personalized</span><span data-offset-key=\"37aan-134-0\"> recommendations</span><span data-offset-key=\"37aan-135-0\"> based</span><span data-offset-key=\"37aan-136-0\"> on</span><span data-offset-key=\"37aan-137-0\"> their</span><span data-offset-key=\"37aan-138-0\"> spending</span><span data-offset-key=\"37aan-139-0\"> habits</span><span data-offset-key=\"37aan-140-0\">,</span><span data-offset-key=\"37aan-141-0\"> income</span><span data-offset-key=\"37aan-142-0\">,</span><span data-offset-key=\"37aan-143-0\"> and</span><span data-offset-key=\"37aan-144-0\"> goals</span><span data-offset-key=\"37aan-145-0\">.</span><span data-offset-key=\"37aan-146-0\"> People</span><span data-offset-key=\"37aan-147-0\"> can</span><span data-offset-key=\"37aan-148-0\"> also</span><span data-offset-key=\"37aan-149-0\"> use</span><span data-offset-key=\"37aan-150-0\"> it</span><span data-offset-key=\"37aan-151-0\"> to</span><span data-offset-key=\"37aan-152-0\"> track</span><span data-offset-key=\"37aan-153-0\"> their</span><span data-offset-key=\"37aan-154-0\"> progress</span><span data-offset-key=\"37aan-155-0\"> and</span><span data-offset-key=\"37aan-156-0\"> see</span><span data-offset-key=\"37aan-157-0\"> where</span><span data-offset-key=\"37aan-158-0\"> they</span><span data-offset-key=\"37aan-159-0\"> can</span><span data-offset-key=\"37aan-160-0\"> improve</span><span data-offset-key=\"37aan-161-0\">.</span></p>"
+        },
+        {
+          "type": "iconboxes",
+          "items": [
+            {
+              "heading": "Accountibility",
+              "description": "The app allows users to connect with friends and family to create an accountability network. This network provides support and encouragement to help users stay on track with their financial goals."
+            },
+            {
+              "heading": "Gamification",
+              "description": "The app features a XP point system that encourages users to stay active and complete goals on time. The points can be used to unlock new features and win coupons & prizes."
+            },
+            {
+              "heading": "Recommendations",
+              "description": "The app provides personalized recommendations based on users' financial goals. The recommendations are tailored to help users save money and make better financial decisions, and reach their goals faster."
+            },
+            {
+              "heading": "All in one Finances",
+              "description": "The app provides users with all the tools they need to manage their finances and achieve their financial goals. The tools include a budgeting tool, a bill pay tool, and the ability to connect bank accounts and check balances and transactions."
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "url": "https://bit.ly/3QbWi3p",
+          "label": "Check Out Prototype"
+        },
+        {
+          "type": "heading",
+          "text": "User Experience Research"
+        },
+        {
+          "type": "html",
+          "html": "<h5 style=\"color: #a9a8a8; text-align: center;\">Secondary Research</h5>\n<h2 style=\"text-align: center;\"><strong>Taking Help from the Existing Data</strong></h2>\n<p style=\"text-align: center;\">Google and other Fintech websites &amp; forums, social media groups, and informal talks with potential users.</p>"
+        },
+        {
+          "type": "gallery",
+          "images": [
+            {
+              "src": "/images/wp/xitplan/q5pEq-marketing-strategies-app-and-mobile-finance-app-reactivation-downloa.jpg",
+              "alt": "q5pEq-marketing-strategies-app-and-mobile-finance-app-reactivation-downloa"
+            },
+            {
+              "src": "/images/wp/xitplan/AXIjx-consumer-insights-consumer-trends-personalized-financial-help-data-d.jpg",
+              "alt": "AXIjx-consumer-insights-consumer-trends-personalized-financial-help-data-d"
+            },
+            {
+              "src": "/images/wp/xitplan/N7Gk5-consumer-insights-consumer-trends-mobile-searches-for-financial-plan.jpg",
+              "alt": "N7Gk5-consumer-insights-consumer-trends-mobile-searches-for-financial-plan"
+            },
+            {
+              "src": "/images/wp/xitplan/Oyltd-consumer-insights-consumer-trends-financial-digital-features-prefere.jpg",
+              "alt": "Oyltd-consumer-insights-consumer-trends-financial-digital-features-prefere"
+            },
+            {
+              "src": "/images/wp/xitplan/PAOtH-marketing-strategies-app-and-mobile-finance-app-preferences-data-dow.jpg",
+              "alt": "PAOtH-marketing-strategies-app-and-mobile-finance-app-preferences-data-dow"
+            },
+            {
+              "src": "/images/wp/xitplan/BZZI8-marketing-strategies-app-and-mobile-finance-app-usage-statistics-dow.jpg",
+              "alt": "BZZI8-marketing-strategies-app-and-mobile-finance-app-usage-statistics-dow"
+            },
+            {
+              "src": "/images/wp/xitplan/rE7De-marketing-strategies-app-and-mobile-average-number-of-finance-apps-o-2.jpg",
+              "alt": "rE7De-marketing-strategies-app-and-mobile-average-number-of-finance-apps-o (2)"
+            },
+            {
+              "src": "/images/wp/xitplan/GBqnp-marketing-strategies-app-and-mobile-finance-app-user-statistics-down-1.jpg",
+              "alt": "GBqnp-marketing-strategies-app-and-mobile-finance-app-user-statistics-down (1)"
+            },
+            {
+              "src": "/images/wp/xitplan/uluzu-marketing-strategies-app-and-mobile-finance-app-usage-statistics-by-.jpg",
+              "alt": "uluzu-marketing-strategies-app-and-mobile-finance-app-usage-statistics-by-"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "/images/wp/xitplan/img.png",
+          "alt": "img"
+        },
+        {
+          "type": "html",
+          "html": "<h5 style=\"color: #a9a8a8;\">Insights</h5>\n<h3><strong>These Secondary research findings suggest that:</strong></h3>\n<ul style=\"font-weight: 400;\">\n \t<li>There is a clear preference among smartphone users for using apps over mobile sites when it comes to managing their finances. Therefore, I will probably go for the <b><strong>“Mobile First Approach”.</strong></b></li>\n</ul>\n<ul style=\"font-weight: 400;\">\n \t<li>A significant number of users are abandoning finance apps when they are no longer needed or useful, indicating that there is a need for <b><strong>better design and more user-friendly features.</strong></b></li>\n</ul>\n<ul style=\"font-weight: 400;\">\n \t<li>There is a <b><strong>strong demand</strong></b> for additional digital features among financial consumers, and they are willing to use apps that offer these features.</li>\n</ul>\n<ul style=\"font-weight: 400;\">\n \t<li>Mobile searches for <b><strong>financial planning and management</strong></b> have grown significantly in recent years, indicating a growing interest in these topics.</li>\n</ul>\n<ul style=\"font-weight: 400;\">\n \t<li><b><strong>Personalization </strong></b>is also a key factor in keeping users engaged with finance apps.</li>\n</ul>"
+        },
+        {
+          "type": "html",
+          "html": "<h5 style=\"color: #a9a8a8; text-align: center;\">User Persona + Empathy Map</h5>\n<h2 style=\"text-align: center;\"><strong>Getting into the Minds of User/ Personas &amp; Empathy Mapping</strong></h2>\n<p style=\"text-align: center;\">I decided that we needed personas when I realized that we were designing for a very broad audience. I didn't want to design for everyone, but I also didn't want to design for no one. Personas helped me focus my design on a specific group of users.</p>\n<p style=\"text-align: center;\">I developed our personas through user research and interviews with stakeholders. I gathered information about their demographics, goals, motivations, and pain points. I also asked them about their financial habits and how they currently manage their money.</p>\n<p style=\"text-align: center;\">I presented the information about our personas in a few different ways. I created one-page \"profiles\" for each persona that included all of their information. I also created a persona matrix that listed all of the persona's information in one place. I used this matrix to help me compare and contrast the personas.</p>\n<p style=\"text-align: center;\">The personas affected my design in a few different ways. First, they helped me decide which features to include in the app. Second, they helped me determine the tone and voice of the app. And third, they helped me design the user interface and user experience.</p>\n<p style=\"text-align: center;\">I reflected back on my personas at different points throughout the design process. I used them to help me make decisions about features, design, and messaging.</p>\n\n<div class=\"\" style=\"text-align: center;\" data-block=\"true\" data-editor=\"bb3dh\" data-offset-key=\"dqm7r-0-0\"></div>"
+        },
+        {
+          "type": "image",
+          "src": "/images/wp/xitplan/personas.png",
+          "alt": "personas"
+        },
+        {
+          "type": "button",
+          "url": "https://bit.ly/3TIaGDC",
+          "label": "See All Persona & Empathy Map"
+        },
+        {
+          "type": "html",
+          "html": "<h5 style=\"color: #a9a8a8; text-align: left;\">Literature Review</h5>\n<h2 style=\"text-align: left;\"><strong>Cognitive Principles That Come into play</strong></h2>\n<div class=\"\" style=\"text-align: left;\" data-block=\"true\" data-editor=\"bb3dh\" data-offset-key=\"dqm7r-0-0\">\n<ul>\n \t<li>Accountability</li>\n \t<li>Self Control</li>\n \t<li>Anchoring bias</li>\n \t<li>Gamification</li>\n \t<li>The Hook Model</li>\n \t<li>Nudge theory</li>\n \t<li>Personalization</li>\n \t<li>Social Proof</li>\n \t<li>Framing Effect</li>\n</ul>\n</div>\n<h4 style=\"text-align: left;\" data-block=\"true\" data-editor=\"bb3dh\" data-offset-key=\"8eup1-0-0\"></h4>"
+        },
+        {
+          "type": "button",
+          "url": "https://bit.ly/3TIaGDC",
+          "label": "See Full Report for Details"
+        },
+        {
+          "type": "image",
+          "src": "/images/wp/xitplan/Hook-Model.png",
+          "alt": "Hook Model"
+        },
+        {
+          "type": "heading",
+          "text": "UX Design"
+        },
+        {
+          "type": "html",
+          "html": "<h5 style=\"color: #a9a8a8; text-align: center;\">User Journey</h5>\n<h2 style=\"text-align: center;\"><strong>Journey Mapping to Achieve Financial Goals</strong></h2>\n<p style=\"text-align: center;\"><span data-offset-key=\"1qe8b-191-0\">User</span><span data-offset-key=\"1qe8b-192-0\"> journey</span><span data-offset-key=\"1qe8b-193-0\"> mapping</span><span data-offset-key=\"1qe8b-194-0\"> is</span><span data-offset-key=\"1qe8b-195-0\"> a</span><span data-offset-key=\"1qe8b-196-0\"> helpful</span><span data-offset-key=\"1qe8b-197-0\"> way</span><span data-offset-key=\"1qe8b-198-0\"> to</span><span data-offset-key=\"1qe8b-199-0\"> understand</span><span data-offset-key=\"1qe8b-200-0\"> how</span><span data-offset-key=\"1qe8b-201-0\"> people</span><span data-offset-key=\"1qe8b-202-0\"> use</span><span data-offset-key=\"1qe8b-203-0\"> a</span><span data-offset-key=\"1qe8b-204-0\"> certain</span><span data-offset-key=\"1qe8b-205-0\"> app</span><span data-offset-key=\"1qe8b-206-0\"> or</span><span data-offset-key=\"1qe8b-207-0\"> product</span><span data-offset-key=\"1qe8b-208-0\"> to</span><span data-offset-key=\"1qe8b-209-0\"> achieve</span><span data-offset-key=\"1qe8b-210-0\"> their</span><span data-offset-key=\"1qe8b-211-0\"> goals</span><span data-offset-key=\"1qe8b-212-0\">.</span><span data-offset-key=\"1qe8b-213-0\"> In</span><span data-offset-key=\"1qe8b-214-0\"> this</span><span data-offset-key=\"1qe8b-215-0\"> case</span><span data-offset-key=\"1qe8b-216-0\">,</span><span data-offset-key=\"1qe8b-217-0\"> X</span><span data-offset-key=\"1qe8b-218-0\">it</span><span data-offset-key=\"1qe8b-219-0\">Plan</span><span data-offset-key=\"1qe8b-220-0\"> was</span><span data-offset-key=\"1qe8b-221-0\"> mapped</span><span data-offset-key=\"1qe8b-222-0\"> out</span><span data-offset-key=\"1qe8b-223-0\"> in</span><span data-offset-key=\"1qe8b-224-0\"> order</span><span data-offset-key=\"1qe8b-225-0\"> to</span><span data-offset-key=\"1qe8b-226-0\"> understand</span><span data-offset-key=\"1qe8b-227-0\"> how</span><span data-offset-key=\"1qe8b-228-0\"> people</span><span data-offset-key=\"1qe8b-229-0\"> use</span><span data-offset-key=\"1qe8b-230-0\"> the</span><span data-offset-key=\"1qe8b-231-0\"> app</span><span data-offset-key=\"1qe8b-232-0\"> to</span><span data-offset-key=\"1qe8b-233-0\"> reach</span><span data-offset-key=\"1qe8b-234-0\"> their</span><span data-offset-key=\"1qe8b-235-0\"> financial</span><span data-offset-key=\"1qe8b-236-0\"> goals</span><span data-offset-key=\"1qe8b-237-0\">.</span><span data-offset-key=\"1qe8b-238-0\"> The</span><span data-offset-key=\"1qe8b-239-0\"> most</span><span data-offset-key=\"1qe8b-240-0\"> important</span><span data-offset-key=\"1qe8b-241-0\"> goal</span><span data-offset-key=\"1qe8b-242-0\"> was</span><span data-offset-key=\"1qe8b-243-0\"> to</span><span data-offset-key=\"1qe8b-244-0\"> help</span><span data-offset-key=\"1qe8b-245-0\"> people</span><span data-offset-key=\"1qe8b-246-0\"> exit</span><span data-offset-key=\"1qe8b-247-0\"> their</span><span data-offset-key=\"1qe8b-248-0\"> current</span><span data-offset-key=\"1qe8b-249-0\"> financial</span><span data-offset-key=\"1qe8b-250-0\"> situation</span><span data-offset-key=\"1qe8b-251-0\"> and</span><span data-offset-key=\"1qe8b-252-0\"> reach</span><span data-offset-key=\"1qe8b-253-0\"> their</span><span data-offset-key=\"1qe8b-254-0\"> goals</span><span data-offset-key=\"1qe8b-255-0\">.</span><span data-offset-key=\"1qe8b-256-0\"> The</span><span data-offset-key=\"1qe8b-257-0\"> steps</span><span data-offset-key=\"1qe8b-258-0\"> of</span><span data-offset-key=\"1qe8b-259-0\"> the</span><span data-offset-key=\"1qe8b-260-0\"> user</span><span data-offset-key=\"1qe8b-261-0\"> journey</span><span data-offset-key=\"1qe8b-262-0\"> were</span><span data-offset-key=\"1qe8b-263-0\"> determined</span><span data-offset-key=\"1qe8b-264-0\"> by</span><span data-offset-key=\"1qe8b-265-0\"> looking</span><span data-offset-key=\"1qe8b-266-0\"> at</span><span data-offset-key=\"1qe8b-267-0\"> how</span><span data-offset-key=\"1qe8b-268-0\"> people</span><span data-offset-key=\"1qe8b-269-0\"> use</span><span data-offset-key=\"1qe8b-270-0\"> the</span><span data-offset-key=\"1qe8b-271-0\"> app</span><span data-offset-key=\"1qe8b-272-0\"> and</span><span data-offset-key=\"1qe8b-273-0\"> what</span><span data-offset-key=\"1qe8b-274-0\"> features</span><span data-offset-key=\"1qe8b-275-0\"> they</span><span data-offset-key=\"1qe8b-276-0\"> use</span><span data-offset-key=\"1qe8b-277-0\"> the</span><span data-offset-key=\"1qe8b-278-0\"> most</span><span data-offset-key=\"1qe8b-279-0\">.</span><span data-offset-key=\"1qe8b-280-0\"> Additionally</span><span data-offset-key=\"1qe8b-281-0\">,</span><span data-offset-key=\"1qe8b-282-0\"> interaction</span><span data-offset-key=\"1qe8b-283-0\"> with</span><span data-offset-key=\"1qe8b-284-0\"> the</span><span data-offset-key=\"1qe8b-285-0\"> app</span><span data-offset-key=\"1qe8b-286-0\"> and</span><span data-offset-key=\"1qe8b-287-0\"> people</span><span data-offset-key=\"1qe8b-288-0\">'s</span><span data-offset-key=\"1qe8b-289-0\"> goals</span><span data-offset-key=\"1qe8b-290-0\"> were</span><span data-offset-key=\"1qe8b-291-0\"> also</span><span data-offset-key=\"1qe8b-292-0\"> taken</span><span data-offset-key=\"1qe8b-293-0\"> into</span><span data-offset-key=\"1qe8b-294-0\"> consideration</span><span data-offset-key=\"1qe8b-295-0\">.</span></p>"
+        },
+        {
+          "type": "image",
+          "src": "/images/wp/xitplan/UserFlow.png",
+          "alt": "UserFlow"
+        },
+        {
+          "type": "html",
+          "html": "<h5 style=\"color: #a9a8a8; text-align: center;\">Prioritization</h5>\n<h3 style=\"text-align: center;\"><strong>Mind Mapping the Functionality Priority</strong></h3>\n<p style=\"text-align: center;\"><span data-offset-key=\"3bkfu-59-0\">I</span><span data-offset-key=\"3bkfu-60-0\"> decided</span><span data-offset-key=\"3bkfu-61-0\"> to</span><span data-offset-key=\"3bkfu-62-0\"> talk</span><span data-offset-key=\"3bkfu-63-0\"> to</span><span data-offset-key=\"3bkfu-64-0\"> the</span><span data-offset-key=\"3bkfu-65-0\"> client</span><span data-offset-key=\"3bkfu-66-0\"> and</span><span data-offset-key=\"3bkfu-67-0\"> create</span><span data-offset-key=\"3bkfu-68-0\"> a</span><span data-offset-key=\"3bkfu-69-0\"> priorit</span><span data-offset-key=\"3bkfu-70-0\">ization</span><span data-offset-key=\"3bkfu-71-0\"> matrix</span><span data-offset-key=\"3bkfu-72-0\"> of</span><span data-offset-key=\"3bkfu-73-0\"> app</span><span data-offset-key=\"3bkfu-74-0\"> functionality</span><span data-offset-key=\"3bkfu-75-0\"> in</span><span data-offset-key=\"3bkfu-76-0\"> order</span><span data-offset-key=\"3bkfu-77-0\"> to</span><span data-offset-key=\"3bkfu-78-0\"> help</span><span data-offset-key=\"3bkfu-79-0\"> them</span><span data-offset-key=\"3bkfu-80-0\"> understand</span><span data-offset-key=\"3bkfu-81-0\"> the</span><span data-offset-key=\"3bkfu-82-0\"> importance</span><span data-offset-key=\"3bkfu-83-0\"> of</span><span data-offset-key=\"3bkfu-84-0\"> starting</span><span data-offset-key=\"3bkfu-85-0\"> simple</span><span data-offset-key=\"3bkfu-86-0\"> and</span><span data-offset-key=\"3bkfu-87-0\"> testing</span><span data-offset-key=\"3bkfu-88-0\"> with</span><span data-offset-key=\"3bkfu-89-0\"> users</span><span data-offset-key=\"3bkfu-90-0\">.</span><span data-offset-key=\"3bkfu-91-0\"> By</span><span data-offset-key=\"3bkfu-92-0\"> doing</span><span data-offset-key=\"3bkfu-93-0\"> so</span><span data-offset-key=\"3bkfu-94-0\">,</span><span data-offset-key=\"3bkfu-95-0\"> we</span><span data-offset-key=\"3bkfu-96-0\"> were</span><span data-offset-key=\"3bkfu-97-0\"> able</span><span data-offset-key=\"3bkfu-98-0\"> to</span><span data-offset-key=\"3bkfu-99-0\"> identify</span><span data-offset-key=\"3bkfu-100-0\"> the</span><span data-offset-key=\"3bkfu-101-0\"> most</span><span data-offset-key=\"3bkfu-102-0\"> important</span><span data-offset-key=\"3bkfu-103-0\"> features</span><span data-offset-key=\"3bkfu-104-0\"> that</span><span data-offset-key=\"3bkfu-105-0\"> needed</span><span data-offset-key=\"3bkfu-106-0\"> to</span><span data-offset-key=\"3bkfu-107-0\"> be</span><span data-offset-key=\"3bkfu-108-0\"> included</span><span data-offset-key=\"3bkfu-109-0\"> in</span><span data-offset-key=\"3bkfu-110-0\"> the</span><span data-offset-key=\"3bkfu-111-0\"> app</span><span data-offset-key=\"3bkfu-112-0\"> and</span><span data-offset-key=\"3bkfu-113-0\"> prioritize</span><span data-offset-key=\"3bkfu-114-0\"> them</span><span data-offset-key=\"3bkfu-115-0\"> accordingly</span><span data-offset-key=\"3bkfu-116-0\">.</span><span data-offset-key=\"3bkfu-117-0\"> This</span><span data-offset-key=\"3bkfu-118-0\"> helped</span><span data-offset-key=\"3bkfu-119-0\"> the</span><span data-offset-key=\"3bkfu-120-0\"> client</span><span data-offset-key=\"3bkfu-121-0\"> understand</span><span data-offset-key=\"3bkfu-122-0\"> that</span><span data-offset-key=\"3bkfu-123-0\"> not</span><span data-offset-key=\"3bkfu-124-0\"> every</span><span data-offset-key=\"3bkfu-125-0\"> feature</span><span data-offset-key=\"3bkfu-126-0\"> they</span><span data-offset-key=\"3bkfu-127-0\"> wanted</span><span data-offset-key=\"3bkfu-128-0\"> could</span><span data-offset-key=\"3bkfu-129-0\"> be</span><span data-offset-key=\"3bkfu-130-0\"> included</span><span data-offset-key=\"3bkfu-131-0\"> right</span><span data-offset-key=\"3bkfu-132-0\"> away</span><span data-offset-key=\"3bkfu-133-0\">,</span><span data-offset-key=\"3bkfu-134-0\"> but</span><span data-offset-key=\"3bkfu-135-0\"> that</span><span data-offset-key=\"3bkfu-136-0\"> the</span><span data-offset-key=\"3bkfu-137-0\"> most</span><span data-offset-key=\"3bkfu-138-0\"> important</span><span data-offset-key=\"3bkfu-139-0\"> ones</span><span data-offset-key=\"3bkfu-140-0\"> should</span><span data-offset-key=\"3bkfu-141-0\"> be</span><span data-offset-key=\"3bkfu-142-0\"> given</span><span data-offset-key=\"3bkfu-143-0\"> priority</span><span data-offset-key=\"3bkfu-144-0\">.</span></p>"
+        },
+        {
+          "type": "image",
+          "src": "/images/wp/xitplan/Xit-Functionality.png",
+          "alt": "Xit Functionality"
+        },
+        {
+          "type": "html",
+          "html": "<h5 style=\"color: #a9a8a8; text-align: center;\">Information Architecture</h5>\n<h2 style=\"text-align: center;\"><strong>Mapped the App Content Taxonomy</strong></h2>\n<div class=\"\" style=\"text-align: left;\" data-block=\"true\" data-editor=\"bb3dh\" data-offset-key=\"dqm7r-0-0\">\n<p style=\"text-align: center;\"><span data-offset-key=\"3ns6r-205-0\">The</span><span data-offset-key=\"3ns6r-206-0\"> main</span><span data-offset-key=\"3ns6r-207-0\"> purpose</span><span data-offset-key=\"3ns6r-208-0\"> of</span><span data-offset-key=\"3ns6r-209-0\"> this</span><span data-offset-key=\"3ns6r-210-0\"> was</span><span data-offset-key=\"3ns6r-211-0\"> to</span><span data-offset-key=\"3ns6r-212-0\"> help</span><span data-offset-key=\"3ns6r-213-0\"> the</span><span data-offset-key=\"3ns6r-214-0\"> app</span><span data-offset-key=\"3ns6r-215-0\"> have</span><span data-offset-key=\"3ns6r-216-0\"> a</span><span data-offset-key=\"3ns6r-217-0\"> more</span><span data-offset-key=\"3ns6r-218-0\"> intuitive</span><span data-offset-key=\"3ns6r-219-0\"> navigation</span><span data-offset-key=\"3ns6r-220-0\"> structure</span><span data-offset-key=\"3ns6r-221-0\">.</span><span data-offset-key=\"3ns6r-222-0\"> The</span><span data-offset-key=\"3ns6r-223-0\"> app</span><span data-offset-key=\"3ns6r-224-0\"> had</span><span data-offset-key=\"3ns6r-225-0\"> a</span><span data-offset-key=\"3ns6r-226-0\"> lot</span><span data-offset-key=\"3ns6r-227-0\"> of</span><span data-offset-key=\"3ns6r-228-0\"> features</span><span data-offset-key=\"3ns6r-229-0\">,</span><span data-offset-key=\"3ns6r-230-0\"> and</span><span data-offset-key=\"3ns6r-231-0\"> it</span><span data-offset-key=\"3ns6r-232-0\"> wasn</span><span data-offset-key=\"3ns6r-233-0\">'t</span><span data-offset-key=\"3ns6r-234-0\"> always</span><span data-offset-key=\"3ns6r-235-0\"> clear</span><span data-offset-key=\"3ns6r-236-0\"> where</span><span data-offset-key=\"3ns6r-237-0\"> to</span><span data-offset-key=\"3ns6r-238-0\"> find</span><span data-offset-key=\"3ns6r-239-0\"> them</span><span data-offset-key=\"3ns6r-240-0\">.</span><span data-offset-key=\"3ns6r-241-0\"> I</span><span data-offset-key=\"3ns6r-242-0\"> used</span><span data-offset-key=\"3ns6r-243-0\"> a</span><span data-offset-key=\"3ns6r-244-0\"> closed</span><span data-offset-key=\"3ns6r-245-0\"> card</span><span data-offset-key=\"3ns6r-246-0\"> sorting</span><span data-offset-key=\"3ns6r-247-0\"> method</span><span data-offset-key=\"3ns6r-248-0\"> to</span><span data-offset-key=\"3ns6r-249-0\"> help</span><span data-offset-key=\"3ns6r-250-0\"> organize</span><span data-offset-key=\"3ns6r-251-0\"> the</span><span data-offset-key=\"3ns6r-252-0\"> information</span><span data-offset-key=\"3ns6r-253-0\">.</span> <span data-offset-key=\"3ns6r-256-0\">The</span><span data-offset-key=\"3ns6r-257-0\"> participants</span><span data-offset-key=\"3ns6r-258-0\"> grouped</span><span data-offset-key=\"3ns6r-259-0\"> the</span><span data-offset-key=\"3ns6r-260-0\"> information</span><span data-offset-key=\"3ns6r-261-0\"> in</span><span data-offset-key=\"3ns6r-262-0\"> a</span><span data-offset-key=\"3ns6r-263-0\"> way</span><span data-offset-key=\"3ns6r-264-0\"> that</span><span data-offset-key=\"3ns6r-265-0\"> made</span><span data-offset-key=\"3ns6r-266-0\"> sense</span><span data-offset-key=\"3ns6r-267-0\"> to</span><span data-offset-key=\"3ns6r-268-0\"> them</span><span data-offset-key=\"3ns6r-269-0\">.</span><span data-offset-key=\"3ns6r-270-0\"> They</span><span data-offset-key=\"3ns6r-271-0\"> were</span><span data-offset-key=\"3ns6r-272-0\"> able</span><span data-offset-key=\"3ns6r-273-0\"> to</span><span data-offset-key=\"3ns6r-274-0\"> find</span><span data-offset-key=\"3ns6r-275-0\"> the</span><span data-offset-key=\"3ns6r-276-0\"> features</span><span data-offset-key=\"3ns6r-277-0\"> they</span><span data-offset-key=\"3ns6r-278-0\"> were</span><span data-offset-key=\"3ns6r-279-0\"> looking</span><span data-offset-key=\"3ns6r-280-0\"> for</span><span data-offset-key=\"3ns6r-281-0\"> and</span><span data-offset-key=\"3ns6r-282-0\"> understand</span><span data-offset-key=\"3ns6r-283-0\"> how</span><span data-offset-key=\"3ns6r-284-0\"> the</span><span data-offset-key=\"3ns6r-285-0\"> app</span><span data-offset-key=\"3ns6r-286-0\"> worked</span><span data-offset-key=\"3ns6r-287-0\">.</span><span data-offset-key=\"3ns6r-288-0\"> I</span><span data-offset-key=\"3ns6r-289-0\"> learnt</span><span data-offset-key=\"3ns6r-290-0\"> that</span><span data-offset-key=\"3ns6r-291-0\"> the</span><span data-offset-key=\"3ns6r-292-0\"> participants</span><span data-offset-key=\"3ns6r-293-0\"> had</span><span data-offset-key=\"3ns6r-294-0\"> a</span><span data-offset-key=\"3ns6r-295-0\"> good</span><span data-offset-key=\"3ns6r-296-0\"> understanding</span><span data-offset-key=\"3ns6r-297-0\"> of</span><span data-offset-key=\"3ns6r-298-0\"> the</span><span data-offset-key=\"3ns6r-299-0\"> app</span><span data-offset-key=\"3ns6r-300-0\"> and</span><span data-offset-key=\"3ns6r-301-0\"> how</span><span data-offset-key=\"3ns6r-302-0\"> it</span><span data-offset-key=\"3ns6r-303-0\"> could</span><span data-offset-key=\"3ns6r-304-0\"> help</span><span data-offset-key=\"3ns6r-305-0\"> them</span><span data-offset-key=\"3ns6r-306-0\">.</span><span data-offset-key=\"3ns6r-307-0\"> I</span><span data-offset-key=\"3ns6r-308-0\"> suggested</span><span data-offset-key=\"3ns6r-309-0\"> a</span><span data-offset-key=\"3ns6r-310-0\"> new</span><span data-offset-key=\"3ns6r-311-0\"> navigation</span><span data-offset-key=\"3ns6r-312-0\"> structure</span><span data-offset-key=\"3ns6r-313-0\"> that</span><span data-offset-key=\"3ns6r-314-0\"> would</span><span data-offset-key=\"3ns6r-315-0\"> help</span><span data-offset-key=\"3ns6r-316-0\"> the</span><span data-offset-key=\"3ns6r-317-0\"> app</span><span data-offset-key=\"3ns6r-318-0\"> be</span><span data-offset-key=\"3ns6r-319-0\"> more</span><span data-offset-key=\"3ns6r-320-0\"> user</span><span data-offset-key=\"3ns6r-321-0\">-</span><span data-offset-key=\"3ns6r-322-0\">friendly</span><span data-offset-key=\"3ns6r-323-0\">.</span><span data-offset-key=\"3ns6r-324-0\"> I</span><span data-offset-key=\"3ns6r-325-0\"> also</span><span data-offset-key=\"3ns6r-326-0\"> proposed</span><span data-offset-key=\"3ns6r-327-0\"> changes</span><span data-offset-key=\"3ns6r-328-0\"> to</span><span data-offset-key=\"3ns6r-329-0\"> the</span><span data-offset-key=\"3ns6r-330-0\"> app</span><span data-offset-key=\"3ns6r-331-0\"> based</span><span data-offset-key=\"3ns6r-332-0\"> on</span><span data-offset-key=\"3ns6r-333-0\"> the</span><span data-offset-key=\"3ns6r-334-0\"> card</span><span data-offset-key=\"3ns6r-335-0\"> sorting</span><span data-offset-key=\"3ns6r-336-0\">.</span></p>\n\n</div>"
+        },
+        {
+          "type": "image",
+          "src": "/images/wp/xitplan/xit-IA-Final.png",
+          "alt": "xit IA Final"
+        },
+        {
+          "type": "html",
+          "html": "<h5 style=\"color: #a9a8a8; text-align: center;\">Structuring the App</h5>\n<h2 style=\"text-align: center;\"><strong>Mid Fidelity Wireframes</strong></h2>\n<p style=\"text-align: center;\"><span data-offset-key=\"bo73s-168-0\">I</span><span data-offset-key=\"bo73s-169-0\"> created</span><span data-offset-key=\"bo73s-170-0\"> Mide</span><span data-offset-key=\"bo73s-171-0\"> fidelity</span><span data-offset-key=\"bo73s-172-0\"> wire</span><span data-offset-key=\"bo73s-173-0\">frames</span><span data-offset-key=\"bo73s-174-0\"> for</span><span data-offset-key=\"bo73s-175-0\"> x</span><span data-offset-key=\"bo73s-176-0\">it</span><span data-offset-key=\"bo73s-177-0\">plan</span><span data-offset-key=\"bo73s-178-0\">.</span><span data-offset-key=\"bo73s-179-0\"> I</span><span data-offset-key=\"bo73s-180-0\"> used</span><span data-offset-key=\"bo73s-181-0\"> them</span><span data-offset-key=\"bo73s-182-0\"> for</span><span data-offset-key=\"bo73s-183-0\"> testing</span><span data-offset-key=\"bo73s-184-0\"> to</span><span data-offset-key=\"bo73s-185-0\"> help</span><span data-offset-key=\"bo73s-186-0\"> me</span><span data-offset-key=\"bo73s-187-0\"> understand</span><span data-offset-key=\"bo73s-188-0\"> how</span><span data-offset-key=\"bo73s-189-0\"> people</span><span data-offset-key=\"bo73s-190-0\"> would</span><span data-offset-key=\"bo73s-191-0\"> interact</span><span data-offset-key=\"bo73s-192-0\"> with</span><span data-offset-key=\"bo73s-193-0\"> the</span><span data-offset-key=\"bo73s-194-0\"> app</span><span data-offset-key=\"bo73s-195-0\"> and</span><span data-offset-key=\"bo73s-196-0\"> what</span><span data-offset-key=\"bo73s-197-0\"> features</span><span data-offset-key=\"bo73s-198-0\"> they</span><span data-offset-key=\"bo73s-199-0\"> would</span><span data-offset-key=\"bo73s-200-0\"> need</span><span data-offset-key=\"bo73s-201-0\">.</span><span data-offset-key=\"bo73s-202-0\"> I</span><span data-offset-key=\"bo73s-203-0\"> had</span><span data-offset-key=\"bo73s-204-0\"> several</span><span data-offset-key=\"bo73s-205-0\"> iterations</span><span data-offset-key=\"bo73s-206-0\"> of</span><span data-offset-key=\"bo73s-207-0\"> the</span><span data-offset-key=\"bo73s-208-0\"> wire</span><span data-offset-key=\"bo73s-209-0\">frames</span><span data-offset-key=\"bo73s-210-0\">,</span><span data-offset-key=\"bo73s-211-0\"> as</span><span data-offset-key=\"bo73s-212-0\"> I</span><span data-offset-key=\"bo73s-213-0\"> continued</span><span data-offset-key=\"bo73s-214-0\"> to</span><span data-offset-key=\"bo73s-215-0\"> test</span><span data-offset-key=\"bo73s-216-0\"> and</span><span data-offset-key=\"bo73s-217-0\"> refine</span><span data-offset-key=\"bo73s-218-0\"> the</span><span data-offset-key=\"bo73s-219-0\"> app</span><span data-offset-key=\"bo73s-220-0\">.</span></p>"
+        },
+        {
+          "type": "image",
+          "src": "/images/wp/xitplan/wireframeShot.jpg",
+          "alt": "wireframeShot"
+        },
+        {
+          "type": "button",
+          "url": "https://bit.ly/3TzNKX0",
+          "label": "See Complete Document"
+        },
+        {
+          "type": "heading",
+          "text": "Visual Design"
+        },
+        {
+          "type": "slider",
+          "images": [
+            {
+              "src": "/images/wp/xitplan/1.png",
+              "alt": "1"
+            },
+            {
+              "src": "/images/wp/xitplan/2.png",
+              "alt": "2"
+            },
+            {
+              "src": "/images/wp/xitplan/3.png",
+              "alt": "3"
+            },
+            {
+              "src": "/images/wp/xitplan/4.png",
+              "alt": "4"
+            },
+            {
+              "src": "/images/wp/xitplan/5.png",
+              "alt": "5"
+            },
+            {
+              "src": "/images/wp/xitplan/6.png",
+              "alt": "6"
+            },
+            {
+              "src": "/images/wp/xitplan/7.png",
+              "alt": "7"
+            },
+            {
+              "src": "/images/wp/xitplan/8.png",
+              "alt": "8"
+            },
+            {
+              "src": "/images/wp/xitplan/9.png",
+              "alt": "9"
+            },
+            {
+              "src": "/images/wp/xitplan/10.png",
+              "alt": "10"
+            },
+            {
+              "src": "/images/wp/xitplan/11.png",
+              "alt": "11"
+            },
+            {
+              "src": "/images/wp/xitplan/12.png",
+              "alt": "12"
+            },
+            {
+              "src": "/images/wp/xitplan/13.png",
+              "alt": "13"
+            },
+            {
+              "src": "/images/wp/xitplan/14.png",
+              "alt": "14"
+            },
+            {
+              "src": "/images/wp/xitplan/15.png",
+              "alt": "15"
+            },
+            {
+              "src": "/images/wp/xitplan/16.png",
+              "alt": "16"
+            },
+            {
+              "src": "/images/wp/xitplan/17.png",
+              "alt": "17"
+            },
+            {
+              "src": "/images/wp/xitplan/18.png",
+              "alt": "18"
+            },
+            {
+              "src": "/images/wp/xitplan/19.png",
+              "alt": "19"
+            },
+            {
+              "src": "/images/wp/xitplan/20.png",
+              "alt": "20"
+            },
+            {
+              "src": "/images/wp/xitplan/21.png",
+              "alt": "21"
+            },
+            {
+              "src": "/images/wp/xitplan/22.png",
+              "alt": "22"
+            },
+            {
+              "src": "/images/wp/xitplan/23.png",
+              "alt": "23"
+            },
+            {
+              "src": "/images/wp/xitplan/24.png",
+              "alt": "24"
+            },
+            {
+              "src": "/images/wp/xitplan/25.png",
+              "alt": "25"
+            },
+            {
+              "src": "/images/wp/xitplan/26.png",
+              "alt": "26"
+            },
+            {
+              "src": "/images/wp/xitplan/27.png",
+              "alt": "27"
+            },
+            {
+              "src": "/images/wp/xitplan/28.png",
+              "alt": "28"
+            },
+            {
+              "src": "/images/wp/xitplan/29.png",
+              "alt": "29"
+            },
+            {
+              "src": "/images/wp/xitplan/30.png",
+              "alt": "30"
+            },
+            {
+              "src": "/images/wp/xitplan/31.png",
+              "alt": "31"
+            },
+            {
+              "src": "/images/wp/xitplan/32.png",
+              "alt": "32"
+            },
+            {
+              "src": "/images/wp/xitplan/33.png",
+              "alt": "33"
+            },
+            {
+              "src": "/images/wp/xitplan/34.png",
+              "alt": "34"
+            },
+            {
+              "src": "/images/wp/xitplan/35.png",
+              "alt": "35"
+            },
+            {
+              "src": "/images/wp/xitplan/36.png",
+              "alt": "36"
+            },
+            {
+              "src": "/images/wp/xitplan/37.png",
+              "alt": "37"
+            },
+            {
+              "src": "/images/wp/xitplan/38.png",
+              "alt": "38"
+            },
+            {
+              "src": "/images/wp/xitplan/39.png",
+              "alt": "39"
+            },
+            {
+              "src": "/images/wp/xitplan/40.png",
+              "alt": "40"
+            },
+            {
+              "src": "/images/wp/xitplan/41.png",
+              "alt": "41"
+            },
+            {
+              "src": "/images/wp/xitplan/42.png",
+              "alt": "42"
+            },
+            {
+              "src": "/images/wp/xitplan/43.png",
+              "alt": "43"
+            },
+            {
+              "src": "/images/wp/xitplan/44.png",
+              "alt": "44"
+            },
+            {
+              "src": "/images/wp/xitplan/45.png",
+              "alt": "45"
+            },
+            {
+              "src": "/images/wp/xitplan/46.png",
+              "alt": "46"
+            },
+            {
+              "src": "/images/wp/xitplan/47.png",
+              "alt": "47"
+            }
+          ]
+        },
+        {
+          "type": "html",
+          "html": "<h5 style=\"color: #a9a8a8; text-align: center;\">Style Guide</h5>\n<h2 style=\"text-align: center;\"><strong>Bringing Consistency Across The App</strong></h2>"
+        },
+        {
+          "type": "image",
+          "src": "/images/wp/xitplan/Colors-1.png",
+          "alt": "Colors"
+        },
+        {
+          "type": "image",
+          "src": "/images/wp/xitplan/Components.png",
+          "alt": "Components"
+        },
+        {
+          "type": "image",
+          "src": "/images/wp/xitplan/Typography-System.png",
+          "alt": "Typography System"
+        },
+        {
+          "type": "heading",
+          "text": "Prototype"
+        },
+        {
+          "type": "html",
+          "html": "<h5 style=\"color: #a9a8a8; text-align: center;\">Figma Prototype</h5>\n<h2 style=\"text-align: center;\"><strong>Check out Interactive Mockup</strong></h2>"
+        },
+        {
+          "type": "iframe",
+          "src": "https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2F4DMfnj3L6dAvA5pGr1BMQg%2FXitPlan-App%3Fpage-id%3D242%253A4205%26node-id%3D242%253A4251%26viewport%3D1072%252C5604%252C2%26scaling%3Dscale-down%26starting-point-node-id%3D242%253A4251%26hide-ui%3D1",
+          "title": "Interactive Figma Prototype",
+          "tall": true
+        },
+        {
+          "type": "heading",
+          "text": "Developer Handover"
+        }
+      ]
+    },
+    {
+      "id": "234",
+      "slug": "gameplan-soft",
+      "wpSlug": "gameplan-soft",
+      "title": "Gameplan Software",
+      "date": "2022-05-22",
+      "accentBg": "#141414",
+      "thumbnail": {
+        "src": "/images/wp/gameplan/featured-image.png",
+        "alt": "featured-image"
+      },
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<h3>GAMEPLAN is software aimed at small to medium enterprises in the manufacturing industry to automate production planning processes using digital twin and gamification methods.</h3>"
+        },
+        {
+          "type": "image",
+          "src": "/images/wp/gameplan/featured-image.png",
+          "alt": "featured-image"
+        },
+        {
+          "type": "html",
+          "html": "I was responsible for the visual design of the software, from the initial concept to the final product. This included the design of the user interface, icons, and presentations.\r\n\r\n<span data-offset-key=\"5vp27-65-0\">The</span><span data-offset-key=\"5vp27-66-0\"> challenge</span><span data-offset-key=\"5vp27-67-0\"> was</span><span data-offset-key=\"5vp27-68-0\"> to</span><span data-offset-key=\"5vp27-69-0\"> create</span><span data-offset-key=\"5vp27-70-0\"> a</span><span data-offset-key=\"5vp27-71-0\"> design</span><span data-offset-key=\"5vp27-72-0\"> that</span><span data-offset-key=\"5vp27-73-0\"> was</span><span data-offset-key=\"5vp27-74-0\"> both</span><span data-offset-key=\"5vp27-75-0\"> visually</span><span data-offset-key=\"5vp27-76-0\"> appealing</span><span data-offset-key=\"5vp27-77-0\"> and</span><span data-offset-key=\"5vp27-78-0\"> user</span><span data-offset-key=\"5vp27-79-0\">-</span><span data-offset-key=\"5vp27-80-0\">friendly</span><span data-offset-key=\"5vp27-81-0\">.</span><span data-offset-key=\"5vp27-82-0\"> The</span><span data-offset-key=\"5vp27-83-0\"> software</span><span data-offset-key=\"5vp27-84-0\"> had</span><span data-offset-key=\"5vp27-85-0\"> to</span><span data-offset-key=\"5vp27-86-0\"> be</span><span data-offset-key=\"5vp27-87-0\"> easy</span><span data-offset-key=\"5vp27-88-0\"> to</span><span data-offset-key=\"5vp27-89-0\"> use</span><span data-offset-key=\"5vp27-90-0\"> and</span><span data-offset-key=\"5vp27-91-0\"> understand</span><span data-offset-key=\"5vp27-92-0\">,</span><span data-offset-key=\"5vp27-93-0\"> as</span><span data-offset-key=\"5vp27-94-0\"> the</span><span data-offset-key=\"5vp27-95-0\"> target</span><span data-offset-key=\"5vp27-96-0\"> audience</span><span data-offset-key=\"5vp27-97-0\"> was</span><span data-offset-key=\"5vp27-98-0\"> small</span><span data-offset-key=\"5vp27-99-0\"> to</span><span data-offset-key=\"5vp27-100-0\"> medium</span><span data-offset-key=\"5vp27-101-0\"> enterprises</span><span data-offset-key=\"5vp27-102-0\"> in</span><span data-offset-key=\"5vp27-103-0\"> the</span><span data-offset-key=\"5vp27-104-0\"> manufacturing</span><span data-offset-key=\"5vp27-105-0\"> industry</span><span data-offset-key=\"5vp27-106-0\">.</span>"
+        },
+        {
+          "type": "html",
+          "html": "<h2 style=\"text-align: center;\">IMPORTANT SCREENS</h2>"
+        },
+        {
+          "type": "html",
+          "html": "<h4 style=\"text-align: center;\">BUILD MODE</h4>"
+        },
+        {
+          "type": "image",
+          "src": "/images/wp/gameplan/Web-1920---1@2x.jpg",
+          "alt": "Web 1920 – 1@2x"
+        },
+        {
+          "type": "html",
+          "html": "<h4 style=\"text-align: center;\">PLAN MODE</h4>"
+        },
+        {
+          "type": "image",
+          "src": "/images/wp/gameplan/Web-1920---3@2x.jpg",
+          "alt": "Web 1920 – 3@2x"
+        },
+        {
+          "type": "html",
+          "html": "<h4 style=\"text-align: center;\">CATALOGUE MODE</h4>"
+        },
+        {
+          "type": "image",
+          "src": "/images/wp/gameplan/Web-1920---5@2x.jpg",
+          "alt": "Web 1920 – 5@2x"
+        },
+        {
+          "type": "image",
+          "src": "/images/wp/gameplan/Web-1920---6@2x.jpg",
+          "alt": "Web 1920 – 6@2x"
+        },
+        {
+          "type": "image",
+          "src": "/images/wp/gameplan/Web-1920---7@2x.jpg",
+          "alt": "Web 1920 – 7@2x"
+        },
+        {
+          "type": "html",
+          "html": "<h2 style=\"text-align: center;\">MOBILE SYNC OPTION</h2>"
+        },
+        {
+          "type": "image",
+          "src": "/images/wp/gameplan/Group-5.png",
+          "alt": "Group 5"
+        },
+        {
+          "type": "button",
+          "url": "https://bit.ly/gameplan-ui",
+          "label": "PROTOTYPE LINK"
+        },
+        {
+          "type": "html",
+          "html": "<p style=\"text-align: center;\">Press <strong>F11</strong> for Fullview</p>"
+        },
+        {
+          "type": "html",
+          "html": "<h3 style=\"text-align: center;\">CLIENT REVIEW</h3>"
+        },
+        {
+          "type": "testimonial",
+          "quote": "",
+          "author": "",
+          "title": ""
+        },
+        {
+          "type": "testimonial",
+          "quote": "“\r\nWe highly recommend Faiz as a skilled and organised Visual designer. He understood and executed project well, and had great communication and response times.”",
+          "author": "Monica",
+          "title": "Gameplan Team Lead"
+        }
+      ]
+    },
+    {
+      "id": "802",
+      "slug": "responsive-webapp",
+      "wpSlug": "responsive-webapp",
+      "title": "Scheduling Get Togethers",
+      "date": "2022-08-02",
+      "accentBg": "#874dc5",
+      "thumbnail": {
+        "src": "/images/wp/schedule-us/Featured-image2.png",
+        "alt": "Featured image2"
+      },
+      "blocks": [
+        {
+          "type": "image",
+          "src": "/images/wp/schedule-us/Group-1.png",
+          "alt": "Group-1"
+        },
+        {
+          "type": "html",
+          "html": "</p>\r\n<h2 style=\"text-align: center; color: white;\">Can't Wait till End? Try Prototype Now</h2>\r\n<p>"
+        },
+        {
+          "type": "button",
+          "url": "https://bit.ly/su-prototype",
+          "label": "Prototype Link"
+        },
+        {
+          "type": "image",
+          "src": "/images/wp/schedule-us/content.png",
+          "alt": "content"
+        },
+        {
+          "type": "button",
+          "url": "https://bit.ly/su-prototype",
+          "label": "Link to Prototype"
+        },
+        {
+          "type": "html",
+          "html": "</p>\r\n<h2 style=\"text-align: center; color: white;\">Video Demo</h2>\r\n<p>"
+        },
+        {
+          "type": "iframe",
+          "src": "https://www.youtube.com/embed/or5Q8CFb-yg?controls=0",
+          "title": "Video Demo",
+          "tall": false
+        }
+      ]
+    },
+    {
+      "id": "1887",
+      "slug": "innervrse",
+      "wpSlug": "innervrse",
+      "title": "InnerVRse — Virtual reality experience with calming landscapes and soothing music to help users relax",
+      "date": "2022-09-03",
+      "accentBg": "#0E1117",
+      "thumbnail": {
+        "src": "/images/wp/innervrse/innervrse.png",
+        "alt": "innervrse"
+      },
+      "blocks": [
+        {
+          "type": "iframe",
+          "src": "https://innervrse.glitch.me/",
+          "title": "Interactive Experience",
+          "tall": true
+        }
+      ]
+    },
+    {
+      "id": "288",
+      "slug": "logoidentity_design",
+      "wpSlug": "logoidentity_design",
+      "title": "Identity Designs (2014-19)",
+      "date": "2016-10-20",
+      "accentBg": "#FFFFFF",
+      "thumbnail": {
+        "src": "/images/wp/identity/logosds.jpg",
+        "alt": "logosds"
+      },
+      "blocks": [
+        {
+          "type": "image",
+          "src": "/images/wp/identity/identity-design-1.jpg",
+          "alt": "identity design-1"
+        },
+        {
+          "type": "image",
+          "src": "/images/wp/identity/amal-logo.jpg",
+          "alt": "amal-logo"
+        },
+        {
+          "type": "slider",
+          "images": [
+            {
+              "src": "/images/wp/identity/advanced-pain.png",
+              "alt": "advanced-pain"
+            },
+            {
+              "src": "/images/wp/identity/antichef1.png",
+              "alt": "antichef1"
+            },
+            {
+              "src": "/images/wp/identity/ClipCoverage.png",
+              "alt": "ClipCoverage"
+            },
+            {
+              "src": "/images/wp/identity/delmy.png",
+              "alt": "delmy"
+            },
+            {
+              "src": "/images/wp/identity/Denzil-Lacey.png",
+              "alt": "Denzil-Lacey"
+            },
+            {
+              "src": "/images/wp/identity/digicondeal.png",
+              "alt": "digicondeal"
+            },
+            {
+              "src": "/images/wp/identity/dinue.png",
+              "alt": "dinue"
+            },
+            {
+              "src": "/images/wp/identity/ECONSULT-LOGO.png",
+              "alt": "ECONSULT-LOGO"
+            },
+            {
+              "src": "/images/wp/identity/Global-Star.png",
+              "alt": "Global-Star"
+            },
+            {
+              "src": "/images/wp/identity/innodol.png",
+              "alt": "innodol"
+            },
+            {
+              "src": "/images/wp/identity/primer-tv.png",
+              "alt": "primer-tv"
+            },
+            {
+              "src": "/images/wp/identity/al-calderan.png",
+              "alt": "al-calderan"
+            },
+            {
+              "src": "/images/wp/identity/basketball-logo.png",
+              "alt": "basketball-logo"
+            },
+            {
+              "src": "/images/wp/identity/JGB.png",
+              "alt": "JGB"
+            },
+            {
+              "src": "/images/wp/identity/MyLife-Hub-1.png",
+              "alt": "MyLife-Hub"
+            },
+            {
+              "src": "/images/wp/identity/R-beer-logo-1.png",
+              "alt": "R-beer-logo"
+            },
+            {
+              "src": "/images/wp/identity/rio-grande-lng-1.png",
+              "alt": "rio-grande-lng"
+            },
+            {
+              "src": "/images/wp/identity/t-logoo-1.png",
+              "alt": "t-logoo"
+            },
+            {
+              "src": "/images/wp/identity/toro-1.jpg",
+              "alt": "toro"
+            },
+            {
+              "src": "/images/wp/identity/unbound2-1.png",
+              "alt": "unbound2"
+            },
+            {
+              "src": "/images/wp/identity/vbs-01-1.png",
+              "alt": "vbs-01"
+            },
+            {
+              "src": "/images/wp/identity/viper-tec-1.png",
+              "alt": "viper-tec"
+            },
+            {
+              "src": "/images/wp/identity/option-6-01-1.png",
+              "alt": "option 6-01"
+            },
+            {
+              "src": "/images/wp/identity/Logos-Collection-01-1.jpg",
+              "alt": "Logos Collection-01"
+            },
+            {
+              "src": "/images/wp/identity/dream-realsestat-1.png",
+              "alt": "dream-realsestat"
+            },
+            {
+              "src": "/images/wp/identity/uploadrobert-1.png",
+              "alt": "uploadrobert"
+            },
+            {
+              "src": "/images/wp/identity/ftft-logo-1.png",
+              "alt": "ftft-logo"
+            },
+            {
+              "src": "/images/wp/identity/hiro-1.png",
+              "alt": "hiro"
+            },
+            {
+              "src": "/images/wp/identity/logo-revision-1.png",
+              "alt": "logo-revision"
+            },
+            {
+              "src": "/images/wp/identity/Pilot-Plane-1.png",
+              "alt": "Pilot Plane"
+            },
+            {
+              "src": "/images/wp/identity/pd3-01-1.png",
+              "alt": "pd3-01"
+            },
+            {
+              "src": "/images/wp/identity/353c07.jpg",
+              "alt": "353c07"
+            },
+            {
+              "src": "/images/wp/identity/accents-01-1.png",
+              "alt": "accents-01"
+            },
+            {
+              "src": "/images/wp/identity/b05f7d.jpg",
+              "alt": "b05f7d"
+            },
+            {
+              "src": "/images/wp/identity/board-stiff-upload-1.png",
+              "alt": "board-stiff-upload"
+            },
+            {
+              "src": "/images/wp/identity/ce0187-1.jpg",
+              "alt": "ce0187"
+            },
+            {
+              "src": "/images/wp/identity/cgmp-acadmey-1.png",
+              "alt": "cgmp-acadmey"
+            },
+            {
+              "src": "/images/wp/identity/FINALLOGO.png",
+              "alt": "FINALLOGO"
+            },
+            {
+              "src": "/images/wp/identity/find-job.png",
+              "alt": "find-job"
+            },
+            {
+              "src": "/images/wp/identity/FOF-logo.png",
+              "alt": "FOF-logo"
+            },
+            {
+              "src": "/images/wp/identity/happy-tummy-logo.png",
+              "alt": "happy-tummy-logo"
+            },
+            {
+              "src": "/images/wp/identity/Howsy.png",
+              "alt": "Howsy"
+            },
+            {
+              "src": "/images/wp/identity/IRHU-01.png",
+              "alt": "IRHU-01"
+            },
+            {
+              "src": "/images/wp/identity/liox.png",
+              "alt": "liox"
+            },
+            {
+              "src": "/images/wp/identity/logo-1.png",
+              "alt": "logo (1)"
+            },
+            {
+              "src": "/images/wp/identity/lorryz-logo-01.png",
+              "alt": "lorryz logo-01"
+            },
+            {
+              "src": "/images/wp/identity/Louanne-Ward-Logo-3-01.png",
+              "alt": "Louanne Ward Logo 3-01"
+            },
+            {
+              "src": "/images/wp/identity/nwpa-01.png",
+              "alt": "nwpa-01"
+            },
+            {
+              "src": "/images/wp/identity/protoucan-bannerlogo.jpg",
+              "alt": "protoucan-bannerlogo"
+            },
+            {
+              "src": "/images/wp/identity/qwerty-boss-logo.png",
+              "alt": "qwerty boss logo"
+            },
+            {
+              "src": "/images/wp/identity/rapid-review-2.png",
+              "alt": "rapid-review-2"
+            },
+            {
+              "src": "/images/wp/identity/SKYLOCK-01.png",
+              "alt": "SKYLOCK-01"
+            },
+            {
+              "src": "/images/wp/identity/upbeats-01.png",
+              "alt": "upbeats-01"
+            },
+            {
+              "src": "/images/wp/identity/vin-01.png",
+              "alt": "vin-01"
+            },
+            {
+              "src": "/images/wp/identity/virusfinal.png",
+              "alt": "virusfinal"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "posts": [
+    {
+      "id": "1611",
+      "slug": "are-you-struggling-to-keep-up-with-the-latest-ux-trends-do-you-feel-like-your-designs-are-falling-behind",
+      "title": "Are you struggling to keep up with the latest UX trends? Do you feel like your designs are falling behind?",
+      "date": "2022-08-29",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<p></p>\n\n\n\n<p>If you're finding yourself struggling to keep up with the latest in UX design, you're not alone. It can be hard to keep up with the constant changes and new trends. But don't despair! There are ways to stay ahead of the curve.</p>\n\n\n\n<p>Here are some tips for staying up-to-date with the latest in UX design:</p>\n\n\n\n<p>1. Follow UX design leaders on social media.</p>\n\n\n\n<p>2. Read UX design blogs and articles.</p>\n\n\n\n<p>3. Attend UX design conferences and events.</p>\n\n\n\n<p>4. Stay current with the latest software and technology.</p>\n\n\n\n<p>5. Experiment with new design techniques.</p>\n\n\n\n<p>By following these tips, you can stay ahead of the curve and keep your designs fresh and up-to-date.</p>"
+        }
+      ]
+    },
+    {
+      "id": "1987",
+      "slug": "5-ways-to-convince-your-client-to-invest-in-ux-design-for-designers-2",
+      "title": "5 Ways to Convince Your Client to Invest in UX Design [For designers]",
+      "date": "2022-09-07",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<p> <p>As a UX designer, you're constantly fighting an uphill battle to get your clients to see the value in investing in UX design. They just don't get it. They see design as a luxury, not a necessity.</p>   <p>But you know better. You know that good design is essential to the success of any product or service. And you also know that good UX design can make the difference between a successful launch and a complete flop.</p>   <p>So how do you convince your clients to see the value in UX design? How do you get them to invest in the process and trust that you know what you're doing?</p>   <p>Here's how:</p>   <p><strong>1. Start with their pain points.</strong></p>   <p>What's causing your client headaches? What problems are they trying to solve? If you can show them how UX design can help solve those problems, you'll be well on your way to winning them over.</p>   <p><strong>2. Make the case for UX design.</strong></p>   <p>There are plenty of studies that show the positive ROI of investing in UX design. Share those with your clients and help them see how UX design can help them achieve their business goals.</p>   <p><strong>3. Be transparent about the process.</strong></p>   <p>Your clients may be worried about the unknowns of UX design. Help put their minds at ease by being open and transparent about the process. Share your plans and your thinking behind them. And keep them updated along the way.</p>   <p><strong>4. Get them involved.</strong></p>   <p>The best way to get your clients on board with UX design is to get them involved in the process. Invite them to participate in user research or design reviews. The more they see the value of UX design, the more likely they are to invest in it.</p>   <p><strong>5. Be prepared to answer their questions.</strong></p>   <p>Your clients are going to have questions about UX design. Be prepared to answer them in a way that is both informative and persuasive. Help them understand the process and the value it can bring to their business.</p>   <p>With these tips, you'll be able to convince even the most skeptical clients to see the value in investing in UX design. So go out there and show them what you can do!</p> </p>"
+        }
+      ]
+    }
+  ],
+  "homeAssets": {
+    "xitplanBg": {
+      "src": "/images/wp/home/Group-25623.png",
+      "alt": "Group 25623"
+    },
+    "xitplanImg": {
+      "src": "/images/wp/home/Frame-9.png",
+      "alt": "Frame 9"
+    },
+    "familiBg": {
+      "src": "/images/wp/home/bnn2.jpg",
+      "alt": "bnn2"
+    },
+    "familiImg": {
+      "src": "/images/wp/home/MacBook-Pro-13.png",
+      "alt": "MacBook Pro 13"
+    },
+    "vrBg": {
+      "src": "/images/wp/home/b3.jpg",
+      "alt": "b3"
+    },
+    "vrImg": {
+      "src": "/images/wp/home/Cover6.png",
+      "alt": "Cover6"
+    },
+    "serviceCascading": [
+      {
+        "src": "/images/wp/home/Group-25633-2.png",
+        "alt": "Group 25633"
+      },
+      {
+        "src": "/images/wp/home/Group-25635.png",
+        "alt": "Group 25635"
+      },
+      {
+        "src": "/images/wp/home/Group-25636.png",
+        "alt": "Group 25636"
+      },
+      {
+        "src": "/images/wp/home/Group-25634-1.png",
+        "alt": "Group 25634"
+      }
+    ],
+    "clientLogos": [
+      {
+        "src": "/images/wp/home/Group-25596.png",
+        "alt": "Group 25596"
+      },
+      {
+        "src": "/images/wp/home/Group-25597.png",
+        "alt": "Group 25597"
+      },
+      {
+        "src": "/images/wp/home/Group-25600.png",
+        "alt": "Group 25600"
+      },
+      {
+        "src": "/images/wp/home/Group-25599.png",
+        "alt": "Group 25599"
+      },
+      {
+        "src": "/images/wp/home/Group-25598.png",
+        "alt": "Group 25598"
+      }
+    ]
+  },
+  "testimonials": [
+    {
+      "name": "Samantha - Digital guidebook app buyer",
+      "source": "etsy.com",
+      "caption": "☑️ Verified Review via",
+      "rating": 5,
+      "text": "… I reached out to [Faiz] and they were quick to respond and was really trying to help me fix the issue. The app itself is very easy to design yourself. The video tutorial on how to do it was extremely helpful. You can tell so much thought went into this whole process. …"
+    },
+    {
+      "name": "Dominic A.  - CEO, Empower5",
+      "source": "freelancer.com",
+      "caption": "☑️ Verified Review via",
+      "rating": 5,
+      "text": "Faizul is brilliant and dynamic in his representation of design and UI/UX.👍 He excels in working under short deadlines and that in itself is a desirable trait. I'm definitely going to be working with Faizul immediately as I cannot afford to let such brilliance go untapped. Good Luck Faizul now and in all endeavors of the future."
+    },
+    {
+      "name": "Brent - Digital guidebook app buyer",
+      "source": "etsy.com",
+      "caption": "☑️ Verified Review via",
+      "rating": 5,
+      "text": "Customer service is exceptional. They took the time to help me retrieve saved files for the welcome app that I had misplaced. This saved me from having to start all over again. The welcome app is fantastic; you just need to take the time to learn everything it offers. … Well worth it."
+    },
+    {
+      "name": "Hssein E. - Founder & CEO, Eschoola",
+      "source": "freelancer.com",
+      "caption": "☑️ Verified Review via",
+      "rating": 5,
+      "text": "Creative and easygoing communication, understand the project and recommend the best and do the work in a highly professional way. Really enjoyed working with him and getting amazing results 😊"
+    },
+    {
+      "name": "Joey K.  - Founder & CEO, AlbumSaver",
+      "source": "upwork.com",
+      "caption": "☑️ Verified Review via",
+      "rating": 5,
+      "text": "Faiz did an exceptional job creating sketch files needed for my mobile applications. He delivered the work ahead of schedule, was in constant contact with me getting my feedback, and had an excellent technical communications that made this project the smoothest one I've even posted on Upwork."
+    },
+    {
+      "name": "Carter H.  - Project Manager, 5Arts",
+      "source": "upwork.com",
+      "caption": "☑️ Verified Review via",
+      "rating": 5,
+      "text": "There are not enough accolades to shower Faiz with that will adequately. cover the phenomenal work he did for me. Faiz did the most excellent job imaginable with the requirements that I presented, even working through any and all my shifting requirements and detailed changes. Faiz was very easy to work with.. he has a great command of communicating and is able to follow even the most complex, or convoluted process. Faiz was able to streamline concepts and render them in a way that was industry-cutting edge while at the same time completely unique to my desires. Faiz is NOW my go-to guy for all things UI/UX and even design concepts. I will be nice and go ahead and share him and his professional attention to detail with the rest of the world... (You're welcome.. :-) . \""
+    },
+    {
+      "name": "Janne L.  -  Founder, Sensorex",
+      "source": "freelancer.com",
+      "caption": "☑️ Verified Review via",
+      "rating": 5,
+      "text": "Extremely skilled and responsive designer. Faizul H was nice to communicate with. He listened to us well and carried out all our wishes and was able to do innovative portal UI design for us. Highly recommended."
+    },
+    {
+      "name": "John - Digital guidebook app buyer",
+      "source": "etsy.com",
+      "caption": "☑️ Verified Review via",
+      "rating": 5,
+      "text": "Super product, so simple yet very professional and intuitive. Great support."
+    },
+    {
+      "name": "Serita - Digital guidebook app buyer",
+      "source": "etsy.com",
+      "caption": "☑️ Verified Review via",
+      "rating": 5,
+      "text": "Great product for my vacation rentals."
+    },
+    {
+      "name": "keithorourke  - PManager, MedicalMime",
+      "source": "freelancer.com",
+      "caption": "☑️ Verified Review via",
+      "rating": 5,
+      "text": "Faizul did a great job for us and we are very pleased with the results. Very professional and smooth handover. I was surprised to see the detail in the handover document. I have posted other similar projects but nothing compared to the value presented by Faizul. Would definitely hire again. 😍👏"
+    },
+    {
+      "name": "Adrian M. - Founder, Wuv App",
+      "source": "freelancer.com",
+      "caption": "☑️ Verified Review via",
+      "rating": 5,
+      "text": "Faiz does great work, and was able to help us figure out our design flows."
+    },
+    {
+      "name": "Michelle C.",
+      "source": "freelancer.com",
+      "caption": "☑️ Verified Review via",
+      "rating": 5,
+      "text": "If you are looking for an AMAZING freelancer, STOP RIGHT HERE! Faizul is fantastic and highly skilled. He listened to all of my wants and needs, and by working hand in hand helped to create an amazing brand identity, which I will love and cherish forever. Thank you Faizul!"
+    },
+    {
+      "name": "Thomas L.",
+      "source": "freelancer.com",
+      "caption": "☑️ Verified Review via",
+      "rating": 5,
+      "text": "Very good quality design, easy to work with, receptive to feedback, overall great experience."
+    }
+  ]
+}
