@@ -72,16 +72,20 @@ type PreAiProject = {
   href: string;
 };
 
+const PRODUCT_UI = [
+  { title: "NOAH Portal", year: "2021", kind: "Procurement web app", text: "Item table, category filters and spend charts, so buyers compare projects without a spreadsheet.", image: "/images/covers/noah-portal.webp" },
+  { title: "Gas Detection HMI", year: "2021", kind: "Industrial touch screen", text: "Green, amber and red sensor states you can read from across the room, with Finnish labels.", image: "/images/covers/gas-detection.webp" },
+  { title: "Technology for the Future", year: "2021", kind: "Accessible web portal", text: "Students and sponsors in one portal, with a milestone meter and unlockable rewards. Four-month contract.", image: "/images/covers/tff.webp" },
+  { title: "Network Service Qualifications", year: "2020", kind: "Enterprise telecom tool", text: "A dense, searchable table with status badges, so teams check many records at once.", image: "/images/covers/network-qualifications.webp" },
+];
+
 const PRE_AI_PROJECTS: PreAiProject[] = [
   { id: "xitplan", title: "XitPlan", year: "2022", kind: "Fintech app", headline: "", summary: "", image: "/images/covers/xitplan.webp", href: "/projects/xitplan" },
   { id: "loc-stylist", title: "LOC Stylist", year: "2023–24", kind: "Mobile app", headline: "Salon booking and education, in one app", summary: "Salon booking and education app. Flows and screens built and shipped to iOS and Android by the client's agency.", image: "/images/covers/loc-stylist.webp", href: "/projects/loc-stylist" },
   { id: "gameplan", title: "Gameplan", year: "2022", kind: "B2B software", headline: "Production planning, gamified", summary: "Production-planning software for manufacturers, using a digital twin and gamification. Visual design of the UI, icons and presentations.", image: "/images/covers/gameplan.webp", href: "/projects/gameplan-soft" },
   { id: "schedule-us", title: "Schedule Us", year: "2022", kind: "Mobile and web", headline: "Find a time that works for everyone", summary: "Group availability and event scheduling for mobile and web.", image: "/images/covers/schedule-us.webp", href: "/projects/responsive-webapp" },
   { id: "innervrse", title: "InnerVRse", year: "2022", kind: "Web VR", headline: "A calm place, right in the browser", summary: "A browser-based VR relaxation experience with calming landscapes and ambient sound.", image: "/images/covers/innervrse.webp", href: "/projects/innervrse" },
-  { id: "noah-portal", title: "NOAH Portal", year: "2021", kind: "Web app", headline: "", summary: "A procurement and inventory workspace: an itemised product and manufacturer table, category filters, and charts that compare spend across projects.", image: "/images/covers/noah-portal.webp", href: "/projects/noah-portal" },
-  { id: "gas-detection", title: "Gas Detection HMI", year: "2021", kind: "Industrial interface", headline: "", summary: "A touch-screen interface for an industrial gas-detection system, with localised labels and green, amber and red status coding for every sensor.", image: "/images/covers/gas-detection.webp", href: "/projects/gas-detection" },
-  { id: "tff", title: "Technology for the Future", year: "2021", kind: "Web portal", headline: "Students and sponsors, one portal", summary: "Accessible student–sponsor web portal with a gamified milestone system. Four-month contract.", image: "/images/covers/tff.webp", href: "/projects/technology-for-the-future" },
-  { id: "network-qualifications", title: "Network Service Qualifications", year: "2020", kind: "Enterprise tool", headline: "", summary: "An enterprise telecom tool for viewing service qualifications: a dense data table with connection speeds, status badges and search filtering.", image: "/images/covers/network-qualifications.webp", href: "/projects/network-qualifications" },
+  { id: "product-ui", title: "Web & industrial UI", year: "2020–21", kind: "Four client projects", headline: "", summary: "", image: "", href: "" },
   { id: "identity", title: "Identity Systems", year: "2014–19", kind: "Branding", headline: "55+ brand marks and identities", summary: "55+ brand marks and visual identities for clients worldwide.", image: "/images/covers/identity.webp", href: "/projects/logoidentity_design" },
 ];
 
@@ -94,6 +98,7 @@ function ProjectCard({
   href,
   facts,
   live,
+  origin,
 }: {
   meta: string[];
   title: string;
@@ -101,8 +106,9 @@ function ProjectCard({
   image: string;
   imageAlt: string;
   href: string;
-  facts: { label: string; value: string }[];
-  live?: { href: string; label: string; logo: string };
+  facts?: { label: string; value: string }[];
+  live?: { href: string; label: string; logo?: string };
+  origin?: { image: string; text: string };
 }) {
   return (
     <article>
@@ -129,11 +135,11 @@ function ProjectCard({
             {live && (
               <a
                 href={live.href}
-                target="_blank"
+                target={live.href.startsWith("/") ? undefined : "_blank"}
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2.5 h-10 pl-1.5 pr-3.5 rounded-full bg-white border border-[#C9D6D4] text-[#0E292E] text-[0.88rem] font-semibold hover:border-[#0E292E] transition-colors"
               >
-                <img src={live.logo} alt="" className="w-7 h-7 rounded-full bg-[#F3F6F5] p-1" />
+                {live.logo ? <img src={live.logo} alt="" className="w-7 h-7 rounded-full bg-[#F3F6F5] p-1" /> : <span className="w-2" />}
                 {live.label}
                 <ArrowUpRight className="w-4 h-4 text-[#6B7E82]" strokeWidth={2} aria-hidden />
               </a>
@@ -151,6 +157,7 @@ function ProjectCard({
 
       <p className="mt-6 max-w-[62ch] text-[1.04rem] leading-[1.65] text-[#2B3D41]">{summary}</p>
 
+      {facts && facts.length > 0 && (
       <dl className="mt-6 grid sm:grid-cols-3 gap-x-8 gap-y-4 border-t border-[#DCE4E3] pt-5">
         {facts.map((f) => (
           <div key={f.label}>
@@ -159,6 +166,14 @@ function ProjectCard({
           </div>
         ))}
       </dl>
+      )}
+
+      {origin && (
+        <div className="mt-6 flex items-center gap-4 rounded-2xl border border-[#DCE4E3] p-3 pr-5">
+          <img src={origin.image} alt="UrduCanvas homepage" className="w-32 sm:w-44 h-auto rounded-lg shrink-0" />
+          <p className="text-[0.9rem] leading-[1.5] text-[#2B3D41]">{origin.text}</p>
+        </div>
+      )}
     </article>
   );
 }
@@ -166,7 +181,7 @@ function ProjectCard({
 export function PortfolioHome() {
   const [activeId, setActiveId] = useState<ExhibitId>("guestnix");
   const [preAiOpen, setPreAiOpen] = useState(false);
-  const activePreAi = PRE_AI_PROJECTS.find((p) => p.id === activeId && p.id !== "xitplan");
+  const activePreAi = PRE_AI_PROJECTS.find((p) => p.id === activeId && p.id !== "xitplan" && p.id !== "product-ui");
 
   // Client reviews expansion
   const [showAllReviews, setShowAllReviews] = useState(false);
@@ -359,89 +374,79 @@ export function PortfolioHome() {
                 meta={["AI product", "Arabic design", "2023–26", "Live beta"]}
                 title="An AI design studio for Arabic social posts"
                 summary="Type one sentence and a team of AI agents writes the Arabic copy, makes the photos and lays out a post you can edit layer by layer. It also works inside Claude as a connector."
-                image="/images/covers/musawwir.jpg"
+                image="/images/covers/musawwir.webp"
                 imageAlt="Musawwir AI homepage with example Arabic posts"
                 href="/projects/musawwir-ai"
                 facts={[
                   { label: "My role", value: "Founder: product, AI pipeline, design and build" },
                   { label: "Proof", value: "Live beta, 12-tool MCP connector, critic that scores every design" },
-                  { label: "Started as", value: "UrduCanvas, an Urdu editor with 2,500–3,000 users" },
+                  { label: "Status", value: "Live beta at musawwir.app" },
                 ]}
                 live={{ href: "https://musawwir.app", label: "musawwir.app", logo: "/images/musawwir/mark.svg" }}
+                origin={{
+                  image: "/images/musawwir/urducanvas-thumb.jpg",
+                  text: "Started as UrduCanvas (2023–24), a browser editor for Urdu posters. It grew to 2,500–3,000 users from search, but nobody paid, so I rebuilt the idea as Musawwir.",
+                }}
               />
             )}
 
             {/* 3. XITPLAN */}
             {activeId === "xitplan" && (
+              <ProjectCard
+                meta={["Fintech app", "Research to prototype", "2022"]}
+                title="XitPlan"
+                summary="End-to-end product design for a fintech savings startup: research, personas, card sorting for the information architecture, wireframes, a style guide and an interactive Figma prototype."
+                image="/images/covers/xitplan.webp"
+                imageAlt="XitPlan product design screens"
+                href="/projects/xitplan"
+                facts={[
+                  { label: "My role", value: "Product designer: research, IA, UI and prototype" },
+                  { label: "Output", value: "47 screens and a clickable Figma prototype" },
+                  { label: "Client", value: "Fintech startup" },
+                ]}
+                live={{ href: "/projects/xitplan#prototype", label: "Figma prototype" }}
+              />
+            )}
+
+            {/* 4. PRODUCT UI (four smaller client projects, no case-study pages) */}
+            {activeId === "product-ui" && (
               <article>
-                <h3 className="text-[clamp(1.85rem,3vw,2.85rem)] font-semibold tracking-[-0.032em] leading-[1.1] max-w-[22ch] mb-7">
-                  A savings-accountability app, from research to prototype
-                </h3>
-
-                <figure className="m-0 border border-[#DCE4E3] bg-white rounded-2xl overflow-hidden">
-                  <figcaption className="flex flex-wrap justify-between items-center gap-4 px-5 py-3.5 border-b border-[#DCE4E3] text-[0.84rem]">
-                    <span className="text-[#2B3D41] font-medium">XitPlan · Fintech startup</span>
-                    <span className="text-[#6B7E82]">Research, IA, UI, Figma prototype</span>
-                  </figcaption>
-                  <Link href="/projects/xitplan" className="block group overflow-hidden">
-                    <img
-                      src="/images/covers/xitplan.webp"
-                      alt="XitPlan product design screens"
-                      className="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.02]"
-                    />
-                  </Link>
-                </figure>
-
-                <div className="pt-7 max-w-[60ch] space-y-5">
-                  <p className="text-[1.04rem] leading-[1.65] text-[#2B3D41]">
-                    End-to-end product design for a fintech startup: secondary research, personas,
-                    a feature-priority matrix with the client, card sorting for the information
-                    architecture, wireframes, a style guide and an interactive Figma prototype.
-                  </p>
-                  <div className="flex flex-wrap gap-3">
-                    <Link href="/projects/xitplan" className={BTN_PRIMARY}>
-                      Read case study · 47 screens
-                    </Link>
-                    <Link href="/projects/xitplan#prototype" className={BTN_GHOST}>
-                      Try the Figma prototype
-                    </Link>
-                  </div>
+                <div className="flex flex-wrap gap-x-2 text-[0.82rem] font-medium text-[#526468] border border-[#DCE4E3] rounded-2xl px-4 sm:px-5 py-3">
+                  <span>Web &amp; industrial UI</span>
+                  <span aria-hidden className="text-[#B8C6C4]">·</span>
+                  <span>Four client projects</span>
+                  <span aria-hidden className="text-[#B8C6C4]">·</span>
+                  <span>2020–21</span>
                 </div>
+                <p className="mt-6 max-w-[62ch] text-[1.04rem] leading-[1.65] text-[#2B3D41]">
+                  Freelance UI and UX for data-heavy web apps and an industrial touch screen. Smaller projects, so no case studies, just what each one was.
+                </p>
+                <ul className="mt-6 grid sm:grid-cols-2 gap-x-6 gap-y-8 list-none p-0 m-0">
+                  {PRODUCT_UI.map((p) => (
+                    <li key={p.title}>
+                      <img src={p.image} alt={`${p.title} screens`} className="w-full h-auto block rounded-xl border border-[#DCE4E3]" />
+                      <div className="mt-3 flex items-baseline justify-between gap-3">
+                        <span className="font-semibold text-[1rem] tracking-[-0.01em] text-[#0C1B1E]">{p.title}</span>
+                        <span className="text-[0.8rem] tabular-nums text-[#6B7E82]">{p.year}</span>
+                      </div>
+                      <p className="mt-0.5 text-[0.82rem] font-medium text-[#526468]">{p.kind}</p>
+                      <p className="mt-1.5 text-[0.92rem] leading-[1.55] text-[#2B3D41]">{p.text}</p>
+                    </li>
+                  ))}
+                </ul>
               </article>
             )}
 
-            {/* 4. OTHER PRE-AI PROJECTS */}
+            {/* 5. OTHER PRE-AI PROJECTS */}
             {activePreAi && (
-              <article>
-                <h3 className="text-[clamp(1.85rem,3vw,2.85rem)] font-semibold tracking-[-0.032em] leading-[1.1] max-w-[22ch] mb-7">
-                  {activePreAi.title}
-                </h3>
-
-                <figure className="m-0 border border-[#DCE4E3] bg-white rounded-2xl overflow-hidden">
-                  <figcaption className="flex flex-wrap justify-between items-center gap-4 px-5 py-3.5 border-b border-[#DCE4E3] text-[0.84rem]">
-                    <span className="text-[#2B3D41] font-medium">
-                      {activePreAi.title} · {activePreAi.kind}
-                    </span>
-                    <span className="text-[#6B7E82] tabular-nums">{activePreAi.year}</span>
-                  </figcaption>
-                  <Link href={activePreAi.href} className="block group overflow-hidden">
-                    <img
-                      src={activePreAi.image}
-                      alt={`${activePreAi.title} cover`}
-                      className="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.02]"
-                    />
-                  </Link>
-                </figure>
-
-                <div className="pt-7 max-w-[60ch] space-y-6">
-                  <p className="text-[1.04rem] leading-[1.65] text-[#2B3D41]">{activePreAi.summary}</p>
-                  <div className="flex flex-wrap gap-3">
-                    <Link href={activePreAi.href} className={BTN_PRIMARY}>
-                      Read case study
-                    </Link>
-                  </div>
-                </div>
-              </article>
+              <ProjectCard
+                meta={[activePreAi.kind, activePreAi.year]}
+                title={activePreAi.title}
+                summary={activePreAi.summary}
+                image={activePreAi.image}
+                imageAlt={`${activePreAi.title} cover`}
+                href={activePreAi.href}
+              />
             )}
           </div>
         </section>
