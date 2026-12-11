@@ -106,122 +106,213 @@ export const WORK: Work[] = [
   {
     slug: "urducanvas",
     title: "UrduCanvas → Musawwir AI",
-    kind: "Creative tools · 0 → 1 and AI",
+    kind: "AI product · Arabic design studio",
     year: "2023–26",
     accent: "#B45309",
-    cover: C("urducanvas"),
+    cover: "/images/musawwir/landing.jpg",
     summary:
-      "A browser editor for Urdu design that reached 2,500–3,000 users through search, then an AI model that outputs editable layouts instead of flat images.",
-    tags: ["0 → 1 product", "Pricing lesson", "Fine-tuning", "RTL UX"],
+      "An Urdu design editor that grew to 2,500–3,000 users, rebuilt as Musawwir: an AI design studio where a team of agents turns one sentence into an editable Arabic post.",
+    tags: ["0 → 1 product", "Multi-agent AI", "Arabic / RTL", "MCP"],
     featured: true,
     page: {
-      kicker: "Case study · Creative tools · 2023–2026",
-      lead: "Two attempts at better Urdu design tools: a browser editor people found on their own, then an AI model that designs in editable layers.",
+      kicker: "Case study · AI product, idea to live · 2023–2026",
+      lead: "Describe it, and AI designs it in Arabic. A team of AI agents turns a one-line brief into a finished post or a whole campaign, and every word, photo and shape stays editable.",
       meta: [
-        { icon: Target, label: "Role", value: "Creator and product lead (UrduCanvas); AI builder (Musawwir)" },
-        { icon: Code2, label: "Built with", value: "MERN stack with AI-assisted coding; Qwen 2.5 (~3B) fine-tune" },
-        { icon: Users, label: "Reach", value: "2,500–3,000 registered users in year one, all from search" },
-        { icon: Brain, label: "Context", value: "Self-initiated product · GIKI applied-AI bootcamp capstone" },
+        { icon: Target, label: "Role", value: "Founder: product, AI system, design and build" },
+        { icon: Globe, label: "Market", value: "Businesses in the Gulf and the wider Arab world" },
+        { icon: Code2, label: "Built with", value: "Next.js · FastAPI · PydanticAI · FLUX · Supabase" },
+        { icon: Rocket, label: "Status", value: "Live in free beta, plus a connector for Claude" },
+      ],
+      links: [
+        { href: "https://musawwir.app", label: "Open musawwir.app" },
+        { href: "https://musawwir.app/claude", label: "Musawwir for Claude" },
       ],
       sections: [
         {
           blocks: [
             {
               type: "head",
-              eyebrow: "The problem",
-              title: "Urdu creators had no good tool in the browser.",
-              intro:
-                "Mainstream design tools handled Nastaliq kerning, ligatures and right-to-left layouts poorly, so creators were stuck with heavy desktop software or patchy mobile apps.",
+              eyebrow: "How it got here",
+              title: "Three attempts at the same problem.",
+              intro: "Design tools treat right-to-left scripts as an afterthought. I've been working on that gap since 2023, and each version taught the next one something.",
             },
             {
-              type: "figure",
-              frame: "browser",
-              narrow: true,
-              item: {
-                src: "/images/urducanvas.jpg",
-                alt: "UrduCanvas: a browser-based Urdu poster and typography editor",
-                caption: "UrduCanvas: a canvas editor with Urdu typography presets, templates and layers.",
-              },
+              type: "cards",
+              numbered: true,
+              columns: 3,
+              items: [
+                {
+                  title: "UrduCanvas · 2023–24",
+                  text: "A browser editor for Urdu posters and posts. It reached 2,500–3,000 users from search alone, but a paid plan showed people wouldn't pay, so I wound it down.",
+                },
+                {
+                  title: "Bootcamp capstone · 2026",
+                  text: "I fine-tuned a small 3B model to output editable layouts as data. It finished only 13 of 75 test runs, which showed me the effort belonged in the system around the model.",
+                },
+                {
+                  title: "Musawwir AI · 2026",
+                  text: "Rebuilt from scratch for Arabic and a bigger market: hosted models, a team of agents, real typesetting, and a critic that checks every render.",
+                },
+              ],
             },
           ],
         },
         {
           tone: "soft",
           blocks: [
-            { type: "head", eyebrow: "UrduCanvas · 2023–24", title: "From an empty canvas to thousands of users." },
             {
-              type: "stats",
-              items: [
-                { value: "2,500–3K", label: "Registered users in the first year" },
-                { value: "$0", label: "Ad spend: all growth came from search" },
-                { value: "0 → 1", label: "Designed, built and launched" },
-              ],
+              type: "head",
+              eyebrow: "The problem",
+              title: "Arabic design is an afterthought, in design tools and in AI.",
             },
             {
               type: "cards",
-              numbered: true,
-              columns: 4,
+              columns: 3,
               items: [
-                { title: "Creator workflow mapping", text: "How people make Urdu poetry posts, thumbnails and posters without desktop design skills." },
-                { title: "Canvas and RTL toolbar", text: "Fonts, stroke and shadow presets, layers and export, always visible instead of buried in panels." },
-                { title: "Organic growth loop", text: "Indexed Urdu design templates brought steady sign-ups from search." },
-                { title: "An honest pricing test", text: "A paid plan tested whether usage meant willingness to pay." },
-              ],
-            },
-          ],
-        },
-        {
-          blocks: [
-            {
-              type: "head",
-              eyebrow: "The lesson",
-              title: "Traffic is not the same as willingness to pay.",
-              intro:
-                "The paid-plan test showed weak willingness to pay, so I wound UrduCanvas down instead of pouring more time in. That lesson shaped Guestnix: test what people will pay for early, with real customers.",
-            },
-          ],
-        },
-        {
-          tone: "dark",
-          blocks: [
-            {
-              type: "head",
-              eyebrow: "Musawwir AI · 2026",
-              title: "An AI that designs in layers, not pixels.",
-              intro:
-                "Image generators produce flat pictures a designer can't edit or localise. For my applied-AI capstone I fine-tuned an open model to output the layout itself, as structured data an editor can open.",
-            },
-            {
-              type: "code",
-              caption: "The kind of output Musawwir is trained to produce: a canvas, Urdu text layers and asset slots.",
-              code: `{
-  "canvas": { "width": 1080, "height": 1080 },
-  "layers": [
-    { "type": "urdu_text", "role": "headline", "font": "Nastaliq", "box": [96, 140, 888, 260] },
-    { "type": "urdu_text", "role": "body", "box": [96, 430, 888, 180] },
-    { "type": "asset", "query": "lantern, night market", "box": [600, 640, 380, 380] }
-  ]
-}`,
-            },
-          ],
-        },
-        {
-          blocks: [
-            {
-              type: "cards",
-              numbered: true,
-              columns: 4,
-              items: [
-                { title: "Schema first", text: "A strict JSON format for canvas size, text hierarchy and Urdu text properties that web editors can read." },
-                { title: "Fine-tuning a 3B model", text: "Structured layout examples to teach Qwen 2.5 (~3B) to return valid, editable JSON." },
-                { title: "Asset retrieval", text: "Layout slots matched to graphic assets from a partial retrieval index." },
-                { title: "Failure analysis", text: "Overlap errors and retrieval misses documented to guide model size and evaluation." },
+                { icon: Type, title: "AI can't write Arabic", text: "Image models garble joined, right-to-left script, so AI posters ship with fake text." },
+                { icon: Layers, title: "A flat image isn't a design", text: "Businesses change prices and dates every week. A single JPEG can't be edited." },
+                { icon: Globe, title: "Culture gets lost", text: "Generic prompts and stock photos bring the wrong city or the wrong dress." },
               ],
             },
             {
               type: "text",
               paragraphs: [
-                "What it taught me: at 3B parameters, spatial reasoning is the weak point, and retrieval is only as good as its metadata. Both shaped how I design and evaluate agent output in Guestnix: structured output, separate stages, each measured on its own.",
+                "The bet: let AI do what it's good at (ideas, copy, composition, photos) and let code do what AI is bad at (setting Arabic type and measuring the layout). The result is a layered document, not a picture.",
+              ],
+            },
+          ],
+        },
+        {
+          blocks: [
+            { type: "head", eyebrow: "The product", title: "One brief in. An editable design out." },
+            {
+              type: "text",
+              paragraphs: [
+                "Brief. Describe a post or a 3–6 post campaign in Arabic, English or Roman Urdu, with your brand kit and format. A prompt coach turns a rough request into a complete brief.",
+              ],
+              aside: { src: "/images/musawwir/studio-brief.jpg", alt: "Musawwir studio brief screen", caption: "The studio: a post or a whole campaign from one brief." },
+              asideFrame: "browser",
+            },
+            {
+              type: "text",
+              paragraphs: [
+                "Agents. A copywriter, an art director, an image agent and a critic work in turn, and every step streams into the panel, so you see what the AI decided and why.",
+              ],
+              aside: { src: "/images/musawwir/agent-timeline-top.jpg", alt: "Agent timeline in the studio panel", caption: "Replay of a real run, from first idea to final pick." },
+            },
+            {
+              type: "gallery",
+              columns: 2,
+              frame: "browser",
+              items: [
+                { src: "/images/musawwir/editor-inspector.jpg", alt: "Editor with an Arabic headline selected", caption: "Every layer stays editable: real Arabic type with right-to-left alignment, kashida and font controls." },
+                { src: "/images/musawwir/editor-rtl.jpg", alt: "Editor interface in Arabic, right to left", caption: "The whole interface mirrors for Arabic speakers. 18 tested type systems let the AI pick fonts by mood." },
+              ],
+            },
+          ],
+        },
+        {
+          tone: "soft",
+          blocks: [
+            {
+              type: "head",
+              eyebrow: "How the AI works",
+              title: "AI decides. Code produces. The AI checks its own work.",
+              intro: "It works like a small studio. Language models make the judgement calls; plain code handles anything that has to be exact.",
+            },
+            {
+              type: "cards",
+              numbered: true,
+              columns: 4,
+              items: [
+                { title: "Art director", text: "Reads the brief, pitches two ideas and plans the layers." },
+                { title: "Image agent", text: "Generates photos with FLUX and cuts subjects out. A vision model rejects off-brief or text-filled images." },
+                { title: "Type engine (code)", text: "Sets and measures every Arabic line in the real editor." },
+                { title: "Critic", text: "Looks at the render, scores it, lists fixes and keeps the best version." },
+              ],
+            },
+            {
+              type: "figure",
+              narrow: true,
+              item: {
+                src: "/images/musawwir/draft-vs-polished.jpg",
+                alt: "First draft scored 6 out of 10 next to the polished version scored 8 out of 10",
+                caption: "Same real run, a Ramadan iftar offer for a Riyadh restaurant. Left: first render, critic 6/10, text overflows and the photo gets lost. Right: after the art director saw its own render and the critic's notes, 8/10. A redo only replaces the draft if it scores higher.",
+              },
+            },
+          ],
+        },
+        {
+          blocks: [
+            { type: "head", eyebrow: "Key decisions", title: "The trade-offs that shaped it." },
+            {
+              type: "cards",
+              columns: 2,
+              items: [
+                { icon: Brain, title: "No fine-tuning", text: "Hosted open models with fallbacks. Models improve every month, so the lasting value is the system around them." },
+                { icon: Type, title: "Code sets the text", text: "Image models can't spell Arabic, and real text layers are what make a design editable." },
+                { icon: LayoutGrid, title: "Building blocks, not templates", text: "Templates all looked alike and free-form layouts looked messy. Ten rounds of testing landed on professional blocks the AI composes." },
+                { icon: Search, title: "Render, look, fix", text: "Free models make layout mistakes they can see but can't predict, so every design is rendered and reviewed before you see it." },
+              ],
+            },
+            {
+              type: "text",
+              paragraphs: [
+                "A reality check: I gave the same brief for a Saudi fintech brand to Canva's AI. It used a Dubai skyline for a Saudi brand, and its output was editable too. So I dropped \"editable layers\" as the pitch and rewrote it around what actually stands out: Arabic-first quality, and an AI that checks its own render.",
+              ],
+            },
+          ],
+        },
+        {
+          tone: "soft",
+          blocks: [
+            { type: "head", eyebrow: "Output", title: "What it makes.", intro: "Each one is a layered Arabic document, made from a single sentence, that you can open and edit." },
+            {
+              type: "gallery",
+              columns: 4,
+              items: [
+                { src: "/images/musawwir/out-coffee.jpg", alt: "Coffee launch post" },
+                { src: "/images/musawwir/out-ramadan.jpg", alt: "Ramadan greeting" },
+                { src: "/images/musawwir/out-fintech.jpg", alt: "Fintech app post" },
+                { src: "/images/musawwir/out-resort.jpg", alt: "Resort offer" },
+                { src: "/images/musawwir/out-burger.jpg", alt: "Burger delivery post" },
+                { src: "/images/musawwir/out-national-day.jpg", alt: "National day post" },
+                { src: "/images/musawwir/out-oud.jpg", alt: "Oud perfume launch" },
+                { src: "/images/musawwir/out-honey.jpg", alt: "Sidr honey post" },
+              ],
+            },
+          ],
+        },
+        {
+          blocks: [
+            {
+              type: "head",
+              eyebrow: "Musawwir for Claude",
+              title: "Design in Arabic, right from Claude.",
+              intro: "Musawwir also runs as an MCP connector. Ask Claude for a design in plain words, and it builds it as real layers in your Musawwir account.",
+            },
+            {
+              type: "text",
+              paragraphs: [
+                "Twelve tools cover the whole workflow: read the design guide, pick fonts, search 3,000 ornaments, generate photos, create and edit layers, and export.",
+                "The key one is render_preview. It returns measured warnings, like text overflowing its box, so any model can see and fix its own layout. Claude only gets access after the user signs in and clicks Allow.",
+              ],
+              aside: { src: "/images/musawwir/claude-chat.jpg", alt: "Claude designing a Ramadan greeting with Musawwir tools", caption: "Claude reads the guide, builds the design, then gives the headline more room before showing it." },
+            },
+          ],
+        },
+        {
+          tone: "soft",
+          blocks: [
+            { type: "head", eyebrow: "What I learned", title: "Three lessons I'd bring to any AI product." },
+            {
+              type: "cards",
+              numbered: true,
+              columns: 3,
+              items: [
+                { title: "Split judgement from precision", text: "Models are good at ideas and bad at measuring pixels. Give each job to the side that's good at it." },
+                { title: "Let the model see its output", text: "The biggest quality jump came from showing the model its own render with measured notes." },
+                { title: "Check what people will pay for early", text: "UrduCanvas had users but no buyers. Musawwir is free in beta while I find out what's worth paying for." },
               ],
             },
           ],
