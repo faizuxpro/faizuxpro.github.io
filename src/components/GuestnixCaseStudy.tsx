@@ -1,5 +1,6 @@
 import { Bot, Code2, Layers, Target } from "lucide-react";
 import { PROFILE } from "@/data/profile";
+import { EmailLink } from "@/components/EmailLink";
 import { CaseHeader, CaseNav, CaseShell, Eyebrow, WRAP, type NavProject } from "@/components/case/ui";
 import {
   GX,
@@ -510,12 +511,12 @@ export function GuestnixCaseStudy({
               >
                 Visit {GX.liveDisplay}
               </a>
-              <a
-                href={`mailto:${PROFILE.email}?subject=Guestnix%20walkthrough`}
+              <EmailLink
+                subject="Guestnix walkthrough"
                 className="inline-flex items-center h-12 px-6 rounded-xl border-[1.5px] border-[#0E292E] text-[#0E292E] font-semibold hover:bg-[#0E292E] hover:text-white transition-colors"
               >
                 Ask for a walkthrough
-              </a>
+              </EmailLink>
             </div>
           </div>
 

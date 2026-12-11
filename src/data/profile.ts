@@ -35,7 +35,6 @@ export const PROFILE = {
     "I bridge product ownership, human-AI interaction design and fast, working builds: from written specs, guardrails and evaluation cases to Figma systems and a running product.",
   availability: "Open to product roles on AI teams, and to AI agent and design projects · Remote, UK/EU & US ET overlap",
   location: "Rawalpindi, Pakistan (UTC+5)",
-  email: "faizulhassan.edu@gmail.com",
   linkedin: "https://www.linkedin.com/in/itsfaizsi",
   linkedinDisplay: "linkedin.com/in/itsfaizsi",
   guestnixUrl: "https://guestnix.com",

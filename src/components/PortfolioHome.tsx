@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { PROFILE } from "@/data/profile";
+import { EmailLink } from "@/components/EmailLink";
 import { CASE_STUDIES } from "@/data/projects";
 import wpData from "@/data/pre-ai-content.json";
 
@@ -704,19 +705,16 @@ export function PortfolioHome() {
         >
           <h2 className="text-[0.85rem] font-medium text-[#526468]">Contact</h2>
           <div className="space-y-6">
-            <a
-              href={`mailto:${PROFILE.email}`}
-              className="block w-fit text-[clamp(1.5rem,3.2vw,3.1rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-[#0C1B1E] hover:text-[#0E6B62] transition-colors"
-            >
-              {PROFILE.email}
-            </a>
+            <EmailLink className="block w-fit text-[clamp(1.5rem,3.2vw,3.1rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-[#0C1B1E] hover:text-[#0E6B62] transition-colors">
+              Let&rsquo;s work together &rarr;
+            </EmailLink>
             <p className="max-w-[52ch] text-[1rem] leading-[1.55] text-[#2B3D41]">
               {PROFILE.availability}
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
-              <a href={`mailto:${PROFILE.email}`} className={BTN_PRIMARY}>
+              <EmailLink className={BTN_PRIMARY}>
                 Email me
-              </a>
+              </EmailLink>
               <a href={PROFILE.resumePath} target="_blank" rel="noopener noreferrer" className={BTN_GHOST}>
                 Resume (PDF)
               </a>
