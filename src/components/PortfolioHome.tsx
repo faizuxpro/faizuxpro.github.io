@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { BookOpen, ExternalLink, Globe } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import { EmailLink } from "@/components/EmailLink";
 import { CASE_STUDIES } from "@/data/projects";
@@ -119,13 +120,24 @@ function ProjectCard({
         <h3 className="text-[clamp(1.85rem,3vw,2.85rem)] font-semibold tracking-[-0.032em] leading-[1.1] max-w-[20ch]">
           {title}
         </h3>
-        <div className="flex flex-wrap gap-3 shrink-0">
-          <Link href={href} className={BTN_PRIMARY}>
+        <div className="flex flex-wrap gap-2.5 shrink-0">
+          <Link
+            href={href}
+            className="inline-flex items-center gap-2 h-11 pl-4 pr-5 rounded-full bg-[#0E292E] text-white text-[0.92rem] font-semibold shadow-[0_6px_16px_-8px_rgba(14,41,46,0.6)] hover:bg-[#0E6B62] transition-colors"
+          >
+            <BookOpen className="w-[18px] h-[18px]" strokeWidth={2} aria-hidden />
             Read case study
           </Link>
           {live && (
-            <a href={live.href} target="_blank" rel="noopener noreferrer" className={BTN_GHOST}>
+            <a
+              href={live.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 h-11 pl-4 pr-5 rounded-full bg-white border border-[#C9D6D4] text-[#0E292E] text-[0.92rem] font-semibold hover:border-[#0E292E] hover:bg-[#F3F6F5] transition-colors"
+            >
+              <Globe className="w-[18px] h-[18px] text-[#0E6B62]" strokeWidth={2} aria-hidden />
               Visit live site
+              <ExternalLink className="w-3.5 h-3.5 text-[#6B7E82]" strokeWidth={2} aria-hidden />
             </a>
           )}
         </div>
