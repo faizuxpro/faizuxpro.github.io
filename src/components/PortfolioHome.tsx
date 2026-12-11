@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { BookOpen, ExternalLink, Globe } from "lucide-react";
+import { ArrowUpRight, BookOpen } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import { EmailLink } from "@/components/EmailLink";
 import { CASE_STUDIES } from "@/data/projects";
@@ -94,7 +94,6 @@ function ProjectCard({
   href,
   facts,
   live,
-  origin,
 }: {
   meta: string[];
   title: string;
@@ -103,47 +102,43 @@ function ProjectCard({
   imageAlt: string;
   href: string;
   facts: { label: string; value: string }[];
-  live?: { href: string; label: string };
-  origin?: { image: string; text: string };
+  live?: { href: string; label: string; logo: string };
 }) {
   return (
     <article>
-      <p className="flex flex-wrap gap-x-2.5 gap-y-1 text-[0.82rem] font-medium text-[#526468] mb-3">
-        {meta.map((m, i) => (
-          <span key={m} className="inline-flex items-center gap-2.5">
-            {i > 0 && <span aria-hidden className="text-[#B8C6C4]">·</span>}
-            {m}
-          </span>
-        ))}
-      </p>
-      <h3 className="text-[clamp(1.85rem,3vw,2.85rem)] font-semibold tracking-[-0.032em] leading-[1.1] max-w-[22ch]">
-        {title}
-      </h3>
-
-      <figure className="mt-6 m-0 border border-[#DCE4E3] bg-white rounded-2xl overflow-hidden">
+      <figure className="m-0 border border-[#DCE4E3] bg-white rounded-2xl overflow-hidden">
         <figcaption className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3 border-b border-[#DCE4E3]">
-          <span className="text-[0.84rem] font-medium text-[#526468]">{live ? live.label : "Case study"}</span>
-          <div className="flex flex-wrap gap-2.5 shrink-0">
+          <span className="flex flex-wrap gap-x-2 text-[0.82rem] font-medium text-[#526468]">
+            {meta.map((m, i) => (
+              <span key={m}>
+                {i > 0 && <span aria-hidden className="mr-2 text-[#B8C6C4]">·</span>}
+                {m}
+              </span>
+            ))}
+          </span>
+          <span className="flex flex-wrap gap-2">
             <Link
               href={href}
-              className="inline-flex items-center gap-2 h-11 pl-4 pr-5 rounded-full bg-[#0E292E] text-white text-[0.92rem] font-semibold shadow-[0_6px_16px_-8px_rgba(14,41,46,0.6)] hover:bg-[#0E6B62] transition-colors"
+              className="group/btn inline-flex items-center gap-2.5 h-10 pl-1.5 pr-4 rounded-full bg-[#0E292E] text-white text-[0.88rem] font-semibold hover:bg-[#0E6B62] transition-colors"
             >
-              <BookOpen className="w-[18px] h-[18px]" strokeWidth={2} aria-hidden />
-              Read case study
+              <span className="grid place-items-center w-7 h-7 rounded-full bg-white/12 group-hover/btn:bg-white/20">
+                <BookOpen className="w-4 h-4" strokeWidth={2} aria-hidden />
+              </span>
+              Case study
             </Link>
             {live && (
               <a
                 href={live.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 h-11 pl-4 pr-5 rounded-full bg-white border border-[#C9D6D4] text-[#0E292E] text-[0.92rem] font-semibold hover:border-[#0E292E] hover:bg-[#F3F6F5] transition-colors"
+                className="inline-flex items-center gap-2.5 h-10 pl-1.5 pr-3.5 rounded-full bg-white border border-[#C9D6D4] text-[#0E292E] text-[0.88rem] font-semibold hover:border-[#0E292E] transition-colors"
               >
-                <Globe className="w-[18px] h-[18px] text-[#0E6B62]" strokeWidth={2} aria-hidden />
-                Visit live site
-                <ExternalLink className="w-3.5 h-3.5 text-[#6B7E82]" strokeWidth={2} aria-hidden />
+                <img src={live.logo} alt="" className="w-7 h-7 rounded-full bg-[#F3F6F5] p-1" />
+                {live.label}
+                <ArrowUpRight className="w-4 h-4 text-[#6B7E82]" strokeWidth={2} aria-hidden />
               </a>
             )}
-          </div>
+          </span>
         </figcaption>
         <Link href={href} className="block bg-[#F3F6F5] p-3 sm:p-4 group" aria-label={`Read the ${title} case study`}>
           <img
@@ -154,7 +149,7 @@ function ProjectCard({
         </Link>
       </figure>
 
-      <p className="mt-6 max-w-[60ch] text-[1.04rem] leading-[1.65] text-[#2B3D41]">{summary}</p>
+      <p className="mt-6 max-w-[62ch] text-[1.04rem] leading-[1.65] text-[#2B3D41]">{summary}</p>
 
       <dl className="mt-6 grid sm:grid-cols-3 gap-x-8 gap-y-4 border-t border-[#DCE4E3] pt-5">
         {facts.map((f) => (
@@ -164,13 +159,6 @@ function ProjectCard({
           </div>
         ))}
       </dl>
-
-      {origin && (
-        <div className="mt-6 flex items-center gap-4 rounded-2xl border border-[#DCE4E3] p-3 pr-5">
-          <img src={origin.image} alt="UrduCanvas homepage" className="w-28 sm:w-36 h-auto rounded-lg shrink-0" />
-          <p className="text-[0.9rem] leading-[1.5] text-[#2B3D41]">{origin.text}</p>
-        </div>
-      )}
     </article>
   );
 }
@@ -361,7 +349,7 @@ export function PortfolioHome() {
                   { label: "Proof", value: "1,100+ automated tests, 78+ agent eval cases, two security audits" },
                   { label: "Status", value: "Live at guestnix.com" },
                 ]}
-                live={{ href: PROFILE.guestnixUrl, label: "guestnix.com" }}
+                live={{ href: PROFILE.guestnixUrl, label: "guestnix.com", logo: "/images/guestnix/mark-ink.svg" }}
               />
             )}
 
@@ -371,7 +359,7 @@ export function PortfolioHome() {
                 meta={["AI product", "Arabic design", "2023–26", "Live beta"]}
                 title="An AI design studio for Arabic social posts"
                 summary="Type one sentence and a team of AI agents writes the Arabic copy, makes the photos and lays out a post you can edit layer by layer. It also works inside Claude as a connector."
-                image="/images/musawwir/landing.jpg"
+                image="/images/covers/musawwir.jpg"
                 imageAlt="Musawwir AI homepage with example Arabic posts"
                 href="/projects/musawwir-ai"
                 facts={[
@@ -379,11 +367,7 @@ export function PortfolioHome() {
                   { label: "Proof", value: "Live beta, 12-tool MCP connector, critic that scores every design" },
                   { label: "Started as", value: "UrduCanvas, an Urdu editor with 2,500–3,000 users" },
                 ]}
-                live={{ href: "https://musawwir.app", label: "musawwir.app" }}
-                origin={{
-                  image: "/images/urducanvas.jpg",
-                  text: "2023–24: UrduCanvas, a browser editor for Urdu posters. It grew to 2,500–3,000 users from search, but nobody paid, so I shut it down and rebuilt the idea as Musawwir.",
-                }}
+                live={{ href: "https://musawwir.app", label: "musawwir.app", logo: "/images/musawwir/mark.svg" }}
               />
             )}
 
