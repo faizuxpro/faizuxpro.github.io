@@ -115,34 +115,25 @@ function ProjectCard({
           </span>
         ))}
       </p>
-      <h3 className="text-[clamp(1.85rem,3vw,2.85rem)] font-semibold tracking-[-0.032em] leading-[1.1] max-w-[22ch]">
-        {title}
-      </h3>
-      <p className="mt-4 max-w-[60ch] text-[1.04rem] leading-[1.65] text-[#2B3D41]">{summary}</p>
-
-      <div className="mt-6 flex flex-wrap items-center gap-3">
-        <Link href={href} className={BTN_PRIMARY}>
-          Read the case study <span aria-hidden>→</span>
-        </Link>
-        {live && (
-          <a
-            href={live.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`${BTN} border-[1.5px] border-[#0E6B62] bg-[#E7F6F1] text-[#0E6B62] hover:bg-[#0E6B62] hover:text-white`}
-          >
-            <span className="relative flex h-2.5 w-2.5" aria-hidden>
-              <span className="absolute inline-flex h-full w-full rounded-full bg-[#22C55E] opacity-60 animate-ping" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#16A34A]" />
-            </span>
-            Live · {live.label} <span aria-hidden>↗</span>
-          </a>
-        )}
+      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
+        <h3 className="text-[clamp(1.85rem,3vw,2.85rem)] font-semibold tracking-[-0.032em] leading-[1.1] max-w-[20ch]">
+          {title}
+        </h3>
+        <div className="flex flex-wrap gap-3 shrink-0">
+          <Link href={href} className={BTN_PRIMARY}>
+            Read case study
+          </Link>
+          {live && (
+            <a href={live.href} target="_blank" rel="noopener noreferrer" className={BTN_GHOST}>
+              Visit live site
+            </a>
+          )}
+        </div>
       </div>
 
       <Link
         href={href}
-        className="mt-7 block bg-[#F3F6F5] border border-[#DCE4E3] rounded-2xl p-4 sm:p-6 group"
+        className="mt-6 block bg-[#F3F6F5] border border-[#DCE4E3] rounded-2xl p-3 sm:p-4 group"
         aria-label={`Read the ${title} case study`}
       >
         <img
@@ -151,6 +142,8 @@ function ProjectCard({
           className="w-full h-auto block rounded-lg shadow-[0_18px_44px_-22px_rgba(12,27,30,0.22)] transition-transform duration-300 group-hover:-translate-y-1"
         />
       </Link>
+
+      <p className="mt-6 max-w-[60ch] text-[1.04rem] leading-[1.65] text-[#2B3D41]">{summary}</p>
 
       <dl className="mt-6 grid sm:grid-cols-3 gap-x-8 gap-y-4 border-t border-[#DCE4E3] pt-5">
         {facts.map((f) => (
@@ -167,7 +160,6 @@ function ProjectCard({
           <p className="text-[0.9rem] leading-[1.5] text-[#2B3D41]">{origin.text}</p>
         </div>
       )}
-
     </article>
   );
 }
