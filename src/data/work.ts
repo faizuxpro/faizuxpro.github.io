@@ -124,8 +124,8 @@ export const WORK: Work[] = [
         { icon: Rocket, label: "Status", value: "Free public beta, plus a Claude connector" },
       ],
       links: [
-        { href: "https://musawwir.app", label: "Open musawwir.app" },
-        { href: "https://musawwir.app/claude", label: "Musawwir for Claude" },
+        { href: "https://musawwir.app", label: "musawwir.app" },
+        { href: "https://musawwir.app/claude", label: "musawwir.app/claude" },
       ],
       sections: [
         {

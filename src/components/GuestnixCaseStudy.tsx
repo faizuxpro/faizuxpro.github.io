@@ -134,7 +134,7 @@ export function GuestnixCaseStudy({
         lead={GX.lead}
         cover={GX.images.cover}
         coverAlt="Guestnix Inbox with a drafted guest reply waiting for approval, and the eight AI specialists"
-        links={[{ href: GX.liveUrl, label: `Visit ${GX.liveDisplay}` }]}
+        links={[{ href: GX.liveUrl, label: GX.liveDisplay }]}
         meta={[
           { icon: Target, label: GX.meta[0].label, value: GX.meta[0].value },
           { icon: Bot, label: GX.meta[1].label, value: GX.meta[1].value },
@@ -509,7 +509,7 @@ export function GuestnixCaseStudy({
                 rel="noopener noreferrer"
                 className="inline-flex items-center h-12 px-6 rounded-xl bg-[#0E6B62] text-white font-semibold hover:bg-[#0E292E] transition-colors"
               >
-                Visit {GX.liveDisplay}
+                {GX.liveDisplay}
               </a>
               <EmailLink
                 subject="Guestnix walkthrough"
