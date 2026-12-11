@@ -120,6 +120,26 @@ function ProjectCard({
       </h3>
       <p className="mt-4 max-w-[60ch] text-[1.04rem] leading-[1.65] text-[#2B3D41]">{summary}</p>
 
+      <div className="mt-6 flex flex-wrap items-center gap-3">
+        <Link href={href} className={BTN_PRIMARY}>
+          Read the case study <span aria-hidden>→</span>
+        </Link>
+        {live && (
+          <a
+            href={live.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${BTN} border-[1.5px] border-[#0E6B62] bg-[#E7F6F1] text-[#0E6B62] hover:bg-[#0E6B62] hover:text-white`}
+          >
+            <span className="relative flex h-2.5 w-2.5" aria-hidden>
+              <span className="absolute inline-flex h-full w-full rounded-full bg-[#22C55E] opacity-60 animate-ping" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#16A34A]" />
+            </span>
+            Live · {live.label} <span aria-hidden>↗</span>
+          </a>
+        )}
+      </div>
+
       <Link
         href={href}
         className="mt-7 block bg-[#F3F6F5] border border-[#DCE4E3] rounded-2xl p-4 sm:p-6 group"
@@ -148,16 +168,6 @@ function ProjectCard({
         </div>
       )}
 
-      <div className="mt-7 flex flex-wrap gap-3">
-        <Link href={href} className={BTN_PRIMARY}>
-          Read the case study
-        </Link>
-        {live && (
-          <a href={live.href} target="_blank" rel="noopener noreferrer" className={BTN_GHOST}>
-            {live.label} ↗
-          </a>
-        )}
-      </div>
     </article>
   );
 }
@@ -348,7 +358,7 @@ export function PortfolioHome() {
                   { label: "Proof", value: "1,100+ automated tests, 78+ agent eval cases, two security audits" },
                   { label: "Status", value: "Live at guestnix.com" },
                 ]}
-                live={{ href: PROFILE.guestnixUrl, label: "Visit guestnix.com" }}
+                live={{ href: PROFILE.guestnixUrl, label: "guestnix.com" }}
               />
             )}
 
@@ -366,7 +376,7 @@ export function PortfolioHome() {
                   { label: "Proof", value: "Live beta, 12-tool MCP connector, critic that scores every design" },
                   { label: "Started as", value: "UrduCanvas, an Urdu editor with 2,500–3,000 users" },
                 ]}
-                live={{ href: "https://musawwir.app", label: "Visit musawwir.app" }}
+                live={{ href: "https://musawwir.app", label: "musawwir.app" }}
                 origin={{
                   image: "/images/urducanvas.jpg",
                   text: "2023–24: UrduCanvas, a browser editor for Urdu posters. It grew to 2,500–3,000 users from search, but nobody paid, so I shut it down and rebuilt the idea as Musawwir.",
