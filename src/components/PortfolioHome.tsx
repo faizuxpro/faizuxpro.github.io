@@ -116,44 +116,43 @@ function ProjectCard({
           </span>
         ))}
       </p>
-      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
-        <h3 className="text-[clamp(1.85rem,3vw,2.85rem)] font-semibold tracking-[-0.032em] leading-[1.1] max-w-[20ch]">
-          {title}
-        </h3>
-        <div className="flex flex-wrap gap-2.5 shrink-0">
-          <Link
-            href={href}
-            className="inline-flex items-center gap-2 h-11 pl-4 pr-5 rounded-full bg-[#0E292E] text-white text-[0.92rem] font-semibold shadow-[0_6px_16px_-8px_rgba(14,41,46,0.6)] hover:bg-[#0E6B62] transition-colors"
-          >
-            <BookOpen className="w-[18px] h-[18px]" strokeWidth={2} aria-hidden />
-            Read case study
-          </Link>
-          {live && (
-            <a
-              href={live.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 h-11 pl-4 pr-5 rounded-full bg-white border border-[#C9D6D4] text-[#0E292E] text-[0.92rem] font-semibold hover:border-[#0E292E] hover:bg-[#F3F6F5] transition-colors"
-            >
-              <Globe className="w-[18px] h-[18px] text-[#0E6B62]" strokeWidth={2} aria-hidden />
-              Visit live site
-              <ExternalLink className="w-3.5 h-3.5 text-[#6B7E82]" strokeWidth={2} aria-hidden />
-            </a>
-          )}
-        </div>
-      </div>
+      <h3 className="text-[clamp(1.85rem,3vw,2.85rem)] font-semibold tracking-[-0.032em] leading-[1.1] max-w-[22ch]">
+        {title}
+      </h3>
 
-      <Link
-        href={href}
-        className="mt-6 block bg-[#F3F6F5] border border-[#DCE4E3] rounded-2xl p-3 sm:p-4 group"
-        aria-label={`Read the ${title} case study`}
-      >
-        <img
-          src={image}
-          alt={imageAlt}
-          className="w-full h-auto block rounded-lg shadow-[0_18px_44px_-22px_rgba(12,27,30,0.22)] transition-transform duration-300 group-hover:-translate-y-1"
-        />
-      </Link>
+      <figure className="mt-6 m-0 border border-[#DCE4E3] bg-white rounded-2xl overflow-hidden">
+        <figcaption className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3 border-b border-[#DCE4E3]">
+          <span className="text-[0.84rem] font-medium text-[#526468]">{live ? live.label : "Case study"}</span>
+          <div className="flex flex-wrap gap-2.5 shrink-0">
+            <Link
+              href={href}
+              className="inline-flex items-center gap-2 h-11 pl-4 pr-5 rounded-full bg-[#0E292E] text-white text-[0.92rem] font-semibold shadow-[0_6px_16px_-8px_rgba(14,41,46,0.6)] hover:bg-[#0E6B62] transition-colors"
+            >
+              <BookOpen className="w-[18px] h-[18px]" strokeWidth={2} aria-hidden />
+              Read case study
+            </Link>
+            {live && (
+              <a
+                href={live.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 h-11 pl-4 pr-5 rounded-full bg-white border border-[#C9D6D4] text-[#0E292E] text-[0.92rem] font-semibold hover:border-[#0E292E] hover:bg-[#F3F6F5] transition-colors"
+              >
+                <Globe className="w-[18px] h-[18px] text-[#0E6B62]" strokeWidth={2} aria-hidden />
+                Visit live site
+                <ExternalLink className="w-3.5 h-3.5 text-[#6B7E82]" strokeWidth={2} aria-hidden />
+              </a>
+            )}
+          </div>
+        </figcaption>
+        <Link href={href} className="block bg-[#F3F6F5] p-3 sm:p-4 group" aria-label={`Read the ${title} case study`}>
+          <img
+            src={image}
+            alt={imageAlt}
+            className="w-full h-auto block rounded-lg shadow-[0_18px_44px_-22px_rgba(12,27,30,0.22)] transition-transform duration-300 group-hover:-translate-y-1"
+          />
+        </Link>
+      </figure>
 
       <p className="mt-6 max-w-[60ch] text-[1.04rem] leading-[1.65] text-[#2B3D41]">{summary}</p>
 
