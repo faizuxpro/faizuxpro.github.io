@@ -21,38 +21,6 @@ function splitName(raw: string) {
   return { name, role };
 }
 
-function SegTabs({
-  value,
-  onChange,
-  options,
-}: {
-  value: string;
-  onChange: (id: string) => void;
-  options: { id: string; label: string }[];
-}) {
-  return (
-    <div role="tablist" className="inline-flex p-1 gap-1 bg-[#EEF3F2] rounded-xl">
-      {options.map((o) => {
-        const on = o.id === value;
-        return (
-          <button
-            key={o.id}
-            type="button"
-            role="tab"
-            aria-selected={on}
-            onClick={() => onChange(o.id)}
-            className={`h-8 px-3.5 rounded-lg text-[0.82rem] font-semibold cursor-pointer transition-colors ${
-              on ? "bg-[#0E292E] text-white" : "text-[#2B3D41] hover:bg-white"
-            }`}
-          >
-            {o.label}
-          </button>
-        );
-      })}
-    </div>
-  );
-}
-
 function tidy(text: string) {
   const t = text.replace(/\s*👍\s*/g, " ").trim();
   return t.endsWith("…") ? t : `${t.replace(/[\s."“”]+$/, "")}.`;
@@ -88,8 +56,8 @@ const CLIENT_LOGOS = [
 ];
 
 const MAIN_ITEMS = [
-  { id: "guestnix", label: "Guestnix", year: "2026", note: "AI operations for short-term rentals" },
-  { id: "musawwir", label: "Musawwir AI", year: "2023–26", note: "Started as UrduCanvas, an Urdu design editor" },
+  { id: "guestnix", label: "Guestnix", year: "2026", note: "AI property manager for short-term rentals" },
+  { id: "musawwir", label: "Musawwir AI", year: "2023–26", note: "AI design studio for Arabic social posts" },
 ];
 
 type PreAiProject = {
@@ -116,25 +84,93 @@ const PRE_AI_PROJECTS: PreAiProject[] = [
   { id: "identity", title: "Identity Systems", year: "2014–19", kind: "Branding", headline: "55+ brand marks and identities", summary: "55+ brand marks and visual identities for clients worldwide.", image: "/images/covers/identity.webp", href: "/projects/logoidentity_design" },
 ];
 
+function ProjectCard({
+  meta,
+  title,
+  summary,
+  image,
+  imageAlt,
+  href,
+  facts,
+  live,
+  origin,
+}: {
+  meta: string[];
+  title: string;
+  summary: string;
+  image: string;
+  imageAlt: string;
+  href: string;
+  facts: { label: string; value: string }[];
+  live?: { href: string; label: string };
+  origin?: { image: string; text: string };
+}) {
+  return (
+    <article>
+      <p className="flex flex-wrap gap-x-2.5 gap-y-1 text-[0.82rem] font-medium text-[#526468] mb-3">
+        {meta.map((m, i) => (
+          <span key={m} className="inline-flex items-center gap-2.5">
+            {i > 0 && <span aria-hidden className="text-[#B8C6C4]">·</span>}
+            {m}
+          </span>
+        ))}
+      </p>
+      <h3 className="text-[clamp(1.85rem,3vw,2.85rem)] font-semibold tracking-[-0.032em] leading-[1.1] max-w-[22ch]">
+        {title}
+      </h3>
+      <p className="mt-4 max-w-[60ch] text-[1.04rem] leading-[1.65] text-[#2B3D41]">{summary}</p>
+
+      <Link
+        href={href}
+        className="mt-7 block bg-[#F3F6F5] border border-[#DCE4E3] rounded-2xl p-4 sm:p-6 group"
+        aria-label={`Read the ${title} case study`}
+      >
+        <img
+          src={image}
+          alt={imageAlt}
+          className="w-full h-auto block rounded-lg shadow-[0_18px_44px_-22px_rgba(12,27,30,0.22)] transition-transform duration-300 group-hover:-translate-y-1"
+        />
+      </Link>
+
+      <dl className="mt-6 grid sm:grid-cols-3 gap-x-8 gap-y-4 border-t border-[#DCE4E3] pt-5">
+        {facts.map((f) => (
+          <div key={f.label}>
+            <dt className="text-[0.78rem] font-medium text-[#6B7E82]">{f.label}</dt>
+            <dd className="m-0 mt-1 text-[0.93rem] leading-[1.5] text-[#0C1B1E]">{f.value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      {origin && (
+        <div className="mt-6 flex items-center gap-4 rounded-2xl border border-[#DCE4E3] p-3 pr-5">
+          <img src={origin.image} alt="UrduCanvas homepage" className="w-28 sm:w-36 h-auto rounded-lg shrink-0" />
+          <p className="text-[0.9rem] leading-[1.5] text-[#2B3D41]">{origin.text}</p>
+        </div>
+      )}
+
+      <div className="mt-7 flex flex-wrap gap-3">
+        <Link href={href} className={BTN_PRIMARY}>
+          Read the case study
+        </Link>
+        {live && (
+          <a href={live.href} target="_blank" rel="noopener noreferrer" className={BTN_GHOST}>
+            {live.label} ↗
+          </a>
+        )}
+      </div>
+    </article>
+  );
+}
+
 export function PortfolioHome() {
   const [activeId, setActiveId] = useState<ExhibitId>("guestnix");
   const [preAiOpen, setPreAiOpen] = useState(false);
   const activePreAi = PRE_AI_PROJECTS.find((p) => p.id === activeId && p.id !== "xitplan");
 
-  // GuestNix interactive specimen state
-  const [guestnixView, setGuestnixView] = useState<"screen" | "gate">("screen");
-  const [doorFilled, setDoorFilled] = useState(false);
-  const [sent, setSent] = useState(false);
-
-  // Musawwir AI <- UrduCanvas evolution state
-  const [urduStage, setUrduStage] = useState<"v2" | "v1">("v2");
-
   // Client reviews expansion
   const [showAllReviews, setShowAllReviews] = useState(false);
 
   const guestnix = CASE_STUDIES.find((c) => c.slug === "guestnix")!;
-  const urducanvas = CASE_STUDIES.find((c) => c.slug === "urducanvas")!;
-  const musawwir = CASE_STUDIES.find((c) => c.slug === "musawwir-ai")!;
 
   return (
     <div
@@ -300,168 +336,42 @@ export function PortfolioHome() {
           <div className="min-w-0">
             {/* 1. GUESTNIX */}
             {activeId === "guestnix" && (
-              <article>
-                <h3 className="text-[clamp(1.85rem,3vw,2.85rem)] font-semibold tracking-[-0.032em] leading-[1.1] max-w-[22ch] mb-7">
-                  Eight specialist AI agents, one human approval gate
-                </h3>
-
-                <figure className="m-0 border border-[#DCE4E3] bg-white rounded-2xl overflow-hidden">
-                  <figcaption className="flex flex-wrap justify-between items-center gap-4 px-5 py-3.5 border-b border-[#DCE4E3] text-[0.84rem]">
-                    <span className="flex items-center gap-2.5 text-[#2B3D41] font-medium">
-                      Guestnix · AI operations for short-term rentals
-                    </span>
-                    <SegTabs
-                      value={guestnixView}
-                      onChange={(v) => setGuestnixView(v as "screen" | "gate")}
-                      options={[
-                        { id: "screen", label: "Product view" },
-                        { id: "gate", label: "Try the approval gate" },
-                      ]}
-                    />
-                  </figcaption>
-
-                  {guestnixView === "screen" ? (
-                    <Link href="/projects/guestnix" className="block bg-[#F3F6F5] p-4 sm:p-6 group">
-                      <img
-                        src={guestnix.heroImage}
-                        alt={guestnix.heroImageAlt}
-                        className="w-full h-auto block rounded-lg shadow-[0_18px_44px_-22px_rgba(12,27,30,0.22)] transition-transform duration-300 group-hover:-translate-y-1 rounded-lg"
-                      />
-                    </Link>
-                  ) : (
-                    <div className="bg-[#0E292E] text-[#F4F8F7] p-7 sm:p-10">
-                    <div className="space-y-6 max-w-2xl py-2">
-                      <p className="text-[0.85rem] text-[#A8C3C8]">
-                        Guest wrote: &ldquo;Our train arrives early — can we drop our bags at 11:30
-                        AM?&rdquo;
-                      </p>
-                      <p
-                        className="text-[clamp(1.25rem,1.9vw,1.6rem)] leading-[1.42] text-white"
-                        style={{ fontFamily: SERIF }}
-                      >
-                        Hi Aiko — Maria finishes turnover at 11:15 AM, so early bag drop at 11:30 AM
-                        works. Use side gate keypad code{" "}
-                        <button
-                          type="button"
-                          onClick={() => setDoorFilled(true)}
-                          className="bg-white/12 rounded-md px-2 py-0.5 text-[#A7F3D0] underline decoration-dotted underline-offset-4 cursor-pointer hover:bg-white/20"
-                        >
-                          {doorFilled ? "4829#" : "[Door code]"}
-                        </button>{" "}
-                        when you arrive.
-                      </p>
-                      <div className="flex flex-wrap items-center gap-6 pt-2 text-[0.85rem] text-[#B7CCD0]">
-                        {!doorFilled && (
-                          <span>
-                            Blocked — tap <strong className="text-white">[Door code]</strong> above.
-                            Agents never guess access pins.
-                          </span>
-                        )}
-                        {doorFilled && !sent && (
-                          <button
-                            type="button"
-                            onClick={() => setSent(true)}
-                            className="inline-flex items-center gap-2 h-11 px-5 rounded-xl bg-[#7CF0C8] text-[#0E292E] font-semibold cursor-pointer hover:bg-white transition-colors"
-                          >
-                            Approve &amp; send reply
-                          </button>
-                        )}
-                        {sent && (
-                          <span className="text-[#A7F3D0]">
-                            Sent via Channel Inbox · Audit #4821 logged (0 guesses).
-                          </span>
-                        )}
-                        {(doorFilled || sent) && (
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setDoorFilled(false);
-                              setSent(false);
-                            }}
-                            className="bg-transparent border-0 p-0 text-[#9AB6BB] hover:text-white underline underline-offset-4 cursor-pointer"
-                          >
-                            Reset
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                    </div>
-                  )}
-                </figure>
-
-                <div className="pt-7 max-w-[60ch] space-y-6">
-                  <p className="text-[1.04rem] leading-[1.65] text-[#2B3D41]">
-                    {guestnix.summary} Backed by 1,100+ automated tests, 78+ agent evaluation cases and two
-                    security audits.
-                  </p>
-                  <div className="flex flex-wrap gap-3">
-                    <a
-                      href={PROFILE.guestnixUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={BTN_LIVE}
-                    >
-                      Visit live product · guestnix.com
-                    </a>
-                    <Link href="/projects/guestnix" className={BTN_GHOST}>
-                      Read case study
-                    </Link>
-                  </div>
-                </div>
-              </article>
+              <ProjectCard
+                meta={["AI product", "Short-term rentals", "2026", "Live"]}
+                title="An AI property manager for short-term rentals"
+                summary="Eight AI agents handle guest messages, cleaning schedules and maintenance. Anything that matters, like a refund or a door code, waits for the manager to approve it."
+                image={guestnix.heroImage!}
+                imageAlt={guestnix.heroImageAlt!}
+                href="/projects/guestnix"
+                facts={[
+                  { label: "My role", value: "Creator and product lead: specs, UX, guardrails, built with AI coding agents" },
+                  { label: "Proof", value: "1,100+ automated tests, 78+ agent eval cases, two security audits" },
+                  { label: "Status", value: "Live at guestnix.com" },
+                ]}
+                live={{ href: PROFILE.guestnixUrl, label: "Visit guestnix.com" }}
+              />
             )}
 
-            {/* 2. MUSAWWIR AI (Evolution of UrduCanvas) */}
+            {/* 2. MUSAWWIR AI (grew out of UrduCanvas) */}
             {activeId === "musawwir" && (
-              <article>
-                <h3 className="text-[clamp(1.85rem,3vw,2.85rem)] font-semibold tracking-[-0.032em] leading-[1.1] max-w-[22ch] mb-7">
-                  From a 3,000-user Urdu editor to an AI design studio for Arabic
-                </h3>
-
-                <div className="border border-[#DCE4E3] bg-white rounded-2xl overflow-hidden">
-                  <div className="flex flex-wrap justify-between items-center gap-4 px-5 py-3.5 border-b border-[#DCE4E3] text-[0.84rem]">
-                    <span className="text-[#2B3D41] font-medium">Two products · 2023 – 2026</span>
-                    <SegTabs
-                      value={urduStage}
-                      onChange={(v) => setUrduStage(v as "v2" | "v1")}
-                      options={[
-                        { id: "v2", label: "Musawwir AI (2026)" },
-                        { id: "v1", label: "UrduCanvas v1 (2023–24)" },
-                      ]}
-                    />
-                  </div>
-                  <div className="bg-[#F3F6F5] p-4 sm:p-6">
-
-                  {urduStage === "v1" && urducanvas.heroImage ? (
-                    <img
-                      src={urducanvas.heroImage}
-                      alt={urducanvas.heroImageAlt}
-                      className="w-full h-auto block shadow-[0_18px_44px_-22px_rgba(12,27,30,0.22)] rounded-lg"
-                    />
-                  ) : (
-                    <img
-                      src="/images/musawwir/landing.jpg"
-                      alt="Musawwir AI: describe a post and AI designs it in Arabic"
-                      className="w-full h-auto block shadow-[0_18px_44px_-22px_rgba(12,27,30,0.22)] rounded-lg"
-                    />
-                  )}
-                  </div>
-                </div>
-
-                <div className="pt-7 max-w-[60ch] space-y-6">
-                  <p className="text-[1.04rem] leading-[1.65] text-[#2B3D41]">
-                    {urduStage === "v2" ? musawwir.summary : urducanvas.summary}
-                  </p>
-                  <div className="flex flex-wrap gap-3">
-                    <Link href="/projects/musawwir-ai" className={BTN_PRIMARY}>
-                      Musawwir AI case study
-                    </Link>
-                    <a href="https://musawwir.app" target="_blank" rel="noopener noreferrer" className={BTN_GHOST}>
-                      Open musawwir.app
-                    </a>
-                  </div>
-                </div>
-              </article>
+              <ProjectCard
+                meta={["AI product", "Arabic design", "2023–26", "Live beta"]}
+                title="An AI design studio for Arabic social posts"
+                summary="Type one sentence and a team of AI agents writes the Arabic copy, makes the photos and lays out a post you can edit layer by layer. It also works inside Claude as a connector."
+                image="/images/musawwir/landing.jpg"
+                imageAlt="Musawwir AI homepage with example Arabic posts"
+                href="/projects/musawwir-ai"
+                facts={[
+                  { label: "My role", value: "Founder: product, AI pipeline, design and build" },
+                  { label: "Proof", value: "Live beta, 12-tool MCP connector, critic that scores every design" },
+                  { label: "Started as", value: "UrduCanvas, an Urdu editor with 2,500–3,000 users" },
+                ]}
+                live={{ href: "https://musawwir.app", label: "Visit musawwir.app" }}
+                origin={{
+                  image: "/images/urducanvas.jpg",
+                  text: "2023–24: UrduCanvas, a browser editor for Urdu posters. It grew to 2,500–3,000 users from search, but nobody paid, so I shut it down and rebuilt the idea as Musawwir.",
+                }}
+              />
             )}
 
             {/* 3. XITPLAN */}
