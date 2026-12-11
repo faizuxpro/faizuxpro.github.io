@@ -218,7 +218,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: "musawwir-ai",
     title: "Musawwir AI",
-    subtitle: "Multi-agent AI design studio for editable Arabic posts and campaigns",
+    subtitle: "Fine-tuned open-weight model for editable JSON-based Urdu design layouts",
     category: "AI Research",
     period: "2026",
     role: "AI Systems & Design Builder (GIKI-SkyLabs Capstone)",
@@ -226,7 +226,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     featured: true,
     shotStatus: "architecture-preview",
     summary:
-      "An AI design studio for Arabic posts and campaigns. A team of agents writes the copy, makes the photos, sets real Arabic type and checks its own render, and every layer stays editable. Also usable from Claude as an MCP connector.",
+      "A two-week applied AI capstone that fine-tuned an open-weight 3B parameter model (Qwen 2.5) to emit structured, editable JSON design layouts in Urdu paired with partial design-asset retrieval.",
     problem:
       "Raster image generators produce flattened pixels that designers cannot edit, move, or localize for Urdu typography—making them unusable inside structured layout tools.",
     approach:
