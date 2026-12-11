@@ -73,10 +73,10 @@ type PreAiProject = {
 };
 
 const PRODUCT_UI = [
-  { title: "NOAH Portal", year: "2021", kind: "Procurement web app", text: "Item table, category filters and spend charts, so buyers compare projects without a spreadsheet.", image: "/images/covers/noah-portal.webp" },
-  { title: "Gas Detection HMI", year: "2021", kind: "Industrial touch screen", text: "Green, amber and red sensor states you can read from across the room, with Finnish labels.", image: "/images/covers/gas-detection.webp" },
-  { title: "Technology for the Future", year: "2021", kind: "Accessible web portal", text: "Students and sponsors in one portal, with a milestone meter and unlockable rewards. Four-month contract.", image: "/images/covers/tff.webp" },
-  { title: "Network Service Qualifications", year: "2020", kind: "Enterprise telecom tool", text: "A dense, searchable table with status badges, so teams check many records at once.", image: "/images/covers/network-qualifications.webp" },
+  { title: "NOAH Portal", year: "2021", kind: "Procurement web app", text: "Item table, category filters and spend charts, so buyers compare projects without a spreadsheet.", shots: ["/images/covers/noah-portal.webp"] },
+  { title: "Gas Detection HMI", year: "2021", kind: "Industrial touch screen", text: "Green, amber and red sensor states you can read from across the room, with Finnish labels.", shots: ["/images/covers/gas-detection.webp"] },
+  { title: "Technology for the Future", year: "2021", kind: "Accessible web portal", text: "Students and sponsors in one portal, with a milestone meter and unlockable rewards. Four-month contract.", shots: ["/images/covers/tff.webp"] },
+  { title: "Network Service Qualifications", year: "2020", kind: "Enterprise telecom tool", text: "A dense, searchable table with status badges, so teams check many records at once.", shots: ["/images/covers/network-qualifications.webp"] },
 ];
 
 const PRE_AI_PROJECTS: PreAiProject[] = [
@@ -181,6 +181,7 @@ function ProjectCard({
 export function PortfolioHome() {
   const [activeId, setActiveId] = useState<ExhibitId>("guestnix");
   const [preAiOpen, setPreAiOpen] = useState(false);
+  const [zoomShot, setZoomShot] = useState<string | null>(null);
   const activePreAi = PRE_AI_PROJECTS.find((p) => p.id === activeId && p.id !== "xitplan" && p.id !== "product-ui");
 
   // Client reviews expansion
@@ -421,19 +422,42 @@ export function PortfolioHome() {
                 <p className="mt-6 max-w-[62ch] text-[1.04rem] leading-[1.65] text-[#2B3D41]">
                   Freelance UI and UX for data-heavy web apps and an industrial touch screen. Smaller projects, so no case studies, just what each one was.
                 </p>
-                <ul className="mt-6 grid sm:grid-cols-2 gap-x-6 gap-y-8 list-none p-0 m-0">
+                <div className="mt-8 divide-y divide-[#DCE4E3] border-t border-[#DCE4E3]">
                   {PRODUCT_UI.map((p) => (
-                    <li key={p.title}>
-                      <img src={p.image} alt={`${p.title} screens`} className="w-full h-auto block rounded-xl border border-[#DCE4E3]" />
-                      <div className="mt-3 flex items-baseline justify-between gap-3">
-                        <span className="font-semibold text-[1rem] tracking-[-0.01em] text-[#0C1B1E]">{p.title}</span>
-                        <span className="text-[0.8rem] tabular-nums text-[#6B7E82]">{p.year}</span>
+                    <section key={p.title} className="py-8">
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                        <h3 className="m-0 font-semibold text-[1.3rem] tracking-[-0.02em] text-[#0C1B1E]">{p.title}</h3>
+                        <span className="text-[0.84rem] text-[#526468]">
+                          {p.kind} · <span className="tabular-nums">{p.year}</span>
+                        </span>
                       </div>
-                      <p className="mt-0.5 text-[0.82rem] font-medium text-[#526468]">{p.kind}</p>
-                      <p className="mt-1.5 text-[0.92rem] leading-[1.55] text-[#2B3D41]">{p.text}</p>
-                    </li>
+                      <p className="mt-2 max-w-[62ch] text-[0.98rem] leading-[1.6] text-[#2B3D41]">{p.text}</p>
+                      <div className={`mt-5 grid gap-3 ${p.shots.length > 1 ? "sm:grid-cols-2" : ""}`}>
+                        {p.shots.map((src, i) => (
+                          <button
+                            key={src}
+                            type="button"
+                            onClick={() => setZoomShot(src)}
+                            className={`block p-0 border border-[#DCE4E3] rounded-xl overflow-hidden bg-[#F3F6F5] cursor-zoom-in ${i === 0 && p.shots.length > 1 ? "sm:col-span-2" : ""}`}
+                            aria-label={`Enlarge ${p.title} screenshot ${i + 1}`}
+                          >
+                            <img src={src} alt={`${p.title} screenshot ${i + 1}`} className="w-full h-auto block" />
+                          </button>
+                        ))}
+                      </div>
+                    </section>
                   ))}
-                </ul>
+                </div>
+                {zoomShot && (
+                  <div
+                    role="dialog"
+                    aria-modal="true"
+                    onClick={() => setZoomShot(null)}
+                    className="fixed inset-0 z-50 bg-[#0C1B1E]/85 grid place-items-center p-4 sm:p-10 cursor-zoom-out"
+                  >
+                    <img src={zoomShot} alt="" className="max-w-full max-h-full rounded-xl shadow-2xl" />
+                  </div>
+                )}
               </article>
             )}
 
