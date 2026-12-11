@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 // The address is never written into the page's HTML or JS as plain text,
 // so scrapers that harvest emails from static pages can't pick it up.
 // It is put together only when a visitor clicks.
-const PARTS = ["moc.liamg", "ude.nassahluziaf"];
+const PARTS = ["moc.liamg", "nassahluziaf.olleh"];
 
 function buildAddress() {
   const [domain, user] = PARTS.map((p) => p.split("").reverse().join(""));
