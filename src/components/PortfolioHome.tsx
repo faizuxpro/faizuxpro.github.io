@@ -415,7 +415,7 @@ export function PortfolioHome() {
             {activeId === "musawwir" && (
               <article>
                 <h3 className="text-[clamp(1.85rem,3vw,2.85rem)] font-semibold tracking-[-0.032em] leading-[1.1] max-w-[22ch] mb-7">
-                  Urdu design tools: a 3,000-user editor, then an AI layout model
+                  From a 3,000-user Urdu editor to an AI design studio for Arabic
                 </h3>
 
                 <div className="border border-[#DCE4E3] bg-white rounded-2xl overflow-hidden">
@@ -439,24 +439,11 @@ export function PortfolioHome() {
                       className="w-full h-auto block shadow-[0_18px_44px_-22px_rgba(12,27,30,0.22)] rounded-lg"
                     />
                   ) : (
-                    <div className="bg-[#0E292E] text-[#F4F8F7] p-8 sm:p-12 space-y-8 rounded-xl">
-                      <div className="flex justify-between text-[0.82rem] text-[#9AB6BB]">
-                        <span>Musawwir AI · GIKI applied-AI capstone</span>
-                        <span>Fine-tuned Qwen 2.5 (~3B)</span>
-                      </div>
-                      <p
-                        dir="rtl"
-                        className="text-[clamp(2rem,4vw,3.4rem)] leading-[1.5] text-white text-right py-4 border-y border-white/15"
-                        style={{ fontFamily: SERIF }}
-                      >
-                        مصوّر
-                      </p>
-                      <p className="text-[0.95rem] text-[#B7CCD0] max-w-[50ch] leading-[1.6]">
-                        A prompt goes in; an editable layout comes out — Urdu text layers, positions
-                        and asset slots as structured JSON instead of a flat image, so a designer can
-                        still move and change every element.
-                      </p>
-                    </div>
+                    <img
+                      src="/images/musawwir/landing.jpg"
+                      alt="Musawwir AI: describe a post and AI designs it in Arabic"
+                      className="w-full h-auto block shadow-[0_18px_44px_-22px_rgba(12,27,30,0.22)] rounded-lg"
+                    />
                   )}
                   </div>
                 </div>
@@ -469,9 +456,9 @@ export function PortfolioHome() {
                     <Link href="/projects/musawwir-ai" className={BTN_PRIMARY}>
                       Musawwir AI case study
                     </Link>
-                    <Link href="/projects/urducanvas" className={BTN_GHOST}>
-                      UrduCanvas v1 case study
-                    </Link>
+                    <a href="https://musawwir.app" target="_blank" rel="noopener noreferrer" className={BTN_GHOST}>
+                      Open musawwir.app
+                    </a>
                   </div>
                 </div>
               </article>
