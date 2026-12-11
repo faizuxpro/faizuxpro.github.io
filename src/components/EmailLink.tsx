@@ -1,10 +1,10 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 // The address is never written into the page's HTML or JS as plain text,
 // so scrapers that harvest emails from static pages can't pick it up.
-// It is put together only when a visitor clicks.
+// It is put together in the browser only.
 const PARTS = ["moc.liamg", "nassahluziaf.olleh"];
 
 function buildAddress() {
@@ -16,11 +16,20 @@ export function EmailLink({
   subject,
   className,
   children,
+  showAddress = false,
 }: {
   subject?: string;
   className?: string;
   children: ReactNode;
+  /** Show the address as the link text once the page has loaded in a browser. */
+  showAddress?: boolean;
 }) {
+  const [address, setAddress] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (showAddress) setAddress(buildAddress());
+  }, [showAddress]);
+
   return (
     <a
       href="#contact"
@@ -31,7 +40,7 @@ export function EmailLink({
         window.location.href = `mailto:${buildAddress()}${query}`;
       }}
     >
-      {children}
+      {address ?? children}
     </a>
   );
 }

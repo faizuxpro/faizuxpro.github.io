@@ -705,7 +705,7 @@ export function PortfolioHome() {
         >
           <h2 className="text-[0.85rem] font-medium text-[#526468]">Contact</h2>
           <div className="space-y-6">
-            <EmailLink className="block w-fit text-[clamp(1.5rem,3.2vw,3.1rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-[#0C1B1E] hover:text-[#0E6B62] transition-colors">
+            <EmailLink showAddress className="block w-fit break-all text-[clamp(1.5rem,3.2vw,3.1rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-[#0C1B1E] hover:text-[#0E6B62] transition-colors">
               Let&rsquo;s work together &rarr;
             </EmailLink>
             <p className="max-w-[52ch] text-[1rem] leading-[1.55] text-[#2B3D41]">
