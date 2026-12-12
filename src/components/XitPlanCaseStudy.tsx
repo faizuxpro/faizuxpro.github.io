@@ -2,7 +2,8 @@ import { Layers, MonitorSmartphone, PenTool, Rocket } from "lucide-react";
 import { CaseTracker } from "@/components/case/CaseTracker";
 import { Figure } from "@/components/case/Media";
 import { PhoneCarousel } from "@/components/case/PhoneCarousel";
-import { CaseHeader, CaseNav, CaseShell, Eyebrow, H2, type NavProject } from "@/components/case/ui";
+import { StageHeader } from "@/components/case/StageHeader";
+import { CaseNav, CaseShell, Eyebrow, H2, type NavProject } from "@/components/case/ui";
 import { XP, XP_FLOWS, XP_PROCESS, xpScreen } from "@/data/xitplan";
 
 const WRAP = "w-[min(90%,76rem)] mx-auto";
@@ -21,13 +22,8 @@ const STEPS = [
   { id: "process", label: "Process" },
 ];
 
-/** Header wall, column by column. Leaves out the four screens on the home page cover (26, 28, 30, 32). */
-const WALL = [
-  [33, 6, 43, 18],
-  [4, 41, 27, 20],
-  [29, 35, 44, 21],
-  [2, 36, 47, 42],
-].map((column) => column.map(xpScreen));
+/** Header screens, left to right. Leaves out the four on the home page cover (26, 28, 30, 32). */
+const STAGE = [27, 35, 6, 36, 43].map(xpScreen);
 
 function Phone({ n, width = 200 }: { n: number; width?: number }) {
   return (
@@ -58,12 +54,12 @@ export function XitPlanCaseStudy({
 }) {
   return (
     <CaseShell accent={BLUE}>
-      <CaseHeader
+      <StageHeader
         title="XitPlan"
         kicker={`Case study · Fintech mobile app · ${XP.year} · Client project`}
         lead={XP.lead}
-        cover="xitplan"
-        wall={WALL}
+        tint="#D8E8FF"
+        screens={STAGE}
         meta={[
           { icon: PenTool, label: XP.meta[0].label, value: XP.meta[0].value },
           { icon: Layers, label: XP.meta[1].label, value: XP.meta[1].value },

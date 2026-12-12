@@ -92,7 +92,6 @@ export function CaseHeader({
   meta,
   links = [],
   cover,
-  wall,
 }: {
   title: string;
   kicker: string;
@@ -100,16 +99,11 @@ export function CaseHeader({
   meta: MetaItem[];
   links?: { href: string; label: string }[];
   cover: CoverId;
-  /** Columns of phone screens for the tilted wall. When set, it replaces the cover below the header. */
-  wall?: string[][];
 }) {
   return (
     <>
-      <header className={`bg-[#0E292E] text-[#F4F8F7] ${wall ? "cw" : ""}`}>
-        <div
-          className={`w-[min(90%,78rem)] mx-auto py-5 flex items-center justify-between gap-4 text-[0.875rem] ${
-            wall ? "cw-bar" : "border-b border-white/15"
-          }`}>
+      <header className="bg-[#0E292E] text-[#F4F8F7]">
+        <div className="w-[min(90%,78rem)] mx-auto py-5 flex items-center justify-between gap-4 border-b border-white/15 text-[0.875rem]">
           <Link href="/#work" className="inline-flex items-center gap-2 hover:underline underline-offset-4">
             <span>Faizul Hassan</span>
           </Link>
@@ -117,24 +111,17 @@ export function CaseHeader({
             href={PROFILE.resumePath}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex items-center -my-2 h-10 px-5 rounded-xl font-semibold transition-colors ${
-              wall
-                ? "bg-[#0E6B62] text-white ring-4 ring-[#0E292E] hover:bg-[#0B574F]"
-                : "bg-white text-[#0E292E] hover:bg-[#7CF0C8]"
-            }`}
+            className="inline-flex items-center -my-2 h-10 px-5 rounded-xl bg-white text-[#0E292E] font-semibold hover:bg-[#7CF0C8] transition-colors"
           >
             Resume
           </a>
         </div>
 
-        <div className={wall ? "cw-body" : "w-[min(90%,78rem)] mx-auto py-12 sm:py-16"}>
-          <div className={`space-y-5 ${wall ? "cw-text" : ""}`}>
+        <div className="w-[min(90%,78rem)] mx-auto py-12 sm:py-16 space-y-5">
           <div className="text-[0.85rem] text-[#9AB6BB]">{kicker}</div>
           <h1 className="text-[clamp(2.25rem,5.5vw,4.5rem)] font-bold tracking-[-0.04em] leading-[1.02]">{title}</h1>
           <p className="text-[clamp(1.05rem,1.6vw,1.35rem)] leading-[1.45] text-[#B7CCD0] max-w-[54ch]">{lead}</p>
-          <dl
-            className={`grid grid-cols-2 gap-x-8 gap-y-5 pt-6 border-t border-white/15 ${wall ? "" : "lg:grid-cols-4"}`}
-          >
+          <dl className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-5 pt-6 border-t border-white/15">
             {meta.map((m) => (
               <div key={m.label}>
                 <dt className="text-[0.8rem] text-[#9AB6BB]">{m.label}</dt>
@@ -161,33 +148,16 @@ export function CaseHeader({
               ))}
             </div>
           )}
-          </div>
         </div>
-
-        {wall && (
-          <div className="cw-wall" aria-hidden="true">
-            <div className="cw-cols">
-              {wall.map((column, i) => (
-                <div key={i} className="cw-col">
-                  {column.map((src) => (
-                    <img key={src} src={src} alt="" width={418} height={862} />
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
       </header>
 
-      {!wall && (
-        <div className={`${WRAP} pt-12 sm:pt-16 pb-4`}>
-          <figure className="m-0">
-            <div className="bg-[#F3F6F5] p-5 sm:p-8 rounded-2xl">
-              <ProjectCover id={cover} />
-            </div>
-          </figure>
-        </div>
-      )}
+      <div className={`${WRAP} pt-12 sm:pt-16 pb-4`}>
+        <figure className="m-0">
+          <div className="bg-[#F3F6F5] p-5 sm:p-8 rounded-2xl">
+            <ProjectCover id={cover} />
+          </div>
+        </figure>
+      </div>
     </>
   );
 }
