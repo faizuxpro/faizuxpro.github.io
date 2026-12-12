@@ -243,3 +243,10 @@ export const GX_SCREENS = [
     alt: "Guestnix knowledge library of house guide entries",
   },
 ].map((x) => ({ ...x, image: `${IMG}/screens/${x.id}.webp` }));
+
+/** The screens in reading order, grouped by what the manager is doing. */
+export const GX_SCREEN_GROUPS = [
+  { title: "Working with the AI team", text: "What needs a yes, and what the agents are doing right now.", screens: ["inbox", "autopilot"] },
+  { title: "Running the day", text: "Homes, stays and cleaning jobs, from the full board down to one reservation.", screens: ["today", "tasks", "homes", "reservation"] },
+  { title: "Seeing the whole business", text: "How the month is going, and what the team knows about each home.", screens: ["overview", "knowledge"] },
+].map((g) => ({ ...g, screens: g.screens.map((id) => GX_SCREENS.find((s) => s.id === id)!) }));

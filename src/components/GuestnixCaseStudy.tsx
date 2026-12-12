@@ -12,10 +12,11 @@ import {
   GX_FEATURES,
   GX_LESSONS,
   GX_RULES,
+  GX_SCREEN_GROUPS,
   gxAgent,
 } from "@/data/guestnix";
 import { GuestNixApprovalDemo } from "@/components/GuestNixApprovalDemo";
-import { GuestnixScreens } from "@/components/GuestnixScreens";
+import { PhoneCarousel } from "@/components/case/PhoneCarousel";
 
 const SERIF = 'var(--font-serif), Georgia, "Times New Roman", serif';
 
@@ -160,14 +161,34 @@ export function GuestnixCaseStudy({
 
       <main>
         {/* ============================ SCREENS ============================ */}
-        <section id="product" className="bg-[#F3F6F5] pt-16 sm:pt-24 pb-16">
+        <section id="product" className="bg-[#0E292E] text-[#F4F8F7] py-20 sm:py-28">
           <div className={WRAP}>
-            <Eyebrow>The product</Eyebrow>
-            <h2 className="text-[clamp(2rem,4vw,3.25rem)] font-semibold tracking-[-0.04em] leading-[1.05] mt-4 mb-8 max-w-[30ch]">
+            <Eyebrow dark>The product</Eyebrow>
+            <h2 className="text-[clamp(2rem,4vw,3.25rem)] font-semibold tracking-[-0.04em] leading-[1.05] mt-4 max-w-[30ch]">
               A full back office, with a team built in.
             </h2>
-            <GuestnixScreens />
-            <p className="text-[0.8rem] text-[#6B7E82] mt-6">
+          </div>
+
+          <div className="mt-14 space-y-20">
+            {GX_SCREEN_GROUPS.map((g) => (
+              <div key={g.title}>
+                <div className={WRAP}>
+                  <h3 className="text-[1.5rem] font-semibold tracking-[-0.025em]">{g.title}</h3>
+                  <p className="text-[1rem] leading-[1.6] text-[#B7CCD0] mt-1.5 max-w-[60ch]">{g.text}</p>
+                </div>
+                <div className="mt-8">
+                  <PhoneCarousel
+                    wide
+                    label={`${g.title} screens`}
+                    items={g.screens.map((s) => ({ src: s.image, alt: s.alt, title: s.title, caption: s.text }))}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className={WRAP}>
+            <p className="text-[0.8rem] text-[#9AB6BB] mt-12">
               Screens rendered from the Guestnix design system, built with the app&rsquo;s own components and
               styles. Demo data.
             </p>

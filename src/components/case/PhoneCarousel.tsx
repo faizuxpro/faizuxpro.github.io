@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Edge-to-edge row of phone screens. Drag with the mouse, swipe, or use the arrows; click a phone to open it
+ * Edge-to-edge row of screens: phones, or large web screens with a title and caption (wide). Drag with the mouse, swipe, or use the arrows; click a screen to open it
  * full size. Scrolling is native, so touch and trackpads behave as usual. Styles: .pcar in globals.css.
  */
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -10,7 +10,7 @@ import { Lightbox, useLightbox, type MediaItem } from "@/components/case/Media";
 
 const DRAG_START = 6;
 
-export function PhoneCarousel({ items, label }: { items: MediaItem[]; label: string }) {
+export function PhoneCarousel({ items, label, wide = false }: { items: (MediaItem & { title?: string })[]; label: string; wide?: boolean }) {
   const track = useRef<HTMLDivElement>(null);
   const drag = useRef({ down: false, moved: false, x: 0, left: 0, lastX: 0, lastT: 0, speed: 0 });
   const [dragging, setDragging] = useState(false);
@@ -80,7 +80,7 @@ export function PhoneCarousel({ items, label }: { items: MediaItem[]; label: str
   };
 
   return (
-    <div className="pcar" role="group" aria-label={label}>
+    <div className="pcar" data-wide={wide || undefined} role="group" aria-label={label}>
       <div
         ref={track}
         className="pcar-track"
@@ -98,11 +98,23 @@ export function PhoneCarousel({ items, label }: { items: MediaItem[]; label: str
           e.stopPropagation();
         }}
       >
-        {items.map((it, i) => (
-          <button key={it.src} type="button" className="pcar-phone" onClick={() => lb.setOpen(i)} aria-label={`Open ${it.alt} full size`}>
-            <img src={it.src} alt={it.alt} width={418} height={862} loading="lazy" draggable={false} />
-          </button>
-        ))}
+        {items.map((it, i) => {
+          const screen = (
+            <button key={it.src} type="button" className="pcar-phone" onClick={() => lb.setOpen(i)} aria-label={`Open ${it.alt} full size`}>
+              <img src={it.src} alt={it.alt} width={wide ? 2160 : 418} height={wide ? 1350 : 862} loading="lazy" draggable={false} />
+            </button>
+          );
+          if (!wide) return screen;
+          return (
+            <figure key={it.src} className="pcar-wide">
+              {screen}
+              <figcaption>
+                <strong>{it.title}</strong>
+                {it.caption}
+              </figcaption>
+            </figure>
+          );
+        })}
       </div>
       {!edge.start && (
         <button type="button" className="pcar-arrow pcar-prev" onClick={() => go(-1)} aria-label="Previous screens">
