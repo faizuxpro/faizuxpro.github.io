@@ -1,22 +1,25 @@
 import Link from "next/link";
 import { PROFILE } from "@/data/profile";
+import type { HeaderArt } from "@/data/headers";
 import type { MetaItem } from "@/components/case/ui";
 
-/** Case-study header in the portfolio's pine: title left, description right, an even row of screens, then the facts. */
+/** Case-study header: title and description left, project images right, facts in a strip below. Styles: .cs in globals.css. */
 export function StageHeader({
   title,
   kicker,
   lead,
   meta,
-  screens,
+  links = [],
+  art,
 }: {
   title: string;
   kicker: string;
   lead: string;
   meta: MetaItem[];
-  /** Seven phone screens, left to right. The outer two run off the edges. */
-  screens: string[];
+  links?: { href: string; label: string }[];
+  art: HeaderArt;
 }) {
+  const size = title.length <= 8 ? "short" : title.length <= 12 ? "medium" : "long";
   return (
     <header className="cs">
       <div className="w-[min(90%,78rem)] mx-auto py-5 flex items-center justify-between gap-4 text-[0.875rem]">
@@ -33,22 +36,40 @@ export function StageHeader({
         </a>
       </div>
 
-      <div className="cs-text">
-        <div>
+      <div className="cs-main" data-art={art.kind}>
+        <div className="cs-text">
           <div className="text-[0.85rem] text-[#9AB6BB]">{kicker}</div>
-          <h1>{title}</h1>
+          <h1 data-size={size}>{title}</h1>
+          <p>{lead}</p>
+          {links.length > 0 && (
+            <div className="flex flex-wrap gap-3 mt-7">
+              {links.map((l, i) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center h-12 px-6 rounded-xl text-[0.95rem] font-semibold transition-colors ${
+                    i === 0
+                      ? "bg-[#7CF0C8] text-[#0E292E] hover:bg-white"
+                      : "border-[1.5px] border-white/70 text-white hover:bg-white hover:text-[#0E292E]"
+                  }`}
+                >
+                  {l.label}
+                </a>
+              ))}
+            </div>
+          )}
         </div>
-        <p>{lead}</p>
-      </div>
-
-      <div className="cs-shots" aria-hidden="true">
-        {screens.map((src) => (
-          <img key={src} src={src} alt="" width={418} height={862} />
-        ))}
+        <div className="cs-art" data-count={art.shots.length} aria-hidden="true">
+          {art.shots.map((src) => (
+            <img key={src} src={src} alt="" />
+          ))}
+        </div>
       </div>
 
       <div className="cs-facts">
-        <dl>
+        <dl style={{ ["--cols" as string]: meta.length }}>
           {meta.map((m) => (
             <div key={m.label}>
               <dt>{m.label}</dt>

@@ -1,7 +1,10 @@
 import { Images } from "lucide-react";
-import type { Block, Work } from "@/data/work";
+import type { Block, Work, WorkSection } from "@/data/work";
+import { headerArt } from "@/data/headers";
+import { CaseTracker } from "@/components/case/CaseTracker";
+import { StageHeader } from "@/components/case/StageHeader";
 import { Figure, Gallery } from "@/components/case/Media";
-import { CaseHeader, CaseNav, CaseShell, Cards, Pull, Section, SectionHead, Stats, type NavProject } from "@/components/case/ui";
+import { CaseNav, CaseShell, Cards, Pull, Section, SectionHead, Stats, type NavProject } from "@/components/case/ui";
 
 function BlockView({ b, dark }: { b: Block; dark: boolean }) {
   switch (b.type) {
@@ -82,21 +85,30 @@ function BlockView({ b, dark }: { b: Block; dark: boolean }) {
   }
 }
 
+/** Tracker step for a section, taken from its eyebrow. */
+function stepOf(s: WorkSection) {
+  const head = s.blocks.find((b) => b.type === "head");
+  const label = head?.type === "head" ? (head.step ?? head.eyebrow) : s.blocks[0]?.type === "longboard" ? "Full case study" : undefined;
+  return label ? { id: label.toLowerCase().replace(/[^a-z0-9]+/g, "-"), label } : undefined;
+}
+
 export function ProjectCaseStudy({ work, prev, next }: { work: Work; prev: NavProject; next: NavProject }) {
   const p = work.page!;
+  const steps = p.sections.map(stepOf).filter((s) => !!s);
   return (
     <CaseShell accent={work.accent}>
-      <CaseHeader
+      <StageHeader
         title={work.title}
         kicker={p.kicker}
         lead={p.lead}
         meta={p.meta}
         links={p.links}
-        cover={work.cover}
+        art={headerArt(work.cover)}
       />
+      {steps.length > 2 && <CaseTracker steps={steps} />}
       <main>
         {p.sections.map((s, i) => (
-          <Section key={i} tone={s.tone}>
+          <Section key={i} tone={s.tone} id={stepOf(s)?.id}>
             <div className="space-y-12">
               {s.blocks.map((b, j) => (
                 <BlockView key={j} b={b} dark={s.tone === "dark"} />

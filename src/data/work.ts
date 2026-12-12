@@ -31,7 +31,7 @@ import type { MetaItem } from "@/components/case/ui";
 import type { CoverId } from "@/data/covers";
 
 export type Block =
-  | { type: "head"; eyebrow: string; title: string; intro?: string }
+  | { type: "head"; /** Shorter tracker label, when the eyebrow is too long. */ step?: string; eyebrow: string; title: string; intro?: string }
   | { type: "text"; paragraphs: string[]; aside?: MediaItem; asideFrame?: Frame }
   | { type: "figure"; item: MediaItem; frame?: Frame; narrow?: boolean; small?: boolean }
   | { type: "gallery"; items: MediaItem[]; frame?: Frame; columns?: 2 | 3 | 4 | 6; scroll?: boolean; itemWidth?: number }
@@ -267,6 +267,7 @@ export const WORK: Work[] = [
             {
               type: "head",
               eyebrow: "Musawwir in Claude",
+              step: "In Claude",
               title: "An MCP connector so Claude can design in it.",
             },
             {
@@ -690,53 +691,14 @@ export const WORK: Work[] = [
     },
   },
   {
-    slug: "loc-stylist",
-    title: "LOC Stylist",
+    slug: "locart-stylist",
+    title: "LocArt Stylist",
     kind: "Mobile app · Booking",
-    year: "2023–24",
+    year: "2024",
     accent: "#0891B2",
-    cover: "loc-stylist",
-    summary: "Salon booking and hair-care education app. Flows and screens built and shipped to iOS and Android by the client's agency.",
-    tags: ["Mobile UX", "Booking flow", "Handoff"],
-    page: {
-      kicker: "Case study · Mobile app · 2023–2024 · Client project",
-      lead: "Booking flows and home-screen design for a specialist loc-care salon app, shipped to iOS and Android by the client's development agency.",
-      meta: [
-        { icon: PenTool, label: "Role", value: "Product and mobile UI/UX designer" },
-        { icon: Workflow, label: "Scope", value: "Home screen options, stylist discovery and booking flows" },
-        { icon: Smartphone, label: "Platforms", value: "iOS and Android" },
-        { icon: Rocket, label: "Outcome", value: "Built and shipped by the client's agency from my Figma files" },
-      ],
-      sections: [
-        {
-          blocks: [
-            {
-              type: "head",
-              eyebrow: "The problem",
-              title: "Booking specialist hair care was all DMs.",
-              intro:
-                "Clients juggled direct messages, unclear service tiers and scattered care advice, and many dropped off before a booking was confirmed.",
-            },
-            {
-              type: "text",
-              paragraphs: [
-                "I explored two directions for the home screen: a utility-first grid of booking actions (v1) and editorial explore cards that mix booking with education (v2). Annotated variants let the client sign off before engineering started, and the booking flow covered stylist choice, service options and store access.",
-              ],
-              aside: { src: "/images/locstylist.jpg", alt: "LOC Stylist home screen, version 1 and version 2" },
-              asideFrame: "board",
-            },
-            {
-              type: "cards",
-              columns: 2,
-              items: [
-                { icon: Target, title: "Booking first", text: "Primary booking and store shortcuts above secondary social links." },
-                { icon: Users, title: "Clean sign-off", text: "Annotated screen variants so stakeholders could approve before development." },
-              ],
-            },
-          ],
-        },
-      ],
-    },
+    cover: "locart",
+    summary: "Booking, classes, merch and a rewards club for a loc salon, plus a studio app for the team. Designed from scratch; built into an Android app by the client's agency.",
+    tags: ["Mobile UX", "Booking flow", "Admin app"],
   },
   {
     slug: "technology-for-the-future",

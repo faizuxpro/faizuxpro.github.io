@@ -4,6 +4,7 @@ import { Figure } from "@/components/case/Media";
 import { PhoneCarousel } from "@/components/case/PhoneCarousel";
 import { StageHeader } from "@/components/case/StageHeader";
 import { CaseNav, CaseShell, Eyebrow, H2, type NavProject } from "@/components/case/ui";
+import { headerArt } from "@/data/headers";
 import { XP, XP_FLOWS, XP_PROCESS, xpScreen } from "@/data/xitplan";
 
 const WRAP = "w-[min(90%,76rem)] mx-auto";
@@ -21,9 +22,6 @@ const STEPS = [
   { id: "prototype", label: "Prototype" },
   { id: "process", label: "Process" },
 ];
-
-/** Header screens, left to right. Leaves out the four on the home page cover (26, 28, 30, 32). */
-const HEADER_SCREENS = [44, 27, 35, 6, 36, 43, 41].map(xpScreen);
 
 function Phone({ n, width = 200 }: { n: number; width?: number }) {
   return (
@@ -58,7 +56,7 @@ export function XitPlanCaseStudy({
         title="XitPlan"
         kicker={`Case study · Fintech mobile app · ${XP.year} · Client project`}
         lead={XP.lead}
-        screens={HEADER_SCREENS}
+        art={headerArt("xitplan")}
         meta={[
           { icon: PenTool, label: XP.meta[0].label, value: XP.meta[0].value },
           { icon: Layers, label: XP.meta[1].label, value: XP.meta[1].value },

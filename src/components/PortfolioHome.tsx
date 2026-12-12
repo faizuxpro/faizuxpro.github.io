@@ -81,7 +81,7 @@ const PRODUCT_UI: { title: string; year: string; kind: string; text: string; cov
 
 const PRE_AI_PROJECTS: PreAiProject[] = [
   { id: "xitplan", title: "XitPlan", year: "2022", kind: "Fintech app", summary: "", cover: "xitplan", href: "/projects/xitplan" },
-  { id: "loc-stylist", title: "LOC Stylist", year: "2023–24", kind: "Mobile app", summary: "Salon booking and education app. Flows and screens built and shipped to iOS and Android by the client's agency.", cover: "loc-stylist", href: "/projects/loc-stylist" },
+  { id: "locart-stylist", title: "LocArt Stylist", year: "2024", kind: "Mobile app", summary: "Booking, classes, merch and a rewards club for a loc salon, plus a studio app for the team. Built into an Android app by the client's agency.", cover: "locart", href: "/projects/locart-stylist" },
   { id: "gameplan", title: "Gameplan", year: "2022", kind: "B2B software", summary: "Production-planning software for manufacturers, using a digital twin and gamification. Visual design of the UI, icons and presentations.", cover: "gameplan", href: "/projects/gameplan-soft" },
   { id: "schedule-us", title: "Schedule Us", year: "2022", kind: "Mobile and web", summary: "Group availability and event scheduling for mobile and web.", cover: "schedule-us", href: "/projects/responsive-webapp" },
   { id: "innervrse", title: "InnerVRse", year: "2022", kind: "Web VR", summary: "A browser-based VR relaxation experience with calming landscapes and ambient sound.", cover: "innervrse", href: "/projects/innervrse" },

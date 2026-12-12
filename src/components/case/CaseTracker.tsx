@@ -67,7 +67,7 @@ export function CaseTracker({ steps }: { steps: Step[] }) {
   return (
     <div ref={root} className="ct">
       <nav aria-label="Case study sections" className="ct-bar" data-stuck={stuck || undefined}>
-        <ol ref={list} className="ct-list">
+        <ol ref={list} className="ct-list" style={{ maxWidth: `${steps.length * 11}rem` }}>
           {steps.map((s, i) => (
             <li key={s.id} className="ct-step" data-state={i < active ? "done" : i === active ? "current" : undefined}>
               <a href={`#${s.id}`} aria-current={i === active ? "step" : undefined}>

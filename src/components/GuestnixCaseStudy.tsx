@@ -1,7 +1,10 @@
 import { Bot, Code2, Layers, Target } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import { EmailLink } from "@/components/EmailLink";
-import { CaseHeader, CaseNav, CaseShell, Eyebrow, WRAP, type NavProject } from "@/components/case/ui";
+import { CaseTracker } from "@/components/case/CaseTracker";
+import { StageHeader } from "@/components/case/StageHeader";
+import { headerArt } from "@/data/headers";
+import { CaseNav, CaseShell, Eyebrow, WRAP, type NavProject } from "@/components/case/ui";
 import {
   GX,
   GX_AGENTS,
@@ -119,6 +122,17 @@ const NIGHT = [
   },
 ];
 
+const STEPS = [
+  { id: "product", label: "Product" },
+  { id: "problem", label: "Problem" },
+  { id: "how-it-works", label: "How it works" },
+  { id: "team", label: "The team" },
+  { id: "trust", label: "Trust" },
+  { id: "interface", label: "Interface" },
+  { id: "scope", label: "Scope" },
+  { id: "build", label: "How I built it" },
+];
+
 export function GuestnixCaseStudy({
   prevProject,
   nextProject,
@@ -128,11 +142,11 @@ export function GuestnixCaseStudy({
 }) {
   return (
     <CaseShell accent="#0F766E">
-      <CaseHeader
+      <StageHeader
         title="Guestnix"
         kicker={`Case study · AI product · ${GX.period}`}
         lead={GX.lead}
-        cover="guestnix"
+        art={headerArt("guestnix")}
         links={[{ href: GX.liveUrl, label: GX.liveDisplay }]}
         meta={[
           { icon: Target, label: GX.meta[0].label, value: GX.meta[0].value },
@@ -142,9 +156,11 @@ export function GuestnixCaseStudy({
         ]}
       />
 
+      <CaseTracker steps={STEPS} />
+
       <main>
         {/* ============================ SCREENS ============================ */}
-        <section className="bg-[#F3F6F5] pt-16 sm:pt-24 pb-16">
+        <section id="product" className="bg-[#F3F6F5] pt-16 sm:pt-24 pb-16">
           <div className={WRAP}>
             <Eyebrow>The product</Eyebrow>
             <h2 className="text-[clamp(2rem,4vw,3.25rem)] font-semibold tracking-[-0.04em] leading-[1.05] mt-4 mb-8 max-w-[30ch]">
@@ -173,7 +189,7 @@ export function GuestnixCaseStudy({
         </section>
 
         {/* ============================ PROBLEM ============================ */}
-        <section className={`${WRAP} py-20 sm:py-28 grid md:grid-cols-[1.1fr_0.9fr] gap-12 md:gap-16 items-center`}>
+        <section id="problem" className={`${WRAP} py-20 sm:py-28 grid md:grid-cols-[1.1fr_0.9fr] gap-12 md:gap-16 items-center`}>
           <div>
             <Eyebrow>The problem</Eyebrow>
             <h2 className="text-[clamp(2rem,4vw,3.25rem)] font-semibold tracking-[-0.04em] leading-[1.05] mt-4">
@@ -203,7 +219,7 @@ export function GuestnixCaseStudy({
         </section>
 
         {/* ============================ ONE NIGHT ============================ */}
-        <section className="bg-[#0E292E] text-[#F4F8F7] py-20 sm:py-28">
+        <section id="how-it-works" className="bg-[#0E292E] text-[#F4F8F7] py-20 sm:py-28">
           <div className={WRAP}>
             <Eyebrow dark>How it works</Eyebrow>
             <h2 className="text-[clamp(2rem,4vw,3.25rem)] font-semibold tracking-[-0.04em] leading-[1.05] mt-4 max-w-[20ch]">
@@ -287,7 +303,7 @@ export function GuestnixCaseStudy({
         </section>
 
         {/* ============================ TEAM ============================ */}
-        <section className={`${WRAP} py-20 sm:py-28`}>
+        <section id="team" className={`${WRAP} py-20 sm:py-28`}>
           <Eyebrow>The team</Eyebrow>
           <div className="grid md:grid-cols-[1fr_1fr] gap-6 items-end mt-4">
             <h2 className="text-[clamp(2rem,4vw,3.25rem)] font-semibold tracking-[-0.04em] leading-[1.05]">
@@ -320,7 +336,7 @@ export function GuestnixCaseStudy({
         </section>
 
         {/* ============================ TRUST RULES ============================ */}
-        <section className="bg-[#F3F6F5] py-20 sm:py-28">
+        <section id="trust" className="bg-[#F3F6F5] py-20 sm:py-28">
           <div className={WRAP}>
             <Eyebrow>Trust by design</Eyebrow>
             <h2 className="text-[clamp(2rem,4vw,3.25rem)] font-semibold tracking-[-0.04em] leading-[1.05] mt-4 max-w-[22ch]">
@@ -358,7 +374,7 @@ export function GuestnixCaseStudy({
         </section>
 
         {/* ============================ DESIGN ============================ */}
-        <section className={`${WRAP} py-20 sm:py-28`}>
+        <section id="interface" className={`${WRAP} py-20 sm:py-28`}>
           <Eyebrow>Interface design</Eyebrow>
           <h2 className="text-[clamp(2rem,4vw,3.25rem)] font-semibold tracking-[-0.04em] leading-[1.05] mt-4 max-w-[22ch]">
             One clear decision at a time.
@@ -419,7 +435,7 @@ export function GuestnixCaseStudy({
         </section>
 
         {/* ============================ FEATURES ============================ */}
-        <section className="bg-[#F3F6F5] py-20 sm:py-28">
+        <section id="scope" className="bg-[#F3F6F5] py-20 sm:py-28">
           <div className={WRAP}>
             <Eyebrow>Scope</Eyebrow>
             <h2 className="text-[clamp(2rem,4vw,3.25rem)] font-semibold tracking-[-0.04em] leading-[1.05] mt-4 max-w-[22ch]">
@@ -438,7 +454,7 @@ export function GuestnixCaseStudy({
         </section>
 
         {/* ============================ BUILD ============================ */}
-        <section className={`${WRAP} py-20 sm:py-28 grid md:grid-cols-2 gap-14`}>
+        <section id="build" className={`${WRAP} py-20 sm:py-28 grid md:grid-cols-2 gap-14`}>
           <div>
             <Eyebrow>How I built it</Eyebrow>
             <h2 className="text-[clamp(2rem,4vw,3rem)] font-semibold tracking-[-0.04em] leading-[1.05] mt-4">

@@ -49,13 +49,13 @@ export const COVERS = {
     shots: [26, 28, 30, 32].map((n) => `/images/xitplan/screens/${n}.webp`),
     layout: "phones",
   },
-  "loc-stylist": {
-    name: "LOC Stylist",
-    headline: "Salon booking\nand education,\nin one app.",
-    sub: "Flows and screens\nfor iOS and Android",
-    alt: "LOC Stylist home screen, versions 1 and 2",
-    shots: ["/images/locstylist.jpg"],
-    layout: "small",
+  locart: {
+    name: "LocArt Stylist",
+    headline: "Book a loc\nappointment,\nnot a puzzle.",
+    sub: "Salon booking, classes and\nrewards in one mobile app",
+    alt: "LocArt Stylist home, service selection, booking confirmation and team calendar screens",
+    shots: [4, 12, 18, 36].map((n) => `/images/locart/phone/${n}.webp`),
+    layout: "phones",
   },
   gameplan: {
     name: "Gameplan",
