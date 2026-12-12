@@ -3,16 +3,20 @@
 /**
  * Numbered section tracker. Sits full size under the case header, then shrinks into a bar fixed to the top
  * once you scroll past it. Steps before the current one are filled, and each line fills as its section is read.
+ * Above the fixed bar, a slim strip links to the home page and the next project.
  * Styles: .ct in globals.css.
  */
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import type { NavProject } from "@/components/case/ui";
 
 export type Step = { id: string; label: string };
 
 /** How far down the viewport a section has to reach to count as current. */
 const READ_LINE = 0.35;
 
-export function CaseTracker({ steps }: { steps: Step[] }) {
+export function CaseTracker({ steps, next }: { steps: Step[]; next: NavProject }) {
   const root = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLOListElement>(null);
   const [stuck, setStuck] = useState(false);
@@ -66,6 +70,21 @@ export function CaseTracker({ steps }: { steps: Step[] }) {
 
   return (
     <div ref={root} className="ct">
+      {stuck && (
+        <nav aria-label="Projects" className="ct-strip">
+          <div>
+            <Link href="/" className="cs-link">
+              <ArrowLeft aria-hidden /> Home
+            </Link>
+            <Link href={`/projects/${next.slug}`} className="cs-link">
+              <span>
+                Next project: <b>{next.title}</b>
+              </span>
+              <ArrowRight aria-hidden />
+            </Link>
+          </div>
+        </nav>
+      )}
       <nav aria-label="Case study sections" className="ct-bar" data-stuck={stuck || undefined}>
         <ol ref={list} className="ct-list" style={{ maxWidth: `${steps.length * 11}rem` }}>
           {steps.map((s, i) => (

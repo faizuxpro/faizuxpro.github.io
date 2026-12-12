@@ -70,7 +70,7 @@ export function LocArtCaseStudy({ prevProject, nextProject }: { prevProject: Nav
         ]}
       />
 
-      <CaseTracker steps={STEPS} />
+      <CaseTracker steps={STEPS} next={nextProject} />
 
       <main>
         {/* ============================ CHALLENGE ============================ */}

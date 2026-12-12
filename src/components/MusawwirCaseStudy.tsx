@@ -50,7 +50,7 @@ export function MusawwirCaseStudy({ prevProject, nextProject }: { prevProject: N
         ]}
       />
 
-      <CaseTracker steps={STEPS} />
+      <CaseTracker steps={STEPS} next={nextProject} />
 
       <main>
         {/* ============================ ORIGIN ============================ */}
