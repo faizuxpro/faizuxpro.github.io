@@ -93,7 +93,6 @@ export function ProjectCaseStudy({ work, prev, next }: { work: Work; prev: NavPr
         meta={p.meta}
         links={p.links}
         cover={work.cover}
-        coverAlt={`${work.title} cover`}
       />
       <main>
         {p.sections.map((s, i) => (

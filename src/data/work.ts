@@ -28,6 +28,7 @@ import {
 } from "lucide-react";
 import type { Frame, MediaItem } from "@/components/case/Media";
 import type { MetaItem } from "@/components/case/ui";
+import type { CoverId } from "@/data/covers";
 
 export type Block =
   | { type: "head"; eyebrow: string; title: string; intro?: string }
@@ -49,7 +50,7 @@ export type Work = {
   kind: string;
   year: string;
   accent: string;
-  cover: string;
+  cover: CoverId;
   summary: string;
   tags: string[];
   featured?: boolean;
@@ -63,19 +64,6 @@ export type Work = {
   };
 };
 
-/** Real project images (no generated covers). */
-const COVERS: Record<string, string> = {
-  guestnix: "/images/guestnix/screens/inbox.webp",
-  xitplan: "/images/xitplan/cover.webp",
-  urducanvas: "/images/urducanvas.jpg",
-  gameplan: "/images/gameplan/screen-1.webp",
-  "schedule-us": "/images/schedule-us/featured.webp",
-  innervrse: "/images/innervrse/ui.webp",
-  identity: "/images/identity/collection.webp",
-  "loc-stylist": "/images/locstylist.jpg",
-  tff: "/images/tff-gamification.jpg",
-};
-const C = (slug: string) => `/images/covers/${slug}.webp`;
 const range = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 
 export const WORK: Work[] = [
@@ -85,7 +73,7 @@ export const WORK: Work[] = [
     kind: "AI product · Property management",
     year: "2026",
     accent: "#0F766E",
-    cover: C("guestnix"),
+    cover: "guestnix",
     summary:
       "A property management system run by eight AI specialists. The agents do the daily work; the manager approves what matters.",
     tags: ["Product ownership", "Multi-agent AI", "Human-in-the-loop UX", "Evals"],
@@ -97,7 +85,7 @@ export const WORK: Work[] = [
     kind: "Fintech mobile app",
     year: "2022",
     accent: "#1F6BFF",
-    cover: C("xitplan"),
+    cover: "xitplan",
     summary:
       "A savings app that makes money goals social: an accountability partner, small daily goals and rewards. Research to 47-screen prototype.",
     tags: ["UX research", "Information architecture", "Mobile UI", "Prototype"],
@@ -109,7 +97,7 @@ export const WORK: Work[] = [
     kind: "AI product · Arabic design studio",
     year: "2023–26",
     accent: "#B45309",
-    cover: "/images/musawwir/landing.jpg",
+    cover: "musawwir",
     summary:
       "An AI design studio for Arabic social posts. It grew out of UrduCanvas, an Urdu design editor that reached 2,500–3,000 users.",
     tags: ["0 → 1 product", "Multi-agent AI", "Arabic / RTL", "MCP"],
@@ -316,7 +304,7 @@ export const WORK: Work[] = [
     kind: "Manufacturing software",
     year: "2022",
     accent: "#CA8A04",
-    cover: C("gameplan"),
+    cover: "gameplan",
     summary:
       "Visual design for production-planning software that lets manufacturers plan their shop floor with a digital twin and game-like modes.",
     tags: ["Desktop UI", "Icon design", "Visual design"],
@@ -395,7 +383,7 @@ export const WORK: Work[] = [
     kind: "Web & mobile app · Rebrand",
     year: "2022",
     accent: "#7C3AED",
-    cover: C("schedule-us"),
+    cover: "schedule-us",
     summary:
       "A rebrand and redesign of a group-scheduling product, from a new logo to responsive web, tablet and phone screens and an interactive prototype.",
     tags: ["Rebrand", "Responsive UI", "Prototype"],
@@ -468,7 +456,7 @@ export const WORK: Work[] = [
     kind: "WebVR experiment",
     year: "2022",
     accent: "#4F46E5",
-    cover: C("innervrse"),
+    cover: "innervrse",
     summary: "A browser-based VR space for relaxing: pick a calming landscape, add ambient sound and step inside.",
     tags: ["WebVR", "Spatial UI", "Prototype"],
     page: {
@@ -521,7 +509,7 @@ export const WORK: Work[] = [
     kind: "Web app",
     year: "2021",
     accent: "#0E6B62",
-    cover: C("noah-portal"),
+    cover: "noah-portal",
     summary: "A procurement and inventory workspace with an item table, category filters and project spend charts.",
     tags: ["Product UI"],
     page: {
@@ -561,7 +549,7 @@ export const WORK: Work[] = [
     kind: "Enterprise tool",
     year: "2020",
     accent: "#0E6B62",
-    cover: C("network-qualifications"),
+    cover: "network-qualifications",
     summary: "An enterprise telecom tool for checking service qualifications in a dense, searchable data table.",
     tags: ["Product UI"],
     page: {
@@ -601,7 +589,7 @@ export const WORK: Work[] = [
     kind: "Industrial interface",
     year: "2021",
     accent: "#0E6B62",
-    cover: C("gas-detection"),
+    cover: "gas-detection",
     summary: "A touch interface for an industrial gas-detection system, with clear green, amber and red sensor states.",
     tags: ["Product UI"],
     page: {
@@ -641,7 +629,7 @@ export const WORK: Work[] = [
     kind: "Brand identity",
     year: "2014–19",
     accent: "#E11D48",
-    cover: C("identity"),
+    cover: "identity",
     summary: "55+ logos and visual identities for clients worldwide, in healthcare, real estate, tech, jewellery and more.",
     tags: ["Logo design", "Brand identity"],
     page: {
@@ -707,7 +695,7 @@ export const WORK: Work[] = [
     kind: "Mobile app · Booking",
     year: "2023–24",
     accent: "#0891B2",
-    cover: C("loc-stylist"),
+    cover: "loc-stylist",
     summary: "Salon booking and hair-care education app. Flows and screens built and shipped to iOS and Android by the client's agency.",
     tags: ["Mobile UX", "Booking flow", "Handoff"],
     page: {
@@ -756,7 +744,7 @@ export const WORK: Work[] = [
     kind: "Web portal · Accessibility",
     year: "2021",
     accent: "#7E22CE",
-    cover: C("tff"),
+    cover: "tff",
     summary: "An accessible student–sponsor web portal with a gamified milestone system. Four-month contract with the front-end team.",
     tags: ["Accessibility", "Gamification", "Information architecture"],
     page: {

@@ -3,6 +3,8 @@
  * hairline rules, square corners, teal labels, light grey image panels. No cards, glows or pills.
  */
 import Link from "next/link";
+import { ProjectCover } from "@/components/ProjectCover";
+import type { CoverId } from "@/data/covers";
 import type { LucideIcon } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 
@@ -90,15 +92,13 @@ export function CaseHeader({
   meta,
   links = [],
   cover,
-  coverAlt,
 }: {
   title: string;
   kicker: string;
   lead: string;
   meta: MetaItem[];
   links?: { href: string; label: string }[];
-  cover: string;
-  coverAlt: string;
+  cover: CoverId;
 }) {
   return (
     <>
@@ -154,11 +154,7 @@ export function CaseHeader({
       <div className={`${WRAP} pt-12 sm:pt-16 pb-4`}>
         <figure className="m-0">
           <div className="bg-[#F3F6F5] p-5 sm:p-8 rounded-2xl">
-            <img
-              src={cover}
-              alt={coverAlt}
-              className="block w-auto max-w-full h-auto mx-auto shadow-[0_18px_44px_-22px_rgba(12,27,30,0.2)] rounded-lg"
-            />
+            <ProjectCover id={cover} />
           </div>
         </figure>
       </div>

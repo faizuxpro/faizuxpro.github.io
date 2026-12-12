@@ -4,8 +4,9 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, BookOpen } from "lucide-react";
 import { PROFILE } from "@/data/profile";
+import { ProjectCover } from "@/components/ProjectCover";
+import type { CoverId } from "@/data/covers";
 import { EmailLink } from "@/components/EmailLink";
-import { CASE_STUDIES } from "@/data/projects";
 import wpData from "@/data/pre-ai-content.json";
 
 type ExhibitId = string;
@@ -66,35 +67,33 @@ type PreAiProject = {
   title: string;
   year: string;
   kind: string;
-  headline: string;
   summary: string;
-  image: string;
+  cover?: CoverId;
   href: string;
 };
 
-const PRODUCT_UI = [
-  { title: "NOAH Portal", year: "2021", kind: "Procurement web app", text: "Item table, category filters and spend charts, so buyers compare projects without a spreadsheet.", shots: ["/images/covers/noah-portal.webp"] },
-  { title: "Gas Detection HMI", year: "2021", kind: "Industrial touch screen", text: "Green, amber and red sensor states you can read from across the room, with Finnish labels.", shots: ["/images/covers/gas-detection.webp"] },
-  { title: "Technology for the Future", year: "2021", kind: "Accessible web portal", text: "Students and sponsors in one portal, with a milestone meter and unlockable rewards. Four-month contract.", shots: ["/images/covers/tff.webp"] },
-  { title: "Network Service Qualifications", year: "2020", kind: "Enterprise telecom tool", text: "A dense, searchable table with status badges, so teams check many records at once.", shots: ["/images/covers/network-qualifications.webp"] },
+const PRODUCT_UI: { title: string; year: string; kind: string; text: string; cover: CoverId }[] = [
+  { title: "NOAH Portal", year: "2021", kind: "Procurement web app", text: "Item table, category filters and spend charts, so buyers compare projects without a spreadsheet.", cover: "noah-portal" },
+  { title: "Gas Detection HMI", year: "2021", kind: "Industrial touch screen", text: "Green, amber and red sensor states you can read from across the room, with Finnish labels.", cover: "gas-detection" },
+  { title: "Technology for the Future", year: "2021", kind: "Accessible web portal", text: "Students and sponsors in one portal, with a milestone meter and unlockable rewards. Four-month contract.", cover: "tff" },
+  { title: "Network Service Qualifications", year: "2020", kind: "Enterprise telecom tool", text: "A dense, searchable table with status badges, so teams check many records at once.", cover: "network-qualifications" },
 ];
 
 const PRE_AI_PROJECTS: PreAiProject[] = [
-  { id: "xitplan", title: "XitPlan", year: "2022", kind: "Fintech app", headline: "", summary: "", image: "/images/covers/xitplan.webp", href: "/projects/xitplan" },
-  { id: "loc-stylist", title: "LOC Stylist", year: "2023–24", kind: "Mobile app", headline: "Salon booking and education, in one app", summary: "Salon booking and education app. Flows and screens built and shipped to iOS and Android by the client's agency.", image: "/images/covers/loc-stylist.webp", href: "/projects/loc-stylist" },
-  { id: "gameplan", title: "Gameplan", year: "2022", kind: "B2B software", headline: "Production planning, gamified", summary: "Production-planning software for manufacturers, using a digital twin and gamification. Visual design of the UI, icons and presentations.", image: "/images/covers/gameplan.webp", href: "/projects/gameplan-soft" },
-  { id: "schedule-us", title: "Schedule Us", year: "2022", kind: "Mobile and web", headline: "Find a time that works for everyone", summary: "Group availability and event scheduling for mobile and web.", image: "/images/covers/schedule-us.webp", href: "/projects/responsive-webapp" },
-  { id: "innervrse", title: "InnerVRse", year: "2022", kind: "Web VR", headline: "A calm place, right in the browser", summary: "A browser-based VR relaxation experience with calming landscapes and ambient sound.", image: "/images/covers/innervrse.webp", href: "/projects/innervrse" },
-  { id: "product-ui", title: "Web & industrial UI", year: "2020–21", kind: "Four client projects", headline: "", summary: "", image: "", href: "" },
-  { id: "identity", title: "Identity Systems", year: "2014–19", kind: "Branding", headline: "55+ brand marks and identities", summary: "55+ brand marks and visual identities for clients worldwide.", image: "/images/covers/identity.webp", href: "/projects/logoidentity_design" },
+  { id: "xitplan", title: "XitPlan", year: "2022", kind: "Fintech app", summary: "", cover: "xitplan", href: "/projects/xitplan" },
+  { id: "loc-stylist", title: "LOC Stylist", year: "2023–24", kind: "Mobile app", summary: "Salon booking and education app. Flows and screens built and shipped to iOS and Android by the client's agency.", cover: "loc-stylist", href: "/projects/loc-stylist" },
+  { id: "gameplan", title: "Gameplan", year: "2022", kind: "B2B software", summary: "Production-planning software for manufacturers, using a digital twin and gamification. Visual design of the UI, icons and presentations.", cover: "gameplan", href: "/projects/gameplan-soft" },
+  { id: "schedule-us", title: "Schedule Us", year: "2022", kind: "Mobile and web", summary: "Group availability and event scheduling for mobile and web.", cover: "schedule-us", href: "/projects/responsive-webapp" },
+  { id: "innervrse", title: "InnerVRse", year: "2022", kind: "Web VR", summary: "A browser-based VR relaxation experience with calming landscapes and ambient sound.", cover: "innervrse", href: "/projects/innervrse" },
+  { id: "product-ui", title: "Web & industrial UI", year: "2020–21", kind: "Four client projects", summary: "", href: "" },
+  { id: "identity", title: "Identity Systems", year: "2014–19", kind: "Branding", summary: "55+ brand marks and visual identities for clients worldwide.", cover: "identity", href: "/projects/logoidentity_design" },
 ];
 
 function ProjectCard({
   meta,
   title,
   summary,
-  image,
-  imageAlt,
+  cover,
   href,
   facts,
   live,
@@ -103,8 +102,7 @@ function ProjectCard({
   meta: string[];
   title: string;
   summary: string;
-  image: string;
-  imageAlt: string;
+  cover: CoverId;
   href: string;
   facts?: { label: string; value: string }[];
   live?: { href: string; label: string; logo?: string };
@@ -147,11 +145,9 @@ function ProjectCard({
           </span>
         </figcaption>
         <Link href={href} className="block bg-[#F3F6F5] p-3 sm:p-4 group" aria-label={`Read the ${title} case study`}>
-          <img
-            src={image}
-            alt={imageAlt}
-            className="w-full h-auto block rounded-lg shadow-[0_18px_44px_-22px_rgba(12,27,30,0.22)] transition-transform duration-300 group-hover:-translate-y-1"
-          />
+          <div className="rounded-lg shadow-[0_18px_44px_-22px_rgba(12,27,30,0.22)] transition-transform duration-300 group-hover:-translate-y-1">
+            <ProjectCover id={cover} />
+          </div>
         </Link>
       </figure>
 
@@ -181,13 +177,11 @@ function ProjectCard({
 export function PortfolioHome() {
   const [activeId, setActiveId] = useState<ExhibitId>("guestnix");
   const [preAiOpen, setPreAiOpen] = useState(false);
-  const [zoomShot, setZoomShot] = useState<string | null>(null);
   const activePreAi = PRE_AI_PROJECTS.find((p) => p.id === activeId && p.id !== "xitplan" && p.id !== "product-ui");
 
   // Client reviews expansion
   const [showAllReviews, setShowAllReviews] = useState(false);
 
-  const guestnix = CASE_STUDIES.find((c) => c.slug === "guestnix")!;
 
   return (
     <div
@@ -357,8 +351,7 @@ export function PortfolioHome() {
                 meta={["AI product", "Short-term rentals", "2026", "Live"]}
                 title="An AI property manager for short-term rentals"
                 summary="Eight AI agents handle guest messages, cleaning schedules and maintenance. Anything that matters, like a refund or a door code, waits for the manager to approve it."
-                image={guestnix.heroImage!}
-                imageAlt={guestnix.heroImageAlt!}
+                cover="guestnix"
                 href="/projects/guestnix"
                 facts={[
                   { label: "My role", value: "Creator and product lead: specs, UX, guardrails, built with AI coding agents" },
@@ -375,8 +368,7 @@ export function PortfolioHome() {
                 meta={["AI product", "Arabic design", "2023–26", "Live beta"]}
                 title="An AI design studio for Arabic social posts"
                 summary="Type one sentence and a team of AI agents writes the Arabic copy, makes the photos and lays out a post you can edit layer by layer. It also works inside Claude as a connector."
-                image="/images/covers/musawwir.webp"
-                imageAlt="Musawwir AI homepage with example Arabic posts"
+                cover="musawwir"
                 href="/projects/musawwir-ai"
                 facts={[
                   { label: "My role", value: "Founder: product, AI pipeline, design and build" },
@@ -397,8 +389,7 @@ export function PortfolioHome() {
                 meta={["Fintech app", "Research to prototype", "2022"]}
                 title="XitPlan"
                 summary="End-to-end product design for a fintech savings startup: research, personas, card sorting for the information architecture, wireframes, a style guide and an interactive Figma prototype."
-                image="/images/covers/xitplan.webp"
-                imageAlt="XitPlan product design screens"
+                cover="xitplan"
                 href="/projects/xitplan"
                 facts={[
                   { label: "My role", value: "Product designer: research, IA, UI and prototype" },
@@ -422,42 +413,19 @@ export function PortfolioHome() {
                 <p className="mt-6 max-w-[62ch] text-[1.04rem] leading-[1.65] text-[#2B3D41]">
                   Freelance UI and UX for data-heavy web apps and an industrial touch screen. Smaller projects, so no case studies, just what each one was.
                 </p>
-                <div className="mt-8 divide-y divide-[#DCE4E3] border-t border-[#DCE4E3]">
+                <div className="mt-8 space-y-12">
                   {PRODUCT_UI.map((p) => (
-                    <section key={p.title} className="py-8">
-                      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                        <h3 className="m-0 font-semibold text-[1.3rem] tracking-[-0.02em] text-[#0C1B1E]">{p.title}</h3>
+                    <section key={p.title}>
+                      <ProjectCover id={p.cover} />
+                      <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                        <p className="max-w-[56ch] text-[0.98rem] leading-[1.6] text-[#2B3D41]">{p.text}</p>
                         <span className="text-[0.84rem] text-[#526468]">
                           {p.kind} · <span className="tabular-nums">{p.year}</span>
                         </span>
                       </div>
-                      <p className="mt-2 max-w-[62ch] text-[0.98rem] leading-[1.6] text-[#2B3D41]">{p.text}</p>
-                      <div className={`mt-5 grid gap-3 ${p.shots.length > 1 ? "sm:grid-cols-2" : ""}`}>
-                        {p.shots.map((src, i) => (
-                          <button
-                            key={src}
-                            type="button"
-                            onClick={() => setZoomShot(src)}
-                            className={`block p-0 border border-[#DCE4E3] rounded-xl overflow-hidden bg-[#F3F6F5] cursor-zoom-in ${i === 0 && p.shots.length > 1 ? "sm:col-span-2" : ""}`}
-                            aria-label={`Enlarge ${p.title} screenshot ${i + 1}`}
-                          >
-                            <img src={src} alt={`${p.title} screenshot ${i + 1}`} className="w-full h-auto block" />
-                          </button>
-                        ))}
-                      </div>
                     </section>
                   ))}
                 </div>
-                {zoomShot && (
-                  <div
-                    role="dialog"
-                    aria-modal="true"
-                    onClick={() => setZoomShot(null)}
-                    className="fixed inset-0 z-50 bg-[#0C1B1E]/85 grid place-items-center p-4 sm:p-10 cursor-zoom-out"
-                  >
-                    <img src={zoomShot} alt="" className="max-w-full max-h-full rounded-xl shadow-2xl" />
-                  </div>
-                )}
               </article>
             )}
 
@@ -467,8 +435,7 @@ export function PortfolioHome() {
                 meta={[activePreAi.kind, activePreAi.year]}
                 title={activePreAi.title}
                 summary={activePreAi.summary}
-                image={activePreAi.image}
-                imageAlt={`${activePreAi.title} cover`}
+                cover={activePreAi.cover!}
                 href={activePreAi.href}
               />
             )}

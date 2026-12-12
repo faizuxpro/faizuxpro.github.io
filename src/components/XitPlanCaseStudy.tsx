@@ -40,8 +40,7 @@ export function XitPlanCaseStudy({
         title="XitPlan"
         kicker={`Case study · Fintech mobile app · ${XP.year} · Client project`}
         lead={XP.lead}
-        cover="/images/covers/xitplan.webp"
-        coverAlt="XitPlan home, goals, reward centre and money screens"
+        cover="xitplan"
         meta={[
           { icon: PenTool, label: XP.meta[0].label, value: XP.meta[0].value },
           { icon: Layers, label: XP.meta[1].label, value: XP.meta[1].value },

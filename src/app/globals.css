@@ -53,3 +53,43 @@ body {
 ::-webkit-scrollbar-track {
   background: transparent;
 }
+
+/* Project cover: stacked on narrow cards, text left and screenshot right from 34rem. */
+.pc { container-type: inline-size; width: 100%; }
+.pc-inner { position: relative; overflow: hidden; border-radius: 0.6rem; background: #0f292e; color: #f2f6f5; text-align: left; }
+.pc p { margin: 0; }
+.pc-copy { padding: 1.5rem 1.5rem 0; }
+.pc-logo { display: block; width: 2rem; height: 2rem; object-fit: contain; }
+.pc-name { font-size: 0.9rem; font-weight: 600; }
+.pc .pc-headline { margin-top: 1rem; font-size: clamp(1.6rem, 8.6cqw, 2.4rem); font-weight: 700; line-height: 1.04; letter-spacing: -0.035em; text-wrap: balance; }
+.pc .pc-sub { margin-top: 0.75rem; font-size: 0.9rem; line-height: 1.4; color: #9db3b7; }
+.pc-shot { position: relative; margin: 1.75rem 0 0 1.5rem; }
+.pc-img { display: block; width: 100%; height: auto; border-radius: 0.6rem 0 0 0; box-shadow: 0 1.5rem 3.5rem -1rem rgb(0 0 0 / 0.5); }
+.pc-bleed, .pc-wide { aspect-ratio: 1.25; }
+.pc-bleed .pc-img, .pc-wide .pc-img { height: 100%; object-fit: cover; object-position: left top; }
+.pc-small { margin: 1.75rem 1.5rem 1.5rem; max-width: 20rem; }
+.pc-small .pc-img { border-radius: 0.6rem; }
+.pc-phones { display: flex; gap: 3cqw; aspect-ratio: 1.25; }
+.pc-phones .pc-img { width: 38cqw; flex: none; align-self: flex-start; border-radius: 4.2cqw; }
+.pc-phones .pc-img:nth-child(even) { margin-top: 7cqw; }
+.pc-topper { position: absolute; right: 8%; bottom: 100%; width: 58%; height: auto; }
+.pc-shot:has(.pc-topper) { margin-top: 4.5rem; }
+
+@container (min-width: 34rem) {
+  .pc-inner { aspect-ratio: 1.6; }
+  .pc-copy { position: absolute; inset: 6.4cqw auto auto 5.6cqw; padding: 0; z-index: 1; }
+  .pc-inner:has(.pc-logo) .pc-copy { top: 5.8cqw; }
+  .pc-logo { width: 3.2cqw; height: 3.4cqw; }
+  .pc-name { font-size: max(0.8rem, 1.75cqw); }
+  .pc .pc-headline { margin-top: 4cqw; font-size: 5.1cqw; line-height: 1; white-space: pre-line; text-wrap: initial; }
+  .pc .pc-sub { margin-top: 2.2cqw; font-size: max(0.78rem, 1.7cqw); white-space: pre-line; }
+  .pc-shot, .pc-shot:has(.pc-topper) { position: absolute; margin: 0; left: 43.75%; right: 0; max-width: none; aspect-ratio: auto; }
+  .pc-bleed { top: 15%; bottom: 0; }
+  .pc-wide { top: 19%; bottom: 12%; }
+  .pc-wide .pc-img { border-radius: 0.6rem 0 0 0.6rem; }
+  .pc-small { left: 50%; right: 7%; top: 50%; transform: translateY(-50%); }
+  .pc-phones { left: 45%; right: -20cqw; top: 9%; bottom: auto; gap: 2cqw; }
+  .pc-phones .pc-img { width: 17.5cqw; border-radius: 2.4cqw; }
+  .pc-phones .pc-img:nth-child(even) { margin-top: 6cqw; }
+  .pc-topper { right: 4.5cqw; width: 33cqw; }
+}

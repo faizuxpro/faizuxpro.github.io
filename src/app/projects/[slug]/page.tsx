@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${w.title} — Faizul Hassan`,
     description: w.summary,
-    openGraph: { title: `${w.title} — Faizul Hassan`, description: w.summary, images: [w.cover] },
+    openGraph: { title: `${w.title} — Faizul Hassan`, description: w.summary, images: [`/images/covers/${w.cover}.webp`] },
   };
 }
 

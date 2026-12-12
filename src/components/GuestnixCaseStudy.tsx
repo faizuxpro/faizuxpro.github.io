@@ -132,8 +132,7 @@ export function GuestnixCaseStudy({
         title="Guestnix"
         kicker={`Case study · AI product · ${GX.period}`}
         lead={GX.lead}
-        cover={GX.images.cover}
-        coverAlt="Guestnix Inbox with a drafted guest reply waiting for approval, and the eight AI specialists"
+        cover="guestnix"
         links={[{ href: GX.liveUrl, label: GX.liveDisplay }]}
         meta={[
           { icon: Target, label: GX.meta[0].label, value: GX.meta[0].value },
