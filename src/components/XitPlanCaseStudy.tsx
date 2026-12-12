@@ -21,6 +21,14 @@ const STEPS = [
   { id: "process", label: "Process" },
 ];
 
+/** Header wall, column by column. Leaves out the four screens on the home page cover (26, 28, 30, 32). */
+const WALL = [
+  [33, 6, 43, 18],
+  [4, 41, 27, 20],
+  [29, 35, 44, 21],
+  [2, 36, 47, 42],
+].map((column) => column.map(xpScreen));
+
 function Phone({ n, width = 200 }: { n: number; width?: number }) {
   return (
     <div
@@ -55,6 +63,7 @@ export function XitPlanCaseStudy({
         kicker={`Case study · Fintech mobile app · ${XP.year} · Client project`}
         lead={XP.lead}
         cover="xitplan"
+        wall={WALL}
         meta={[
           { icon: PenTool, label: XP.meta[0].label, value: XP.meta[0].value },
           { icon: Layers, label: XP.meta[1].label, value: XP.meta[1].value },
