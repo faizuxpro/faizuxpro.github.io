@@ -8,19 +8,20 @@ import { useCallback, useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
 
 export type Frame = "browser" | "phone" | "board" | "tile";
-export type MediaItem = { src: string; alt: string; caption?: string };
+/** Give width and height for lazy images, so the page does not shift when they load. */
+export type MediaItem = { src: string; alt: string; caption?: string; width?: number; height?: number };
 
 function Framed({ item, frame }: { item: MediaItem; frame: Frame }) {
   if (frame === "phone")
     return (
       <div className="bg-white p-[5px] rounded-[22px] border border-[#DCE4E3]">
-        <img src={item.src} alt={item.alt} loading="lazy" className="block w-full h-auto rounded-[18px]" />
+        <img src={item.src} alt={item.alt} width={item.width} height={item.height} loading="lazy" className="block w-full h-auto rounded-[18px]" />
       </div>
     );
   if (frame === "tile")
     return (
       <div className="bg-white border border-[#DCE4E3] rounded-2xl">
-        <img src={item.src} alt={item.alt} loading="lazy" className="block w-full h-auto" />
+        <img src={item.src} alt={item.alt} width={item.width} height={item.height} loading="lazy" className="block w-full h-auto" />
       </div>
     );
   return (
@@ -28,6 +29,8 @@ function Framed({ item, frame }: { item: MediaItem; frame: Frame }) {
       <img
         src={item.src}
         alt={item.alt}
+        width={item.width}
+        height={item.height}
         loading="lazy"
         className="block w-full h-auto shadow-[0_18px_44px_-22px_rgba(12,27,30,0.2)] rounded-lg"
       />

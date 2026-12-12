@@ -5,7 +5,7 @@ import { PhoneCarousel } from "@/components/case/PhoneCarousel";
 import { StageHeader } from "@/components/case/StageHeader";
 import { CaseNav, CaseShell, Eyebrow, H2, type NavProject } from "@/components/case/ui";
 import { headerArt } from "@/data/headers";
-import { SU, SU_MOBILE, su } from "@/data/scheduleus";
+import { SU, SU_MOBILE, su, suImg } from "@/data/scheduleus";
 
 const WRAP = "w-[min(90%,76rem)] mx-auto";
 const TEAL = "#0E6B62";
@@ -28,17 +28,17 @@ function Phone({ img, width = 220, full = false, alt }: { img: string; width?: n
     <div className="min-w-0 max-w-full rounded-[26px] bg-white p-[6px] border border-[#DCE4E3]" style={{ width }}>
       {full ? (
         <div className="aspect-[360/742] overflow-y-auto rounded-[20px] [scrollbar-width:thin]" tabIndex={0} aria-label={`${alt}, scrolls`}>
-          <img src={su(img)} alt={alt} className="block w-full h-auto" loading="lazy" />
+          <img {...suImg(img)} alt={alt} className="block w-full h-auto" loading="lazy" />
         </div>
       ) : (
-        <img src={su(img)} alt={alt} className="block w-full h-auto rounded-[20px]" loading="lazy" />
+        <img {...suImg(img)} alt={alt} className="block w-full h-auto rounded-[20px]" loading="lazy" />
       )}
     </div>
   );
 }
 
 function Board({ img, alt, caption }: { img: string; alt: string; caption?: string }) {
-  return <Figure item={{ src: su(img), alt, caption }} frame="board" />;
+  return <Figure item={{ ...suImg(img), alt, caption }} frame="board" />;
 }
 
 function Num({ n }: { n: number }) {
@@ -106,11 +106,11 @@ export function ScheduleUsCaseStudy({ prevProject, nextProject }: { prevProject:
 
             <div className="grid md:grid-cols-2 gap-5 mt-12">
               <div className="bg-white border border-[#DCE4E3] rounded-2xl p-8 grid place-items-center">
-                <img src={su("logo")} alt="Schedule Us logo" className="block w-full max-w-[16rem] h-auto" loading="lazy" />
+                <img {...suImg("logo")} alt="Schedule Us logo" className="block w-full max-w-[16rem] h-auto" loading="lazy" />
                 <span className="text-[0.84rem] text-[#526468] mt-4">Logo</span>
               </div>
               <div className="bg-white border border-[#DCE4E3] rounded-2xl p-8 grid place-items-center">
-                <img src={su("app-icon")} alt="Schedule Us app icon on purple" className="block w-full max-w-[16rem] h-auto" loading="lazy" />
+                <img {...suImg("app-icon")} alt="Schedule Us app icon on purple" className="block w-full max-w-[16rem] h-auto" loading="lazy" />
                 <span className="text-[0.84rem] text-[#526468] mt-4">App icon</span>
               </div>
             </div>
@@ -130,7 +130,7 @@ export function ScheduleUsCaseStudy({ prevProject, nextProject }: { prevProject:
               </div>
               <div className="bg-white border border-[#DCE4E3] rounded-2xl p-6">
                 <img
-                  src={su("logo-process")}
+                  {...suImg("logo-process")}
                   alt="Friends plus the brand initial S plus get together equals the Schedule Us mark"
                   className="block w-full h-auto"
                   loading="lazy"
@@ -186,7 +186,7 @@ export function ScheduleUsCaseStudy({ prevProject, nextProject }: { prevProject:
               </ol>
             </div>
             <Figure
-              item={{ src: su("landing"), alt: "The full Schedule Us landing page", caption: "The full landing page" }}
+              item={{ ...suImg("landing"), alt: "The full Schedule Us landing page", caption: "The full landing page" }}
               frame="tile"
             />
           </div>
@@ -326,8 +326,8 @@ export function ScheduleUsCaseStudy({ prevProject, nextProject }: { prevProject:
           </div>
 
           <div className={`${WRAP} mt-20 grid md:grid-cols-2 gap-8 items-start`}>
-            <Figure item={{ src: su("mobile-process"), alt: "The five scheduling steps on phone screens", caption: "Schedule event process on the phone" }} frame="tile" />
-            <Figure item={{ src: su("mobile-hero"), alt: "Schedule Us phone screens in perspective", caption: "Key phone screens" }} frame="tile" />
+            <Figure item={{ ...suImg("mobile-process"), alt: "The five scheduling steps on phone screens", caption: "Schedule event process on the phone" }} frame="tile" />
+            <Figure item={{ ...suImg("mobile-hero"), alt: "Schedule Us phone screens in perspective", caption: "Key phone screens" }} frame="tile" />
           </div>
         </section>
 

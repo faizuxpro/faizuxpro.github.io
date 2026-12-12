@@ -107,3 +107,38 @@ export const SU_MOBILE: { title: string; text: string; screens: { img: string; a
     ],
   },
 ];
+
+/** Pixel sizes, so the page keeps room for images that load later and section links land in the right place. */
+const SU_SIZES: Record<string, [number, number]> = {
+  "account": [860, 500],
+  "app-icon": [246, 204],
+  "dashboard": [846, 500],
+  "landing": [730, 2246],
+  "logo-process": [606, 204],
+  "logo": [246, 204],
+  "m-account": [384, 804],
+  "m-contact": [384, 804],
+  "m-dashboard": [384, 804],
+  "m-home-full": [360, 4546],
+  "m-home": [384, 804],
+  "m-login": [384, 804],
+  "m-register": [384, 804],
+  "m-step-1": [380, 794],
+  "m-step-5": [380, 794],
+  "mobile-hero": [900, 830],
+  "mobile-process": [900, 1860],
+  "register": [900, 444],
+  "responsive": [900, 620],
+  "scheduled": [900, 700],
+  "signin": [597, 420],
+  "step-1": [850, 500],
+  "step-2": [632, 488],
+  "step-3": [632, 484],
+  "step-4-help": [900, 750],
+  "step-4": [720, 420],
+  "step-5": [666, 516],
+  "tablet-photo": [900, 600],
+  "tablet-screens": [900, 2391],
+  "upgrade": [860, 500],
+};
+export const suImg = (name: string) => ({ src: su(name), width: SU_SIZES[name]?.[0], height: SU_SIZES[name]?.[1] });
