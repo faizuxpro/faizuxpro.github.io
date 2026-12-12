@@ -67,7 +67,7 @@ export function ScheduleUsCaseStudy({ prevProject, nextProject }: { prevProject:
         ]}
       />
 
-      <CaseTracker steps={STEPS} next={nextProject} />
+      <CaseTracker steps={STEPS} />
 
       <main>
         {/* ============================ CHALLENGE ============================ */}

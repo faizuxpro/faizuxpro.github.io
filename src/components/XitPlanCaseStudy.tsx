@@ -66,7 +66,7 @@ export function XitPlanCaseStudy({
         ]}
       />
 
-      <CaseTracker steps={STEPS} next={nextProject} />
+      <CaseTracker steps={STEPS} />
 
       <main>
         {/* ============================ CHALLENGE ============================ */}

@@ -158,7 +158,7 @@ export function GuestnixCaseStudy({
         ]}
       />
 
-      <CaseTracker steps={STEPS} next={nextProject} />
+      <CaseTracker steps={STEPS} />
 
       <main>
         {/* ============================ SCREENS ============================ */}

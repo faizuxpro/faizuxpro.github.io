@@ -3,20 +3,16 @@
 /**
  * Numbered section tracker. Sits full size under the case header, then shrinks into a bar fixed to the top
  * once you scroll past it. Steps before the current one are filled, and each line fills as its section is read.
- * The fixed bar also carries links to the home page and the next project.
  * Styles: .ct in globals.css.
  */
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
-import { ArrowRight, House } from "lucide-react";
-import type { NavProject } from "@/components/case/ui";
 
 export type Step = { id: string; label: string };
 
 /** How far down the viewport a section has to reach to count as current. */
 const READ_LINE = 0.35;
 
-export function CaseTracker({ steps, next }: { steps: Step[]; next: NavProject }) {
+export function CaseTracker({ steps }: { steps: Step[] }) {
   const root = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLOListElement>(null);
   const [stuck, setStuck] = useState(false);
@@ -71,11 +67,6 @@ export function CaseTracker({ steps, next }: { steps: Step[]; next: NavProject }
   return (
     <div ref={root} className="ct">
       <nav aria-label="Case study sections" className="ct-bar" data-stuck={stuck || undefined}>
-        {stuck && (
-          <Link href="/" className="ct-go" aria-label="Home" title="Home">
-            <House aria-hidden />
-          </Link>
-        )}
         <ol ref={list} className="ct-list" style={{ maxWidth: `${steps.length * 11}rem` }}>
           {steps.map((s, i) => (
             <li key={s.id} className="ct-step" data-state={i < active ? "done" : i === active ? "current" : undefined}>
@@ -86,12 +77,6 @@ export function CaseTracker({ steps, next }: { steps: Step[]; next: NavProject }
             </li>
           ))}
         </ol>
-        {stuck && (
-          <Link href={`/projects/${next.slug}`} className="ct-go" aria-label={`Next project: ${next.title}`} title={`Next project: ${next.title}`}>
-            <span>Next project</span>
-            <ArrowRight aria-hidden />
-          </Link>
-        )}
       </nav>
     </div>
   );
