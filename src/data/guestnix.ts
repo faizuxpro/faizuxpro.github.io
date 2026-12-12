@@ -201,18 +201,18 @@ export const GX_SCREENS = [
     alt: "Guestnix Autopilot timeline showing each agent's work through the day",
   },
   {
-    id: "overview",
-    label: "Overview",
-    title: "Overview: the month in numbers",
-    text: "Revenue, occupancy, nightly rate and arrivals, with the six-month trend and where bookings come from.",
-    alt: "Guestnix Overview dashboard with revenue, occupancy and channel mix",
-  },
-  {
     id: "today",
     label: "Today",
     title: "Today: every home on one board",
     text: "Guests in the house, arrivals and cleans across 24 hours, so a clash is visible before it happens.",
     alt: "Guestnix Today day board with arrivals and cleaning across homes",
+  },
+  {
+    id: "tasks",
+    label: "Tasks",
+    title: "Tasks: turnovers and repairs",
+    text: "Cleaning, maintenance and inspections moving from open to done, assigned to cleaners and vendors.",
+    alt: "Guestnix task board for turnovers and repairs",
   },
   {
     id: "homes",
@@ -229,11 +229,11 @@ export const GX_SCREENS = [
     alt: "Guestnix reservation detail with price breakdown and history",
   },
   {
-    id: "tasks",
-    label: "Tasks",
-    title: "Tasks: turnovers and repairs",
-    text: "Cleaning, maintenance and inspections moving from open to done, assigned to cleaners and vendors.",
-    alt: "Guestnix task board for turnovers and repairs",
+    id: "overview",
+    label: "Overview",
+    title: "Overview: the month in numbers",
+    text: "Revenue, occupancy, nightly rate and arrivals, with the six-month trend and where bookings come from.",
+    alt: "Guestnix Overview dashboard with revenue, occupancy and channel mix",
   },
   {
     id: "knowledge",
@@ -243,10 +243,3 @@ export const GX_SCREENS = [
     alt: "Guestnix knowledge library of house guide entries",
   },
 ].map((x) => ({ ...x, image: `${IMG}/screens/${x.id}.webp` }));
-
-/** The screens in reading order, grouped by what the manager is doing. */
-export const GX_SCREEN_GROUPS = [
-  { title: "Working with the AI team", text: "What needs a yes, and what the agents are doing right now.", screens: ["inbox", "autopilot"] },
-  { title: "Running the day", text: "Homes, stays and cleaning jobs, from the full board down to one reservation.", screens: ["today", "tasks", "homes", "reservation"] },
-  { title: "Seeing the whole business", text: "How the month is going, and what the team knows about each home.", screens: ["overview", "knowledge"] },
-].map((g) => ({ ...g, screens: g.screens.map((id) => GX_SCREENS.find((s) => s.id === id)!) }));

@@ -12,7 +12,7 @@ import {
   GX_FEATURES,
   GX_LESSONS,
   GX_RULES,
-  GX_SCREEN_GROUPS,
+  GX_SCREENS,
   gxAgent,
 } from "@/data/guestnix";
 import { GuestNixApprovalDemo } from "@/components/GuestNixApprovalDemo";
@@ -161,7 +161,7 @@ export function GuestnixCaseStudy({
 
       <main>
         {/* ============================ SCREENS ============================ */}
-        <section id="product" className="bg-[#0E292E] text-[#F4F8F7] py-20 sm:py-28">
+        <section id="product" className="bg-[#0E292E] text-[#F4F8F7] pt-16 pb-20 -scroll-mt-6">
           <div className={WRAP}>
             <Eyebrow dark>The product</Eyebrow>
             <h2 className="text-[clamp(2rem,4vw,3.25rem)] font-semibold tracking-[-0.04em] leading-[1.05] mt-4 max-w-[30ch]">
@@ -169,26 +169,16 @@ export function GuestnixCaseStudy({
             </h2>
           </div>
 
-          <div className="mt-14 space-y-20">
-            {GX_SCREEN_GROUPS.map((g) => (
-              <div key={g.title}>
-                <div className={WRAP}>
-                  <h3 className="text-[1.5rem] font-semibold tracking-[-0.025em]">{g.title}</h3>
-                  <p className="text-[1rem] leading-[1.6] text-[#B7CCD0] mt-1.5 max-w-[60ch]">{g.text}</p>
-                </div>
-                <div className="mt-8">
-                  <PhoneCarousel
-                    wide
-                    label={`${g.title} screens`}
-                    items={g.screens.map((s) => ({ src: s.image, alt: s.alt, title: s.title, caption: s.text }))}
-                  />
-                </div>
-              </div>
-            ))}
+          <div className="mt-8">
+            <PhoneCarousel
+              wide
+              label="Guestnix screens"
+              items={GX_SCREENS.map((s) => ({ src: s.image, alt: s.alt, title: s.title, caption: s.text }))}
+            />
           </div>
 
           <div className={WRAP}>
-            <p className="text-[0.8rem] text-[#9AB6BB] mt-12">
+            <p className="text-[0.8rem] text-[#9AB6BB] mt-10">
               Screens rendered from the Guestnix design system, built with the app&rsquo;s own components and
               styles. Demo data.
             </p>
