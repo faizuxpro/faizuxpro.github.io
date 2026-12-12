@@ -3,6 +3,8 @@ import { WORK, neighbours, workBySlug } from "@/data/work";
 import { GuestnixCaseStudy } from "@/components/GuestnixCaseStudy";
 import { XitPlanCaseStudy } from "@/components/XitPlanCaseStudy";
 import { LocArtCaseStudy } from "@/components/LocArtCaseStudy";
+import { ScheduleUsCaseStudy } from "@/components/ScheduleUsCaseStudy";
+import { MusawwirCaseStudy } from "@/components/MusawwirCaseStudy";
 import { ProjectCaseStudy } from "@/components/ProjectCaseStudy";
 
 export function generateStaticParams() {
@@ -24,10 +26,14 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const w = workBySlug(slug);
   if (!w) notFound();
-  const { prev, next } = neighbours(w.slug);
+  const near = neighbours(w.slug);
+  // Only plain text: part of the navigation runs in the browser and cannot receive the icons in the full entry.
+  const [prev, next] = [near.prev, near.next].map(({ slug, title, kind }) => ({ slug, title, kind }));
 
   if (w.slug === "guestnix") return <GuestnixCaseStudy prevProject={prev} nextProject={next} />;
   if (w.slug === "locart-stylist") return <LocArtCaseStudy prevProject={prev} nextProject={next} />;
   if (w.slug === "xitplan") return <XitPlanCaseStudy prevProject={prev} nextProject={next} />;
+  if (w.slug === "responsive-webapp") return <ScheduleUsCaseStudy prevProject={prev} nextProject={next} />;
+  if (w.slug === "urducanvas") return <MusawwirCaseStudy prevProject={prev} nextProject={next} />;
   return <ProjectCaseStudy work={w} prev={prev} next={next} />;
 }

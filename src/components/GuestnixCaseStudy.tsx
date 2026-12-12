@@ -144,6 +144,7 @@ export function GuestnixCaseStudy({
   return (
     <CaseShell accent="#0F766E">
       <StageHeader
+        next={nextProject}
         title="Guestnix"
         kicker={`Case study · AI product · ${GX.period}`}
         lead={GX.lead}
@@ -157,7 +158,7 @@ export function GuestnixCaseStudy({
         ]}
       />
 
-      <CaseTracker steps={STEPS} />
+      <CaseTracker steps={STEPS} next={nextProject} />
 
       <main>
         {/* ============================ SCREENS ============================ */}

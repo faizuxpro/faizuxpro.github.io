@@ -1,7 +1,8 @@
 import Link from "next/link";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import type { HeaderArt } from "@/data/headers";
-import type { MetaItem } from "@/components/case/ui";
+import type { MetaItem, NavProject } from "@/components/case/ui";
 
 /** Case-study header: title and description left, project images right, facts in a strip below. Styles: .cs in globals.css. */
 export function StageHeader({
@@ -11,6 +12,7 @@ export function StageHeader({
   meta,
   links = [],
   art,
+  next,
 }: {
   title: string;
   kicker: string;
@@ -18,13 +20,20 @@ export function StageHeader({
   meta: MetaItem[];
   links?: { href: string; label: string }[];
   art: HeaderArt;
+  next: NavProject;
 }) {
   const size = title.length <= 8 ? "short" : title.length <= 12 ? "medium" : "long";
   return (
     <header className="cs">
       <div className="w-[min(90%,78rem)] mx-auto py-5 flex items-center justify-between gap-4 text-[0.875rem]">
-        <Link href="/#work" className="hover:underline underline-offset-4">
-          Faizul Hassan
+        <Link href="/" className="cs-link">
+          <ArrowLeft aria-hidden /> Home
+        </Link>
+        <Link href={`/projects/${next.slug}`} className="cs-link ml-auto mr-2 sm:mr-4" aria-label={`Next project: ${next.title}`}>
+          <span>
+            Next<span className="hidden sm:inline">: {next.title}</span>
+          </span>
+          <ArrowRight aria-hidden />
         </Link>
         <a
           href={PROFILE.resumePath}

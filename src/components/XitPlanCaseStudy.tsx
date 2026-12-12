@@ -53,6 +53,7 @@ export function XitPlanCaseStudy({
   return (
     <CaseShell accent={BLUE}>
       <StageHeader
+        next={nextProject}
         title="XitPlan"
         kicker={`Case study · Fintech mobile app · ${XP.year} · Client project`}
         lead={XP.lead}
@@ -65,7 +66,7 @@ export function XitPlanCaseStudy({
         ]}
       />
 
-      <CaseTracker steps={STEPS} />
+      <CaseTracker steps={STEPS} next={nextProject} />
 
       <main>
         {/* ============================ CHALLENGE ============================ */}

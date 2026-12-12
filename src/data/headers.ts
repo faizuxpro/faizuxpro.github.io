@@ -17,7 +17,7 @@ export type HeaderArt = {
 const HEADERS: Partial<Record<CoverId, HeaderArt>> = {
   xitplan: { kind: "phones", shots: [6, 35].map((n) => `/images/xitplan/screens/${n}.webp`) },
   guestnix: { kind: "window", shots: ["/images/guestnix/screens/overview.webp", "/images/guestnix/screens/autopilot.webp"] },
-  musawwir: { kind: "posts", shots: ["/images/musawwir/out-coffee.jpg", "/images/musawwir/out-burger.jpg"] },
+  musawwir: { kind: "posts", shots: ["/images/musawwir/tpl-desert-perfume.webp", "/images/musawwir/tpl-music-night.webp"] },
   gameplan: { kind: "window", shots: ["/images/gameplan/screen-3.webp"] },
   locart: { kind: "framed", shots: [4, 12].map((n) => `/images/locart/screens/${n}.webp`) },
   "schedule-us": { kind: "framed", shots: ["/images/schedule-us/phone-home.webp", "/images/schedule-us/phone-events.webp"] },

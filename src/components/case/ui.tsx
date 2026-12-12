@@ -3,10 +3,8 @@
  * hairline rules, square corners, teal labels, light grey image panels. No cards, glows or pills.
  */
 import Link from "next/link";
-import { ProjectCover } from "@/components/ProjectCover";
-import type { CoverId } from "@/data/covers";
+import { ArrowLeft, ArrowRight, House } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { PROFILE } from "@/data/profile";
 
 export const WRAP = "w-[min(90%,72rem)] mx-auto";
 export const INK = "#0C1B1E";
@@ -14,7 +12,7 @@ export const PINE = "#0E292E";
 export const TEAL = "#0E6B62";
 export const SERIF = 'var(--font-serif), Georgia, "Times New Roman", serif';
 
-export type NavProject = { slug: string; title: string };
+export type NavProject = { slug: string; title: string; kind?: string };
 export type MetaItem = { icon?: LucideIcon; label: string; value: string };
 
 /** The accent is the original teal on every page, so the portfolio reads as one piece. */
@@ -85,83 +83,6 @@ export function Section({
   );
 }
 
-export function CaseHeader({
-  title,
-  kicker,
-  lead,
-  meta,
-  links = [],
-  cover,
-}: {
-  title: string;
-  kicker: string;
-  lead: string;
-  meta: MetaItem[];
-  links?: { href: string; label: string }[];
-  cover: CoverId;
-}) {
-  return (
-    <>
-      <header className="bg-[#0E292E] text-[#F4F8F7]">
-        <div className="w-[min(90%,78rem)] mx-auto py-5 flex items-center justify-between gap-4 border-b border-white/15 text-[0.875rem]">
-          <Link href="/#work" className="inline-flex items-center gap-2 hover:underline underline-offset-4">
-            <span>Faizul Hassan</span>
-          </Link>
-          <a
-            href={PROFILE.resumePath}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center -my-2 h-10 px-5 rounded-xl bg-white text-[#0E292E] font-semibold hover:bg-[#7CF0C8] transition-colors"
-          >
-            Resume
-          </a>
-        </div>
-
-        <div className="w-[min(90%,78rem)] mx-auto py-12 sm:py-16 space-y-5">
-          <div className="text-[0.85rem] text-[#9AB6BB]">{kicker}</div>
-          <h1 className="text-[clamp(2.25rem,5.5vw,4.5rem)] font-bold tracking-[-0.04em] leading-[1.02]">{title}</h1>
-          <p className="text-[clamp(1.05rem,1.6vw,1.35rem)] leading-[1.45] text-[#B7CCD0] max-w-[54ch]">{lead}</p>
-          <dl className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-5 pt-6 border-t border-white/15">
-            {meta.map((m) => (
-              <div key={m.label}>
-                <dt className="text-[0.8rem] text-[#9AB6BB]">{m.label}</dt>
-                <dd className="m-0 mt-1 text-[0.9rem] leading-[1.45] text-[#F4F8F7]">{m.value}</dd>
-              </div>
-            ))}
-          </dl>
-          {links.length > 0 && (
-            <div className="flex flex-wrap gap-3 pt-2">
-              {links.map((l, i) => (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`inline-flex items-center h-12 px-6 rounded-xl text-[0.95rem] font-semibold transition-colors ${
-                    i === 0
-                      ? "bg-[#7CF0C8] text-[#0E292E] hover:bg-white"
-                      : "border-[1.5px] border-white/70 text-white hover:bg-white hover:text-[#0E292E]"
-                  }`}
-                >
-                  {l.label}
-                </a>
-              ))}
-            </div>
-          )}
-        </div>
-      </header>
-
-      <div className={`${WRAP} pt-12 sm:pt-16 pb-4`}>
-        <figure className="m-0">
-          <div className="bg-[#F3F6F5] p-5 sm:p-8 rounded-2xl">
-            <ProjectCover id={cover} />
-          </div>
-        </figure>
-      </div>
-    </>
-  );
-}
-
 export function Stats({ items, dark = false }: { items: { value: string; label: string }[]; dark?: boolean }) {
   return (
     <div
@@ -224,23 +145,28 @@ export function Pull({ text, author, role }: { text: string; author: string; rol
   );
 }
 
+/** Closing band: the next case study, large, then previous and home. */
 export function CaseNav({ prev, next }: { prev: NavProject; next: NavProject }) {
   return (
-    <div className={`${WRAP} pb-20`}>
-      <nav className="pt-10 border-t border-[#DCE4E3] grid sm:grid-cols-2 gap-6">
-        <Link href={`/projects/${prev.slug}`} className="group space-y-1">
-          <div className="text-[0.82rem] text-[#526468] flex items-center gap-1.5">
-            Previous project
-          </div>
-          <div className="text-xl font-semibold tracking-[-0.02em] group-hover:underline underline-offset-4">{prev.title}</div>
+    <nav aria-label="More projects" className="cn">
+      <div className={WRAP}>
+        <Link href={`/projects/${next.slug}`} className="cn-next">
+          <span className="cn-kicker">Next case study</span>
+          <span className="cn-title">{next.title}</span>
+          {next.kind && <span className="cn-kind">{next.kind}</span>}
+          <span className="cn-arrow">
+            <ArrowRight aria-hidden />
+          </span>
         </Link>
-        <Link href={`/projects/${next.slug}`} className="group sm:text-right space-y-1">
-          <div className="text-[0.82rem] text-[#526468] flex items-center sm:justify-end gap-1.5">
-            Next project
-          </div>
-          <div className="text-xl font-semibold tracking-[-0.02em] group-hover:underline underline-offset-4">{next.title}</div>
-        </Link>
-      </nav>
-    </div>
+        <div className="cn-row">
+          <Link href={`/projects/${prev.slug}`} className="cs-link">
+            <ArrowLeft aria-hidden /> Previous: {prev.title}
+          </Link>
+          <Link href="/" className="cs-link">
+            <House aria-hidden /> Back to home
+          </Link>
+        </div>
+      </div>
+    </nav>
   );
 }

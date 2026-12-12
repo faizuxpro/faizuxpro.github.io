@@ -98,6 +98,7 @@ export function ProjectCaseStudy({ work, prev, next }: { work: Work; prev: NavPr
   return (
     <CaseShell accent={work.accent}>
       <StageHeader
+        next={next}
         title={work.title}
         kicker={p.kicker}
         lead={p.lead}
@@ -105,7 +106,7 @@ export function ProjectCaseStudy({ work, prev, next }: { work: Work; prev: NavPr
         links={p.links}
         art={headerArt(work.cover)}
       />
-      {steps.length > 2 && <CaseTracker steps={steps} />}
+      {steps.length > 2 && <CaseTracker steps={steps} next={next} />}
       <main>
         {p.sections.map((s, i) => (
           <Section key={i} tone={s.tone} id={stepOf(s)?.id}>

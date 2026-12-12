@@ -57,6 +57,7 @@ export function LocArtCaseStudy({ prevProject, nextProject }: { prevProject: Nav
   return (
     <CaseShell accent={TEAL}>
       <StageHeader
+        next={nextProject}
         title="LocArt Stylist"
         kicker={`Case study · Salon booking app · ${LA.year} · Client project`}
         lead={LA.lead}
@@ -69,7 +70,7 @@ export function LocArtCaseStudy({ prevProject, nextProject }: { prevProject: Nav
         ]}
       />
 
-      <CaseTracker steps={STEPS} />
+      <CaseTracker steps={STEPS} next={nextProject} />
 
       <main>
         {/* ============================ CHALLENGE ============================ */}

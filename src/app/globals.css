@@ -203,3 +203,29 @@ body {
   [data-art="small"] .cs-art { --w: min(20rem, 100%); padding: 1.5rem; margin: 0 0 2.5rem; align-self: start; }
   .cs-facts dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1.25rem; }
 }
+
+/* Musawwir case study: rounded 4:5 posts in the drag rows. */
+.mw-posts .pcar-phone { align-self: flex-start; border-radius: 0.9rem; overflow: hidden; }
+.mw-posts .pcar-phone img { aspect-ratio: 4 / 5; object-fit: cover; }
+
+/* Getting around: header links, home and next buttons in the fixed tracker bar, closing band. */
+.cs-link { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; font-weight: 500; }
+.cs-link svg { width: 1.1rem; height: 1.1rem; flex: none; }
+.cs-link:hover { color: #7cf0c8; }
+.ct-go { flex: none; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; min-width: 2.75rem; height: 2.75rem; padding: 0 0.8rem; border-radius: 0.75rem; background: #edf2f1; color: #0e292e; font-size: 0.85rem; font-weight: 600; }
+.ct-go svg { width: 1.1rem; height: 1.1rem; }
+.ct-go:hover { background: #0e292e; color: #fff; }
+.ct-bar[data-stuck] { gap: 0.5rem; padding: 0 max(0.75rem, calc((100% - 88rem) / 2)); }
+.ct-bar[data-stuck] .ct-list { flex: 1 1 0; min-width: 0; }
+.cn { background: #0e292e; color: #f4f8f7; padding: clamp(3.5rem, 7vw, 6.5rem) 0 2rem; }
+.cn-next { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 2rem; align-items: center; }
+.cn-kicker { grid-column: 1 / -1; font-size: 0.95rem; color: #7cf0c8; }
+.cn-title { margin-top: 0.75rem; font-size: clamp(2.5rem, 6.5vw, 6rem); font-weight: 700; line-height: 1; letter-spacing: -0.045em; text-wrap: balance; }
+.cn-kind { grid-column: 1; margin-top: 1rem; font-size: 1.05rem; color: #b7ccd0; }
+.cn-arrow { grid-column: 2; grid-row: 2 / span 2; display: grid; place-items: center; width: clamp(3.75rem, 7vw, 6rem); aspect-ratio: 1; border-radius: 50%; background: #7cf0c8; color: #0e292e; transition: transform 0.2s, background-color 0.2s; }
+.cn-arrow svg { width: 42%; height: 42%; }
+.cn-next:hover .cn-arrow { background: #fff; transform: translateX(0.4rem); }
+.cn-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; margin-top: clamp(3rem, 6vw, 5rem); padding-top: 1.25rem; border-top: 1px solid rgb(255 255 255 / 0.15); font-size: 0.95rem; }
+.cs-link:focus-visible, .cn-next:focus-visible { outline: 2px solid #7cf0c8; outline-offset: 6px; border-radius: 0.25rem; }
+@media (max-width: 75rem) { .ct-go { padding: 0; } .ct-go span { display: none; } }
+@media (prefers-reduced-motion: reduce) { .cn-arrow { transition: none; } .cn-next:hover .cn-arrow { transform: none; } }
