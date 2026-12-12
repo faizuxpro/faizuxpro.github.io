@@ -1,5 +1,7 @@
 import { Layers, MonitorSmartphone, PenTool, Rocket } from "lucide-react";
-import { Figure, Gallery } from "@/components/case/Media";
+import { CaseTracker } from "@/components/case/CaseTracker";
+import { Figure } from "@/components/case/Media";
+import { PhoneCarousel } from "@/components/case/PhoneCarousel";
 import { CaseHeader, CaseNav, CaseShell, Eyebrow, H2, type NavProject } from "@/components/case/ui";
 import { XP, XP_FLOWS, XP_PROCESS, xpScreen } from "@/data/xitplan";
 
@@ -7,10 +9,22 @@ const WRAP = "w-[min(90%,76rem)] mx-auto";
 const BLUE = "#0E6B62";
 const NAVY = "#0E292E";
 
+const STEPS = [
+  { id: "challenge", label: "Challenge" },
+  { id: "idea", label: "Idea" },
+  { id: "research", label: "Research" },
+  { id: "people", label: "People" },
+  { id: "structure", label: "Structure" },
+  { id: "app", label: "The app" },
+  { id: "visual-design", label: "Visual design" },
+  { id: "prototype", label: "Prototype" },
+  { id: "process", label: "Process" },
+];
+
 function Phone({ n, width = 200 }: { n: number; width?: number }) {
   return (
     <div
-      className="shrink-0 rounded-[26px] bg-white p-[6px] border border-[#DCE4E3] snap-start"
+      className="min-w-0 max-w-full rounded-[26px] bg-white p-[6px] border border-[#DCE4E3] snap-start"
       style={{ width }}
     >
       <img
@@ -49,9 +63,11 @@ export function XitPlanCaseStudy({
         ]}
       />
 
+      <CaseTracker steps={STEPS} />
+
       <main>
         {/* ============================ CHALLENGE ============================ */}
-        <section className={`${WRAP} py-20 sm:py-28 grid md:grid-cols-[1.15fr_0.85fr] gap-12 md:gap-16 items-start`}>
+        <section id="challenge" className={`${WRAP} py-20 sm:py-28 grid md:grid-cols-[1.15fr_0.85fr] gap-12 md:gap-16 items-start`}>
           <div>
             <Eyebrow>The challenge</Eyebrow>
             <p className="text-[clamp(1.6rem,3.2vw,2.6rem)] font-semibold tracking-[-0.035em] leading-[1.15] mt-5">
@@ -66,7 +82,7 @@ export function XitPlanCaseStudy({
         </section>
 
         {/* ============================ SOLUTION PILLARS ============================ */}
-        <section className="bg-[#F3F6F5] py-20 sm:py-28">
+        <section id="idea" className="bg-[#F3F6F5] py-20 sm:py-28">
           <div className={WRAP}>
             <Eyebrow>The idea</Eyebrow>
             <H2>Saving works better with someone in your corner.</H2>
@@ -82,8 +98,8 @@ export function XitPlanCaseStudy({
                   </div>
                 ))}
               </div>
-              <div className="flex justify-center gap-5">
-                <div className="translate-y-6">
+              <div className="min-w-0 flex items-start justify-center gap-5">
+                <div className="min-w-0 translate-y-6">
                   <Phone n={26} width={210} />
                 </div>
                 <Phone n={30} width={210} />
@@ -93,7 +109,7 @@ export function XitPlanCaseStudy({
         </section>
 
         {/* ============================ RESEARCH ============================ */}
-        <section className={`${WRAP} py-20 sm:py-28`}>
+        <section id="research" className={`${WRAP} py-20 sm:py-28`}>
           <Eyebrow>Research</Eyebrow>
           <H2>What the data said about money apps.</H2>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-12">
@@ -119,7 +135,7 @@ export function XitPlanCaseStudy({
         </section>
 
         {/* ============================ PEOPLE + BEHAVIOUR ============================ */}
-        <section className="bg-[#F3F6F5] py-20 sm:py-28">
+        <section id="people" className="bg-[#F3F6F5] py-20 sm:py-28">
           <div className={WRAP}>
             <Eyebrow>People and behaviour</Eyebrow>
             <H2>Designing for someone, not everyone.</H2>
@@ -149,7 +165,7 @@ export function XitPlanCaseStudy({
         </section>
 
         {/* ============================ STRUCTURE ============================ */}
-        <section className={`${WRAP} py-20 sm:py-28`}>
+        <section id="structure" className={`${WRAP} py-20 sm:py-28`}>
           <Eyebrow>Structure</Eyebrow>
           <H2>A feature-heavy app, sorted the way people think.</H2>
           <div className="grid md:grid-cols-2 gap-10 mt-12 items-start">
@@ -175,17 +191,17 @@ export function XitPlanCaseStudy({
         </section>
 
         {/* ============================ FLOWS ============================ */}
-        <section className="py-20 sm:py-28" style={{ background: NAVY }}>
+        <section id="app" className="py-20 sm:py-28" style={{ background: NAVY }}>
           <div className={WRAP}>
             <Eyebrow dark>The app</Eyebrow>
             <H2 dark>Six flows, 47 screens.</H2>
             <p className="text-[1rem] leading-[1.7] text-[#B7CCD0] max-w-[58ch] mt-5">
-              Scroll each row sideways. Every flow keeps one main action per screen and shows progress, so saving
+              Drag each row sideways. Every flow keeps one main action per screen and shows progress, so saving
               feels like small wins instead of a spreadsheet.
             </p>
           </div>
 
-          <div className="mt-14 space-y-16">
+          <div className="mt-14 space-y-20">
             {XP_FLOWS.map((f, i) => (
               <div key={f.title}>
                 <div className={`${WRAP} grid md:grid-cols-[auto_1fr] gap-x-6 gap-y-1 items-baseline`}>
@@ -194,11 +210,9 @@ export function XitPlanCaseStudy({
                   <span />
                   <p className="text-[0.95rem] leading-[1.6] text-[#B7CCD0] max-w-[60ch]">{f.text}</p>
                 </div>
-                <div className="w-[min(90%,76rem)] mx-auto mt-7">
-                  <Gallery
-                    scroll
-                    frame="phone"
-                    itemWidth={190}
+                <div className="mt-9">
+                  <PhoneCarousel
+                    label={`${f.title} screens`}
                     items={f.screens.map((n) => ({ src: xpScreen(n), alt: `XitPlan: ${f.title}, screen ${n}` }))}
                   />
                 </div>
@@ -208,7 +222,7 @@ export function XitPlanCaseStudy({
         </section>
 
         {/* ============================ DESIGN SYSTEM ============================ */}
-        <section className={`${WRAP} py-20 sm:py-28`}>
+        <section id="visual-design" className={`${WRAP} py-20 sm:py-28`}>
           <Eyebrow>Visual design</Eyebrow>
           <H2>A calm, confident blue for a stressful subject.</H2>
           <p className="text-[1rem] leading-[1.7] text-[#2B3D41] max-w-[58ch] mt-5">
@@ -226,7 +240,7 @@ export function XitPlanCaseStudy({
         </section>
 
         {/* ============================ PROTOTYPE ============================ */}
-        <section id="prototype" className="bg-[#F3F6F5] py-20 sm:py-28 scroll-mt-6">
+        <section id="prototype" className="bg-[#F3F6F5] py-20 sm:py-28">
           <div className={WRAP}>
             <Eyebrow>Prototype</Eyebrow>
             <H2>Try the clickable prototype.</H2>
@@ -247,7 +261,7 @@ export function XitPlanCaseStudy({
         </section>
 
         {/* ============================ PROCESS ============================ */}
-        <section className={`${WRAP} py-20 sm:py-28`}>
+        <section id="process" className={`${WRAP} py-20 sm:py-28`}>
           <Eyebrow>Process</Eyebrow>
           <H2>From research to developer handover.</H2>
           <ol className="list-none p-0 m-0 mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">

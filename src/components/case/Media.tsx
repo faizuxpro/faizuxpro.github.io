@@ -35,7 +35,7 @@ function Framed({ item, frame }: { item: MediaItem; frame: Frame }) {
   );
 }
 
-function Lightbox({
+export function Lightbox({
   items,
   index,
   onClose,
@@ -99,7 +99,7 @@ function Lightbox({
   );
 }
 
-function useLightbox(count: number) {
+export function useLightbox(count: number) {
   const [open, setOpen] = useState<number | null>(null);
   const close = useCallback(() => setOpen(null), []);
   const move = useCallback((d: number) => setOpen((i) => (i === null ? i : (i + d + count) % count)), [count]);
