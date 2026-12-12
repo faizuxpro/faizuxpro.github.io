@@ -155,29 +155,29 @@ body {
 /* Case-study header: title and description left, project images right, facts in a strip below. */
 .cs { overflow: hidden; background: #0e292e; color: #f4f8f7; }
 .cs-main { width: min(90%, 78rem); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(2rem, 4.5vw, 4.5rem); align-items: center; }
-.cs-text { padding: 2rem 0 4rem; }
+.cs-text { padding: 3rem 0 5rem; }
 .cs-text h1 { font-size: clamp(3.5rem, 8vw, 8rem); font-weight: 700; letter-spacing: -0.05em; line-height: 0.95; margin: 0.75rem 0 0 -0.04em; text-wrap: balance; }
 .cs-text h1[data-size="medium"] { font-size: clamp(3.1rem, 5.8vw, 5.75rem); }
 .cs-text h1[data-size="long"] { font-size: clamp(2.6rem, 4.6vw, 4.5rem); line-height: 1; letter-spacing: -0.045em; }
 .cs-text p { font-size: clamp(1.1rem, 1.5vw, 1.4rem); line-height: 1.45; margin-top: 1.75rem; max-width: 32ch; color: #b7ccd0; text-wrap: pretty; }
 .cs-art img { display: block; flex: none; max-width: none; }
-.cs-art { --w: clamp(13rem, 17vw, 18rem); align-self: end; display: flex; align-items: flex-start; gap: calc(var(--w) * 0.16); height: calc(var(--w) * 1.75); padding-right: clamp(0rem, 4vw, 5rem); }
+.cs-art { --w: clamp(14rem, 18.5vw, 20rem); align-self: end; display: flex; align-items: flex-start; gap: calc(var(--w) * 0.16); height: calc(var(--w) * 1.95); padding-right: clamp(0rem, 3vw, 4rem); }
 .cs-art img { width: var(--w); height: auto; margin-top: calc(var(--w) * 0.1); }
 .cs-art img:nth-child(2) { margin-top: calc(var(--w) * 0.5); }
 [data-art="framed"] .cs-art img { padding: calc(var(--w) * 0.045); border: 1px solid rgb(255 255 255 / 0.7); border-radius: calc(var(--w) * 0.15); aspect-ratio: 418 / 862; object-fit: cover; object-position: top; clip-path: none; }
-[data-art="posts"] .cs-art { --w: clamp(13rem, 18vw, 19rem); height: auto; padding: 0.5rem 0 3.5rem; align-self: center; }
+[data-art="posts"] .cs-art { --w: clamp(13rem, 18.5vw, 20rem); height: auto; padding: 2rem 0 5rem; align-self: center; }
 [data-art="posts"] .cs-art img { border-radius: 0.9rem; }
 [data-art="posts"] .cs-art img:first-child { margin-top: 0; }
 [data-art="posts"] .cs-art img:nth-child(2) { margin-top: calc(var(--w) * 0.22); }
 [data-art="window"].cs-main { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); }
 [data-art="window"] .cs-text h1 { font-size: clamp(3.2rem, 6.4vw, 6.5rem); }
-[data-art="window"] .cs-art { position: relative; display: block; height: clamp(24rem, 31vw, 36rem); padding: 0; }
-[data-art="window"] .cs-art img { position: absolute; top: 12%; left: 0; width: 132%; margin: 0; border-radius: 0.9rem; box-shadow: 0 1.5rem 4rem -1rem rgb(0 0 0 / 0.55); }
+[data-art="window"] .cs-art { position: relative; display: block; height: clamp(27rem, 36vw, 42rem); padding: 0; }
+[data-art="window"] .cs-art img { position: absolute; top: 12%; left: 0; width: 148%; margin: 0; border-radius: 0.9rem; box-shadow: 0 1.5rem 4rem -1rem rgb(0 0 0 / 0.55); }
 [data-art="window"] .cs-art[data-count="2"] img:first-child { top: 4%; left: 26%; width: 110%; }
 [data-art="window"] .cs-art[data-count="2"] img:last-child { top: 36%; width: 100%; }
-[data-art="tiles"] .cs-art { --w: clamp(9rem, 13.5vw, 14.5rem); display: grid; grid-template-columns: repeat(2, var(--w)); gap: calc(var(--w) * 0.08); height: auto; padding: 1.5rem 0 4rem; align-self: center; }
+[data-art="tiles"] .cs-art { --w: clamp(9rem, 13.5vw, 14.5rem); display: grid; grid-template-columns: repeat(2, var(--w)); gap: calc(var(--w) * 0.08); height: auto; padding: 2rem 0 5rem; align-self: center; }
 [data-art="tiles"] .cs-art img { margin: 0; border-radius: 0.9rem; background: #fff; }
-[data-art="small"] .cs-art { --w: 20rem; height: auto; padding: 2.75rem; margin: 1rem 0 4rem; align-self: center; border-radius: 1.5rem; background: #17393f; }
+[data-art="small"] .cs-art { --w: 20rem; height: auto; padding: 3.5rem 2.75rem; margin: 2.5rem 0 5.5rem; align-self: center; border-radius: 1.5rem; background: #17393f; }
 [data-art="small"] .cs-art img { margin: 0; border-radius: 0.75rem; }
 .cs-facts { position: relative; background: #17393f; }
 .cs-facts dl { width: min(90%, 78rem); margin: 0 auto; padding: 2.25rem 0 2.5rem; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 1.5rem 2.5rem; }
