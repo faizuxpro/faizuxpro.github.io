@@ -7,7 +7,7 @@ const IMG = "/images/schedule-us/cs";
 export const su = (name: string) => `${IMG}/${name}.webp`;
 
 export const SU = {
-  year: "2022",
+  year: "2020",
   lead: "A rebrand and redesign of Schedule Us (schd.us), a website and app for finding a time that works for a whole group, from a new logo to web, tablet and phone screens and a clickable prototype.",
   meta: [
     { label: "My role", value: "Product and brand designer" },
@@ -110,10 +110,10 @@ export const SU_MOBILE: { title: string; text: string; screens: { img: string; a
 
 /** Pixel sizes, so the page keeps room for images that load later and section links land in the right place. */
 const SU_SIZES: Record<string, [number, number]> = {
-  "account": [860, 500],
+  "account": [1720, 999],
   "app-icon": [246, 204],
-  "dashboard": [846, 500],
-  "landing": [730, 2246],
+  "dashboard": [1692, 999],
+  "landing": [1460, 4494],
   "logo-process": [606, 204],
   "logo": [246, 204],
   "m-account": [384, 804],
@@ -127,18 +127,18 @@ const SU_SIZES: Record<string, [number, number]> = {
   "m-step-5": [380, 794],
   "mobile-hero": [900, 830],
   "mobile-process": [900, 1860],
-  "register": [900, 444],
+  "register": [1400, 908],
   "responsive": [900, 620],
   "scheduled": [900, 700],
-  "signin": [597, 420],
-  "step-1": [850, 500],
-  "step-2": [632, 488],
-  "step-3": [632, 484],
-  "step-4-help": [900, 750],
-  "step-4": [720, 420],
-  "step-5": [666, 516],
+  "signin": [1400, 977],
+  "step-1": [1700, 999],
+  "step-2": [1264, 976],
+  "step-3": [1264, 969],
+  "step-4-help": [1600, 1423],
+  "step-4": [1440, 839],
+  "step-5": [1332, 1032],
   "tablet-photo": [900, 600],
   "tablet-screens": [900, 2391],
-  "upgrade": [860, 500],
+  "upgrade": [1720, 999],
 };
 export const suImg = (name: string) => ({ src: su(name), width: SU_SIZES[name]?.[0], height: SU_SIZES[name]?.[1] });

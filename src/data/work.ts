@@ -71,28 +71,16 @@ export const WORK: Work[] = [
     slug: "guestnix",
     title: "Guestnix",
     kind: "AI product · Property management",
-    year: "2026",
+    year: "2025–now",
     accent: "#0F766E",
     cover: "guestnix",
     summary:
       "A property management system run by eight AI specialists. The agents do the daily work; the manager approves what matters.",
-    tags: ["Product ownership", "Multi-agent AI", "Human-in-the-loop UX", "Evals"],
+    tags: ["AI product design", "Multi-agent AI", "Human-in-the-loop UX", "Evals"],
     featured: true,
   },
   {
-    slug: "xitplan",
-    title: "XitPlan",
-    kind: "Fintech mobile app",
-    year: "2022",
-    accent: "#1F6BFF",
-    cover: "xitplan",
-    summary:
-      "A savings app that makes money goals social: an accountability partner, small daily goals and rewards. Research to 47-screen prototype.",
-    tags: ["UX research", "Information architecture", "Mobile UI", "Prototype"],
-    featured: true,
-  },
-  {
-    slug: "urducanvas",
+    slug: "musawwir-ai",
     title: "Musawwir AI",
     kind: "AI product · Arabic design studio",
     year: "2023–26",
@@ -106,7 +94,7 @@ export const WORK: Work[] = [
       kicker: "Case study · 2023–2026 · Solo founder",
       lead: "Musawwir turns a one-sentence brief into an Arabic social post that you can still edit, layer by layer. It's my third attempt at better design tools for right-to-left languages, after an Urdu editor and a fine-tuning experiment.",
       meta: [
-        { icon: Target, label: "Role", value: "Solo founder: product, AI pipeline, UX, build" },
+        { icon: Target, label: "Role", value: "Founder and designer: product, AI pipeline, UX, build" },
         { icon: Globe, label: "Users", value: "Small businesses in the Gulf posting in Arabic" },
         { icon: Code2, label: "Built with", value: "Next.js, FastAPI, PydanticAI, FLUX, Supabase" },
         { icon: Rocket, label: "Status", value: "Free public beta, plus a Claude connector" },
@@ -300,6 +288,302 @@ export const WORK: Work[] = [
     },
   },
   {
+    slug: "xitplan",
+    title: "XitPlan",
+    kind: "Fintech mobile app",
+    year: "2022",
+    accent: "#1F6BFF",
+    cover: "xitplan",
+    summary:
+      "A savings app that makes money goals social: an accountability partner, small daily goals and rewards. Research to 47-screen prototype.",
+    tags: ["UX research", "Information architecture", "Mobile UI", "Prototype"],
+    featured: true,
+  },
+  {
+    slug: "locart-stylist",
+    title: "LocArt Stylist",
+    kind: "Mobile app · Booking",
+    year: "2021–24",
+    accent: "#0891B2",
+    cover: "locart",
+    summary: "Booking, classes, merch and a rewards club for a loc salon, plus a studio app for the team. Designed from scratch; built into an Android app by the client's agency.",
+    tags: ["Mobile UX", "Booking flow", "Admin app"],
+  },
+  {
+    slug: "technology-for-the-future",
+    title: "Technology for the Future",
+    kind: "Gamified mentoring app",
+    year: "2021",
+    accent: "#7E22CE",
+    cover: "tff",
+    summary: "WUV, a mentoring app where young people earn keys to open doors to mentors. Reward system and product flows across about 175 mobile and desktop screens.",
+    tags: ["Gamification", "Mobile and desktop", "Product flows"],
+    page: {
+      kicker: "Case study · Gamified mentoring app · 2021",
+      lead: "WUV connects young people in the US with mentors, called Champions. Students earn keys and spend them to open doors to mentors. I designed the reward system and the product flows across about 175 mobile and desktop screens.",
+      meta: [
+        { icon: PenTool, label: "Role", value: "Product designer (freelance)" },
+        { icon: MonitorSmartphone, label: "Platforms", value: "iOS, Android and desktop web" },
+        { icon: Gamepad2, label: "Focus", value: "Rewards that lead to real mentor meetings" },
+        { icon: Users, label: "Audience", value: "Students aged 8 to 20 looking for a career mentor" },
+      ],
+      sections: [
+        {
+          blocks: [
+            {
+              type: "head",
+              eyebrow: "The problem",
+              title: "A list of mentors doesn't get a teenager to reach out.",
+              intro:
+                "Young people looking for a career mentor rarely message a stranger. The product needed a reason to come back every day and a low-stakes way to make first contact.",
+            },
+            {
+              type: "figure",
+              frame: "board",
+              item: { src: "/images/tff/dashboard.webp", alt: "WUV desktop dashboard with dream cards, hero army and share-to-earn panel", caption: "Desktop home: dream cards to unlock, the hero army and keys earned by sharing.", width: 2400, height: 1350 },
+            },
+          ],
+        },
+        {
+          tone: "soft",
+          blocks: [
+            { type: "head", step: "Reward loop", eyebrow: "The reward loop", title: "Keys open doors." },
+            {
+              type: "cards",
+              columns: 3,
+              numbered: true,
+              items: [
+                { title: "Keys open doors", text: "Swiping right on a Champion spends a key. When both sides swipe right, a door opens and they can talk." },
+                { title: "Hero stars and levels", text: "Stars and a 1 to 9 level show a Champion's potential at a glance." },
+                { title: "Keys for referrals", text: "Inviting a friend earns three keys, so growth feeds the loop." },
+              ],
+            },
+            {
+              type: "gallery",
+              frame: "phone",
+              columns: 4,
+              items: [
+                { src: "/images/tff/m-coin-reward.webp", alt: "Coin reward after sign-up", caption: "Coins on sign-up, then the champion survey", width: 750, height: 1334 },
+                { src: "/images/tff/m-home.webp", alt: "Home card with skip, star and key actions", caption: "Swipe a card: skip, star or give a key", width: 750, height: 1334 },
+                { src: "/images/tff/m-open-door.webp", alt: "It's an open door match screen", caption: "A mutual match opens a door", width: 750, height: 1334 },
+                { src: "/images/tff/m-hero-stars.webp", alt: "Opportunities list filtered by hero stars", caption: "Opportunities, sorted by who starred you", width: 750, height: 1334 },
+              ],
+            },
+            {
+              type: "figure",
+              frame: "board",
+              item: { src: "/images/tff/badges.webp", alt: "WUV badge system: levels 1 to 9, key, gem and coin", caption: "The badge system: nine levels, plus keys, gems and coins.", width: 2000, height: 1125 },
+            },
+          ],
+        },
+        {
+          blocks: [
+            {
+              type: "head",
+              step: "Meetings",
+              eyebrow: "From match to meeting",
+              title: "The loop ends in a conversation.",
+              intro: "A match leads to an audio, video or in-person meeting with a chosen topic. Afterwards the student rates it and can gift coins as thanks.",
+            },
+            {
+              type: "gallery",
+              frame: "phone",
+              columns: 4,
+              items: [
+                { src: "/images/tff/m-meetings.webp", alt: "Pending meeting request", caption: "Meeting requests", width: 750, height: 1334 },
+                { src: "/images/tff/m-meeting-type.webp", alt: "Choose audio, video or in-person", caption: "Audio, video or in person", width: 750, height: 1334 },
+                { src: "/images/tff/m-feedback.webp", alt: "Meeting feedback with star rating", caption: "Rate the meeting", width: 750, height: 1334 },
+                { src: "/images/tff/m-gift.webp", alt: "Gift coins to say thanks", caption: "Gift coins as thanks", width: 750, height: 1334 },
+              ],
+            },
+          ],
+        },
+        {
+          tone: "soft",
+          blocks: [
+            {
+              type: "head",
+              step: "Economy",
+              eyebrow: "The economy",
+              title: "Coins, a coin bank and a Hero Plan.",
+              intro: "Coins fund meetings and boosts. A coin bank shows every transaction, and the Hero Plan subscription adds monthly coins and extra reach.",
+            },
+            {
+              type: "gallery",
+              frame: "phone",
+              columns: 4,
+              items: [
+                { src: "/images/tff/m-coin-bank.webp", alt: "Coin balance and coin packs", caption: "Coin balance", width: 750, height: 1334 },
+                { src: "/images/tff/m-transactions.webp", alt: "Coin transactions list", caption: "Every coin in and out", width: 750, height: 1334 },
+                { src: "/images/tff/m-hero-plan.webp", alt: "Hero Plan offer", caption: "Hero Plan", width: 750, height: 1334 },
+                { src: "/images/tff/m-subscribe.webp", alt: "Hero Plan pricing options", caption: "Plan options", width: 750, height: 1334 },
+              ],
+            },
+            {
+              type: "figure",
+              frame: "board",
+              item: { src: "/images/tff/dream-pack.webp", alt: "Dream Pack modal with award keys and become hero actions", caption: "Desktop Dream Pack: award keys to unlock a dream, or become its hero.", width: 2000, height: 1125 },
+            },
+          ],
+        },
+        {
+          blocks: [
+            {
+              type: "head",
+              step: "Iteration",
+              eyebrow: "Iteration",
+              title: "Seven directions with the founder.",
+              intro:
+                "I mapped the flows on a UI kit first, then designed the visual system. The founder's direction kept moving toward a space-game look, so the desktop went through seven rounds before the final.",
+            },
+            {
+              type: "gallery",
+              frame: "board",
+              columns: 2,
+              items: [
+                { src: "/images/tff/direction-v1.webp", alt: "Desktop direction 1", caption: "Round 1", width: 1400, height: 788 },
+                { src: "/images/tff/direction-v3.webp", alt: "Desktop direction 3", caption: "Round 3", width: 1400, height: 776 },
+                { src: "/images/tff/direction-v5.webp", alt: "Desktop direction 5", caption: "Round 5", width: 1400, height: 788 },
+                { src: "/images/tff/direction-v7.webp", alt: "Desktop direction 7, final", caption: "Round 7, final", width: 1400, height: 788 },
+              ],
+            },
+          ],
+        },
+        {
+          tone: "soft",
+          blocks: [
+            { type: "head", step: "Testing", eyebrow: "Test plan", title: "A usability study, planned task by task." },
+            {
+              type: "text",
+              paragraphs: [
+                "I wrote a moderated usability test plan for 5 to 8 participants: 16 core tasks, from registering through an invite link to gifting coins after a meeting, each with follow-up questions.",
+                "It measured task success, error rate, time on task, drop-off, the System Usability Scale and Net Promoter Score. The study didn't run before the client changed direction, but the plan set out what good looked like for each flow.",
+              ],
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    slug: "innervrse",
+    title: "InnerVRse",
+    kind: "Web VR experience",
+    year: "2022",
+    accent: "#4F46E5",
+    cover: "innervrse",
+    summary: "A browser-based VR space for relaxing: pick a calming 360° landscape, mix ambient sound and follow a guided breathing session.",
+    tags: ["WebXR", "Spatial UI", "Live demo"],
+    page: {
+      kicker: "Case study · Web VR experience · 2022, updated 2026 · Live demo",
+      lead: "A browser-based VR space for relaxing: pick a calming landscape, add ambient sound, and breathe along on a desktop, a phone or in a VR headset.",
+      meta: [
+        { icon: PenTool, label: "Role", value: "Designer and builder" },
+        { icon: Globe, label: "Platform", value: "WebXR in the browser: desktop, phone and VR headsets" },
+        { icon: Code2, label: "Built with", value: "A-Frame 1.8, three.js, WebXR, Web Audio and a Canvas 2D interface" },
+        { icon: Rocket, label: "Status", value: "Self-initiated. Built in 2022, finished and live in 2026" },
+      ],
+      links: [
+        { href: "https://faizux.github.io/innerverse/", label: "Live demo" },
+      ],
+      sections: [
+        {
+          blocks: [
+            {
+              type: "head",
+              eyebrow: "The idea",
+              title: "Relaxation that takes one click to start.",
+              intro:
+                "Most VR asks for an app store, an account and a learning curve. InnerVRse runs in the browser: choose a landscape, set the sound, and enter.",
+            },
+            {
+              type: "figure",
+              frame: "browser",
+              item: { src: "/images/innervrse/splash.webp", alt: "InnerVRse start screen with an Enter Experience button under a night sky", caption: "The start screen. One button takes you in.", width: 2000, height: 1125 },
+            },
+          ],
+        },
+        {
+          tone: "soft",
+          blocks: [
+            {
+              type: "head",
+              eyebrow: "Interface",
+              title: "A spatial cockpit, kept simple.",
+              intro:
+                "Three curved glass panels sit around you: navigation on the left, the main screen in the centre and sound on the right. Hide them all with one button when you only want the view.",
+            },
+            {
+              type: "figure",
+              frame: "board",
+              item: { src: "/images/innervrse/home.webp", alt: "InnerVRse navigation, landscape picker and sound mixer over a beach", caption: "Navigation, landscapes and BG Sound Tuning inside the experience", width: 2000, height: 1125 },
+            },
+            {
+              type: "cards",
+              columns: 3,
+              items: [
+                { icon: Globe, title: "11 landscapes", text: "360° video by Atmosphaeres, from a sunlit beach and lavender fields to a winter creek and an arctic shore." },
+                { icon: MonitorSmartphone, title: "Mouse or touch", text: "On a desktop the mouse turns your head and a ring in the centre selects. On a phone, move it or drag to look around." },
+                { icon: Layers, title: "VR headsets", text: "The same panels work with laser pointers from the headset's controllers." },
+              ],
+            },
+          ],
+        },
+        {
+          blocks: [
+            {
+              type: "head",
+              eyebrow: "Sound and breathing",
+              title: "Mix the sound, then follow the breath.",
+              intro:
+                "Each landscape starts with its own sound mix. Layer any of 16 sounds or pick a preset, then choose a breathing rhythm and a session length. A glowing orb grows and shrinks with each breath.",
+            },
+            {
+              type: "gallery",
+              frame: "board",
+              columns: 2,
+              items: [
+                { src: "/images/innervrse/sounds.webp", alt: "InnerVRse sound library with 16 sounds and presets", caption: "Sound library: 16 sounds, each with its own volume, plus presets", width: 2000, height: 1125 },
+                { src: "/images/innervrse/session.webp", alt: "Breathing orb over a mossy waterfall during a session", caption: "A session: breathing orb, timer and an optional chime", width: 2000, height: 1125 },
+              ],
+            },
+            {
+              type: "cards",
+              columns: 4,
+              items: [
+                { title: "Calm · 4·6", text: "A long exhale to settle." },
+                { title: "Box · 4·4·4·4", text: "Steady, even focus." },
+                { title: "Relax · 4·7·8", text: "A deep unwind for sleep." },
+                { title: "My Activity", text: "Sessions, minutes and day streak, saved only on your device." },
+              ],
+            },
+          ],
+        },
+        {
+          tone: "soft",
+          blocks: [
+            {
+              type: "head",
+              eyebrow: "2022 to 2026",
+              title: "Same design, finished.",
+              intro:
+                "I built InnerVRse in 2022 as an A-Frame WebVR prototype. In 2026 I came back to it: library upgrades to A-Frame 1.8 and WebXR, fixes and minor tweaks, and then I put it online. The curved glass interface still follows the 2022 design.",
+            },
+            {
+              type: "gallery",
+              frame: "board",
+              columns: 2,
+              items: [
+                { src: "/images/innervrse/ui.webp", alt: "The 2022 InnerVRse start screen", caption: "2022: the original start screen", width: 1599, height: 757 },
+                { src: "/images/innervrse/cover.webp", alt: "The 2022 InnerVRse interface inside VR", caption: "2022: the original interface", width: 1596, height: 899 },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     slug: "gameplan-soft",
     title: "Gameplan",
     kind: "Manufacturing software",
@@ -382,14 +666,14 @@ export const WORK: Work[] = [
     slug: "responsive-webapp",
     title: "Schedule Us",
     kind: "Web & mobile app · Rebrand",
-    year: "2022",
+    year: "2020",
     accent: "#7C3AED",
     cover: "schedule-us",
     summary:
       "A rebrand and redesign of a group-scheduling product, from a new logo to responsive web, tablet and phone screens and an interactive prototype.",
     tags: ["Rebrand", "Responsive UI", "Prototype"],
     page: {
-      kicker: "Case study · Web and mobile app · 2022",
+      kicker: "Case study · Web and mobile app · 2020",
       lead: "A rebrand and redesign of Schedule Us (schd.us), a website and app for finding a time that works for a whole group.",
       meta: [
         { icon: PenTool, label: "Role", value: "Product and brand designer" },
@@ -452,297 +736,166 @@ export const WORK: Work[] = [
     },
   },
   {
-    slug: "innervrse",
-    title: "InnerVRse",
-    kind: "WebVR experiment",
-    year: "2022",
-    accent: "#4F46E5",
-    cover: "innervrse",
-    summary: "A browser-based VR space for relaxing: pick a calming landscape, add ambient sound and step inside.",
-    tags: ["WebVR", "Spatial UI", "Prototype"],
-    page: {
-      kicker: "Case study · WebVR experiment · 2022",
-      lead: "A browser-based VR space for relaxing: pick a calming landscape, add ambient sound, and step inside with a phone headset or on a desktop.",
-      meta: [
-        { icon: PenTool, label: "Role", value: "Designer and builder" },
-        { icon: Globe, label: "Platform", value: "WebVR in the browser; phone headsets and desktop" },
-        { icon: Sparkles, label: "Focus", value: "Spatial interface design and calm, low-effort navigation" },
-        { icon: Rocket, label: "Type", value: "Self-initiated prototype" },
-      ],
-      sections: [
-        {
-          blocks: [
-            {
-              type: "head",
-              eyebrow: "The idea",
-              title: "Relaxation that takes one click to start.",
-              intro:
-                "Most VR asks for an app store, an account and a learning curve. InnerVRse runs in the browser: choose a landscape, set the sound, and enter.",
-            },
-            {
-              type: "figure",
-              frame: "browser",
-              item: { src: "/images/innervrse/ui.webp", alt: "InnerVRse landscape picker", caption: "Choosing a landscape before entering the experience." },
-            },
-          ],
-        },
-        {
-          tone: "soft",
-          blocks: [
-            { type: "head", eyebrow: "Interface", title: "A spatial cockpit, kept simple." },
-            {
-              type: "gallery",
-              frame: "board",
-              columns: 2,
-              items: [
-                { src: "/images/innervrse/cover.webp", alt: "InnerVRse interface inside VR", caption: "Navigation, landscapes and sound inside the experience" },
-                { src: "/images/innervrse/headset.webp", alt: "InnerVRse on a phone in a VR headset", caption: "Works with a phone in a simple headset" },
-              ],
-            },
-          ],
-        },
-      ],
-    },
-  },
-  {
-    slug: "noah-portal",
-    title: "NOAH Portal",
-    kind: "Web app",
-    year: "2021",
-    accent: "#0E6B62",
-    cover: "noah-portal",
-    summary: "A procurement and inventory workspace with an item table, category filters and project spend charts.",
-    tags: ["Product UI"],
-    page: {
-      kicker: "Project · Web app · 2021",
-      lead: "A web workspace for procurement and inventory: an itemised product and manufacturer table, category filters, and charts that compare spend across projects.",
-      meta: [
-        { icon: PenTool, label: "Role", value: "UI/UX designer (freelance)" },
-        { icon: Globe, label: "Platform", value: "Web app" },
-        { icon: LayoutGrid, label: "Focus", value: "Data tables, filtering and spend charts" },
-      ],
-      sections: [
-        {
-          blocks: [
-            {
-              type: "head",
-              eyebrow: "The work",
-              title: "Making a busy inventory easy to scan.",
-              intro: "The screens bring products, manufacturers, quantities and spend into one view, so a buyer can filter by category and compare projects without exporting to a spreadsheet.",
-            },
-            {
-              type: "cards",
-              columns: 3,
-              items: [
-                { title: "Item table", text: "Products listed with manufacturer, quantity and quick edit and delete actions." },
-                { title: "Category filters", text: "A side list of furniture categories to narrow the table in one click." },
-                { title: "Spend charts", text: "Bar charts comparing spend by project, category and product." },
-              ],
-            },
-          ],
-        },
-      ],
-    },
-  },
-  {
-    slug: "network-qualifications",
-    title: "Network Service Qualifications",
-    kind: "Enterprise tool",
-    year: "2020",
-    accent: "#0E6B62",
-    cover: "network-qualifications",
-    summary: "An enterprise telecom tool for checking service qualifications in a dense, searchable data table.",
-    tags: ["Product UI"],
-    page: {
-      kicker: "Project · Enterprise tool · 2020",
-      lead: "An enterprise telecom tool for viewing service qualifications: a dense data table with connection speeds, status badges and search filtering.",
-      meta: [
-        { icon: PenTool, label: "Role", value: "UI/UX designer (freelance)" },
-        { icon: Globe, label: "Platform", value: "Web app" },
-        { icon: LayoutGrid, label: "Focus", value: "Dense data tables and status at a glance" },
-      ],
-      sections: [
-        {
-          blocks: [
-            {
-              type: "head",
-              eyebrow: "The work",
-              title: "Lots of rows, still readable.",
-              intro: "Teams needed to check many qualification records at once. The table keeps each row compact while making speed and status easy to spot.",
-            },
-            {
-              type: "cards",
-              columns: 3,
-              items: [
-                { title: "Data table", text: "Date, connection speed, address and price in one compact row." },
-                { title: "Status badges", text: "Colour-coded badges show the state of each order at a glance." },
-                { title: "Search and paging", text: "Search and page controls for working through long lists." },
-              ],
-            },
-          ],
-        },
-      ],
-    },
-  },
-  {
-    slug: "gas-detection",
-    title: "Gas Detection HMI",
-    kind: "Industrial interface",
-    year: "2021",
-    accent: "#0E6B62",
-    cover: "gas-detection",
-    summary: "A touch interface for an industrial gas-detection system, with clear green, amber and red sensor states.",
-    tags: ["Product UI"],
-    page: {
-      kicker: "Project · Industrial interface · 2021",
-      lead: "A touch-screen interface for an industrial gas-detection system, with localised labels and green, amber and red status coding for every sensor.",
-      meta: [
-        { icon: PenTool, label: "Role", value: "UI/UX designer (freelance)" },
-        { icon: MonitorSmartphone, label: "Platform", value: "Industrial touch screen" },
-        { icon: Target, label: "Focus", value: "Status you can read from across a room" },
-      ],
-      sections: [
-        {
-          blocks: [
-            {
-              type: "head",
-              eyebrow: "The work",
-              title: "Status first, everything else second.",
-              intro: "On an industrial floor, people glance at the screen rather than study it. The design puts each sensor's state in large, colour-coded controls.",
-            },
-            {
-              type: "cards",
-              columns: 3,
-              items: [
-                { title: "Sensor states", text: "In use, removed and blocked, each with its own colour and label." },
-                { title: "Threshold readings", text: "Live readings shown against their alarm thresholds." },
-                { title: "Localised UI", text: "Labels and help pages in the operators' language (Finnish)." },
-              ],
-            },
-          ],
-        },
-      ],
-    },
-  },
-  {
     slug: "logoidentity_design",
     title: "Identity Systems",
     kind: "Brand identity",
-    year: "2014–19",
+    year: "2016–19",
     accent: "#E11D48",
     cover: "identity",
-    summary: "55+ logos and visual identities for clients worldwide, in healthcare, real estate, tech, jewellery and more.",
+    summary: "55+ logos and visual identities for clients worldwide, in healthcare, real estate, tech, beauty and more.",
     tags: ["Logo design", "Brand identity"],
     page: {
-      kicker: "Brand work · 2014–2019",
-      lead: "55+ logos and visual identities for clients worldwide, from healthcare and real estate to technology, media and jewellery.",
+      kicker: "Brand work · 2016–2019",
+      lead: "55+ logos and visual identities for clients worldwide. Two full identity systems, then a selection of marks for healthcare, real estate, technology, beauty and media.",
       meta: [
         { icon: PenTool, label: "Role", value: "Brand and visual designer" },
         { icon: Palette, label: "Scope", value: "Logos, identity systems, stationery and mockups" },
-        { icon: Globe, label: "Clients", value: "US, UK and international businesses" },
-        { icon: Type, label: "Craft", value: "Custom marks, wordmarks and type treatments" },
+        { icon: Globe, label: "Clients", value: "US, UK, Middle East and international businesses" },
+        { icon: Type, label: "Craft", value: "Custom marks, bilingual wordmarks and type treatments" },
       ],
       sections: [
         {
           blocks: [
             {
               type: "head",
-              eyebrow: "Selected marks",
-              title: "A mark for every kind of business.",
-              intro: "A selection of logos from freelance work. Click any mark to see it larger.",
+              step: "Aleena",
+              eyebrow: "Identity system · Aleena",
+              title: "A delivery brand built on a falcon.",
+              intro:
+                "Aleena is a delivery service in Saudi Arabia that wanted to be known as the fastest and most trustworthy. The name means \u201con us\u201d in Arabic, so the identity had to work in Arabic and English from day one.",
             },
             {
-              type: "gallery",
-              frame: "tile",
-              columns: 6,
-              items: [
-                "FOF-logo", "delmy", "accents-01-1", "nwpa-01", "option-6-01-1", "dinue",
-                "ECONSULT-LOGO", "advanced-pain", "digicondeal", "innodol", "liox", "b05f7d",
-                "pd3-01-1", "Global-Star", "SKYLOCK-01", "viper-tec-1", "primer-tv", "dream-realsestat-1",
-              ].map((n) => ({ src: `/images/identity/tiles/${n}.webp`, alt: "Logo design" })),
-            },
-          ],
-        },
-        {
-          tone: "soft",
-          blocks: [
-            { type: "head", eyebrow: "In context", title: "Identities, applied." },
-            {
-              type: "gallery",
+              type: "figure",
               frame: "board",
-              columns: 2,
+              item: {
+                src: "/images/identity/aleena/hero.webp",
+                alt: "Aleena hero: a falcon in flight above the Arabic and English logo lockups",
+                caption: "Arabic lockup, icon and English lockup, side by side",
+                width: 2000,
+                height: 1144,
+              },
+            },
+            {
+              type: "cards",
+              columns: 3,
+              numbered: true,
               items: [
-                { src: "/images/identity/collection.webp", alt: "Logo variations", caption: "Exploring variations of one mark" },
+                { title: "Falcon", text: "A symbol of pride in Arabian countries, and of speed and accuracy." },
+                { title: "Delivery on time", text: "Speed lines turn the bird into motion, like a parcel on its way." },
+                { title: "\u201cAyn\u201d (\u0639)", text: "The brand initial in Arabic, hidden in the shape of the mark." },
               ],
             },
             {
               type: "figure",
               frame: "board",
-              small: true,
               item: {
-                src: "/images/identity/identity-design.webp",
-                alt: "Full identity presentation: logo, concept, colours and uses on vehicles and uniforms",
-                caption: "A full identity, from concept to vehicles and uniforms",
+                src: "/images/identity/aleena/concept.webp",
+                alt: "Aleena concept: falcon plus delivery on time plus the Arabic letter Ayn equals the Aleena icon",
+                caption: "Falcon + on-time delivery + \u201cAyn\u201d = the Aleena icon",
+                width: 2000,
+                height: 680,
               },
             },
           ],
         },
-      ],
-    },
-  },
-  {
-    slug: "locart-stylist",
-    title: "LocArt Stylist",
-    kind: "Mobile app · Booking",
-    year: "2024",
-    accent: "#0891B2",
-    cover: "locart",
-    summary: "Booking, classes, merch and a rewards club for a loc salon, plus a studio app for the team. Designed from scratch; built into an Android app by the client's agency.",
-    tags: ["Mobile UX", "Booking flow", "Admin app"],
-  },
-  {
-    slug: "technology-for-the-future",
-    title: "Technology for the Future",
-    kind: "Web portal · Accessibility",
-    year: "2021",
-    accent: "#7E22CE",
-    cover: "tff",
-    summary: "An accessible student–sponsor web portal with a gamified milestone system. Four-month contract with the front-end team.",
-    tags: ["Accessibility", "Gamification", "Information architecture"],
-    page: {
-      kicker: "Case study · Web portal · 2021 · 4-month contract",
-      lead: "An accessible web portal that connects students with sponsors, with a game-like milestone system that makes progress worth sharing.",
-      meta: [
-        { icon: PenTool, label: "Role", value: "UX designer (contract)" },
-        { icon: Search, label: "Scope", value: "Information architecture, accessible flows, gamification UI" },
-        { icon: Gamepad2, label: "Mechanic", value: "Unlockable keys, milestone meter and sponsor rewards" },
-        { icon: Bot, label: "Team", value: "Worked directly with front-end engineers" },
-      ],
-      sections: [
+        {
+          tone: "soft",
+          blocks: [
+            { type: "head", step: "Aleena in use", eyebrow: "Aleena · System and uses", title: "One mark, from app icon to truck." },
+            {
+              type: "figure",
+              frame: "board",
+              item: {
+                src: "/images/identity/aleena/logo-system.webp",
+                alt: "Aleena logo system: lockups on navy and amber, three app icons and the Arabic wordmark",
+                caption: "Two colours, two scripts and an app icon that holds up at small sizes",
+                width: 2000,
+                height: 1263,
+              },
+            },
+            {
+              type: "gallery",
+              frame: "board",
+              columns: 2,
+              items: [
+                { src: "/images/identity/aleena/van.webp", alt: "Aleena delivery van livery", caption: "Delivery van", width: 2000, height: 811 },
+                { src: "/images/identity/aleena/truck.webp", alt: "Aleena truck and trailer livery", caption: "Truck and trailer", width: 2000, height: 878 },
+                { src: "/images/identity/aleena/posters.webp", alt: "Aleena posters in Arabic and English", caption: "Posters in Arabic and English", width: 2000, height: 1241 },
+                { src: "/images/identity/aleena/uniform.webp", alt: "Aleena polo shirt uniform", caption: "Driver uniform", width: 1757, height: 2090 },
+              ],
+            },
+          ],
+        },
         {
           blocks: [
             {
               type: "head",
-              eyebrow: "The problem",
-              title: "Two audiences, one portal.",
+              step: "Amal",
+              eyebrow: "Identity system · Amal Hair Salon",
+              title: "A salon mark drawn in a few strokes.",
               intro:
-                "Students needed a reason to record their learning milestones; sponsors needed a clear, accessible way to see impact and give support.",
+                "A logo for Amal Hair Salon: a face and flowing hair in a few pink strokes, set beside a script wordmark. It works on white, on dark photography and on the salon\u2019s street sign.",
             },
             {
-              type: "text",
-              paragraphs: [
-                "I structured the portal so milestone tracking and sponsor discovery sat under one clear, accessible navigation, then designed a key-unlock system: a milestone meter, a “Dream Pack” and a “Become Hero” sponsorship action that balance playful rewards for students with clear, high-contrast actions for sponsors.",
-              ],
-              aside: { src: "/images/tff-gamification.jpg", alt: "Technology for the Future gamified achievement screen" },
-              asideFrame: "board",
+              type: "figure",
+              frame: "tile",
+              narrow: true,
+              item: { src: "/images/identity/amal/logo.webp", alt: "Amal Hair Salon logo", width: 1000, height: 340 },
             },
             {
-              type: "cards",
+              type: "gallery",
+              frame: "board",
               columns: 2,
               items: [
-                { icon: Search, title: "Accessible by default", text: "Navigation and contrast planned for accessibility from the first wireframe." },
-                { icon: Code2, title: "Built with engineers", text: "Responsive breakpoints and interaction states agreed directly with the front-end team." },
+                { src: "/images/identity/amal/portrait.webp", alt: "Amal logo in white on a dark portrait photo", caption: "On dark photography", width: 1000, height: 656 },
+                { src: "/images/identity/amal/tools.webp", alt: "Amal logo on salon tools and products", caption: "On salon tools and products", width: 1000, height: 654 },
+                { src: "/images/identity/amal/styling.webp", alt: "Amal campaign image with a stylist blow-drying hair", caption: "Campaign image", width: 1000, height: 662 },
+                { src: "/images/identity/amal/signage.webp", alt: "Amal hanging street sign on a brick building", caption: "Street sign", width: 1000, height: 741 },
               ],
+            },
+          ],
+        },
+        {
+          tone: "soft",
+          blocks: [
+            {
+              type: "head",
+              step: "Selected marks",
+              eyebrow: "Selected marks",
+              title: "A mark for every kind of business.",
+              intro: "More logos from freelance work, from a virtual health assistant to a flying club. Click any mark to see it larger.",
+            },
+            {
+              type: "gallery",
+              frame: "tile",
+              columns: 4,
+              items: (
+                [
+                  ["hiro", "Hiro, a virtual health assistant"],
+                  ["happy-tummy", "Happy Tummy"],
+                  ["vipertec", "ViperTec"],
+                  ["jack-dunn-flying-club", "Jack Dunn Flying Club"],
+                  ["rapid-review-challenge", "Rapid Review Challenge"],
+                  ["starline-building", "Starline Building Co"],
+                  ["victra-beauty", "Victra Beauty Services"],
+                  ["advanced-pain-tulsa", "Advanced Pain of Tulsa"],
+                  ["delmy", "Delmy Jewelry"],
+                  ["biochemunity", "BioChemunity"],
+                  ["cgmp-academy", "CGMP Academy"],
+                  ["board-stiff", "Board Stiff Design"],
+                  ["denzil-lacey", "Denzil Lacey"],
+                  ["dinue", "Dinue"],
+                  ["dream-real-estate", "Dream Real Estate Team"],
+                  ["hayaat", "Hayaat Group of Education"],
+                  ["home-accents", "@Home Accents"],
+                  ["homeserve", "HomeServe"],
+                  ["howsy", "Howsy"],
+                  ["liox", "Liox Cleaners"],
+                  ["mylifehub", "MyLifeHub"],
+                  ["primar-tv", "Primär TV"],
+                  ["upbeat", "Upbeat Social Innovation Forum"],
+                ] as const
+              ).map(([n, name]) => ({ src: `/images/identity/logos/${n}.webp`, alt: `${name} logo`, width: 1200, height: 840 })),
             },
           ],
         },
@@ -751,7 +904,7 @@ export const WORK: Work[] = [
   },
 ];
 
-export const workBySlug = (slug: string) => WORK.find((w) => w.slug === slug || (slug === "musawwir-ai" && w.slug === "urducanvas"));
+export const workBySlug = (slug: string) => WORK.find((w) => w.slug === slug || (slug === "urducanvas" && w.slug === "musawwir-ai"));
 
 export function neighbours(slug: string) {
   const i = WORK.findIndex((w) => w.slug === slug);

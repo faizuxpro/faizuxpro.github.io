@@ -8,7 +8,7 @@ import { MusawwirCaseStudy } from "@/components/MusawwirCaseStudy";
 import { ProjectCaseStudy } from "@/components/ProjectCaseStudy";
 
 export function generateStaticParams() {
-  return [...WORK.map((w) => ({ slug: w.slug })), { slug: "musawwir-ai" }];
+  return [...WORK.map((w) => ({ slug: w.slug })), { slug: "urducanvas" }];
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
@@ -34,6 +34,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   if (w.slug === "locart-stylist") return <LocArtCaseStudy prevProject={prev} nextProject={next} />;
   if (w.slug === "xitplan") return <XitPlanCaseStudy prevProject={prev} nextProject={next} />;
   if (w.slug === "responsive-webapp") return <ScheduleUsCaseStudy prevProject={prev} nextProject={next} />;
-  if (w.slug === "urducanvas") return <MusawwirCaseStudy prevProject={prev} nextProject={next} />;
+  if (w.slug === "musawwir-ai") return <MusawwirCaseStudy prevProject={prev} nextProject={next} />;
   return <ProjectCaseStudy work={w} prev={prev} next={next} />;
 }

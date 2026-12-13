@@ -1,22 +1,24 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, BookOpen } from "lucide-react";
+import { ArrowUpRight, BookOpen, Menu, X } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import { ProjectCover } from "@/components/ProjectCover";
 import type { CoverId } from "@/data/covers";
 import { EmailLink } from "@/components/EmailLink";
 import wpData from "@/data/pre-ai-content.json";
 
+/** Client reviews first, then the Etsy reviews for the guidebook app. */
+const REVIEWS = [...wpData.testimonials].sort((a, b) => Number(a.source === "etsy.com") - Number(b.source === "etsy.com"));
+
 type ExhibitId = string;
 
 // Buttons — soft, solid, clearly clickable
 const BTN =
   "inline-flex items-center justify-center gap-2.5 h-12 px-6 rounded-xl text-[0.95rem] font-semibold tracking-[-0.01em] transition-colors no-underline";
-const BTN_PRIMARY = `${BTN} bg-[#0E292E] text-white hover:bg-[#0E6B62]`;
-const BTN_LIVE = `${BTN} bg-[#0E6B62] text-white hover:bg-[#0E292E]`;
 const BTN_GHOST = `${BTN} border-[1.5px] border-[#0E292E] text-[#0E292E] hover:bg-[#0E292E] hover:text-white`;
+
 
 function splitName(raw: string) {
   const [name, role = ""] = raw.split(/\s+-\s+/).map((s) => s.replace(/\s+/g, " ").trim());
@@ -47,6 +49,43 @@ function Stars({ size = 20 }: { size?: number }) {
 }
 
 const SANS = 'var(--font-inter), "Helvetica Neue", Helvetica, Arial, sans-serif';
+
+/** Top navigation in the poster header. On phones it folds behind a menu button. */
+function SiteNav() {
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
+  const item = "hover:text-white transition-colors max-sm:w-full max-sm:py-3 max-sm:text-[1.1rem] max-sm:border-b max-sm:border-white/10";
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        aria-controls="site-nav"
+        aria-label={open ? "Close menu" : "Open menu"}
+        className="sm:hidden -my-2 -mr-2 grid place-items-center w-10 h-10 rounded-lg text-white hover:bg-white/10 transition-colors"
+      >
+        {open ? <X className="w-6 h-6" strokeWidth={2} aria-hidden /> : <Menu className="w-6 h-6" strokeWidth={2} aria-hidden />}
+      </button>
+      <nav
+        id="site-nav"
+        aria-label="Main navigation"
+        className={`${open ? "flex" : "max-sm:hidden flex"} max-sm:w-full max-sm:flex-col max-sm:items-start flex-wrap items-center gap-x-9 gap-y-3 max-sm:gap-0 text-white/75`}
+      >
+        <a href="#work" onClick={close} className={item}>Work</a>
+        <a href="#experience" onClick={close} className={item}>Experience</a>
+        <a href="#reviews" onClick={close} className={item}>Reviews</a>
+        <a href="#contact" onClick={close} className={item}>Contact</a>
+        <a href={PROFILE.resumePath} target="_blank" rel="noopener noreferrer" onClick={close} className={item}>Resume</a>
+        <span aria-hidden className="max-sm:hidden h-4 w-px bg-white/20" />
+        <a href={PROFILE.processPath} target="_blank" rel="noopener noreferrer" onClick={close} title="How I design AI products (PDF)" className="lnk lnk-hi max-sm:mt-5 max-sm:mb-1 max-sm:text-[1.05rem]">
+          <span aria-hidden className="rounded-[3px] bg-[#0E292E] px-1.5 py-[3px] text-[0.66rem] font-bold leading-none tracking-[0.05em] text-[#7CF0C8]">PDF</span>
+          How I design AI products<span className="sr-only"> (PDF)</span>
+        </a>
+      </nav>
+    </>
+  );
+}
 const SERIF = 'var(--font-serif), Georgia, "Times New Roman", serif';
 
 const CLIENT_LOGOS = [
@@ -58,7 +97,7 @@ const CLIENT_LOGOS = [
 ];
 
 const MAIN_ITEMS = [
-  { id: "guestnix", label: "Guestnix", year: "2026", note: "AI property manager for short-term rentals" },
+  { id: "guestnix", label: "Guestnix", year: "2025–now", note: "AI property manager for short-term rentals" },
   { id: "musawwir", label: "Musawwir AI", year: "2023–26", note: "AI design studio for Arabic social posts" },
 ];
 
@@ -70,27 +109,44 @@ type PreAiProject = {
   summary: string;
   cover?: CoverId;
   href: string;
+  live?: { href: string; label: string };
+  /** Later fixes to an older project, shown as a small star and date beside the original year. */
+  updated?: { date: string; year: string; note: string };
 };
-
-const PRODUCT_UI: { title: string; year: string; kind: string; text: string; cover: CoverId }[] = [
-  { title: "NOAH Portal", year: "2021", kind: "Procurement web app", text: "Item table, category filters and spend charts, so buyers compare projects without a spreadsheet.", cover: "noah-portal" },
-  { title: "Gas Detection HMI", year: "2021", kind: "Industrial touch screen", text: "Green, amber and red sensor states you can read from across the room, with Finnish labels.", cover: "gas-detection" },
-  { title: "Technology for the Future", year: "2021", kind: "Accessible web portal", text: "Students and sponsors in one portal, with a milestone meter and unlockable rewards. Four-month contract.", cover: "tff" },
-  { title: "Network Service Qualifications", year: "2020", kind: "Enterprise telecom tool", text: "A dense, searchable table with status badges, so teams check many records at once.", cover: "network-qualifications" },
-];
 
 const PRE_AI_PROJECTS: PreAiProject[] = [
   { id: "xitplan", title: "XitPlan", year: "2022", kind: "Fintech app", summary: "", cover: "xitplan", href: "/projects/xitplan" },
-  { id: "locart-stylist", title: "LocArt Stylist", year: "2024", kind: "Mobile app", summary: "Booking, classes, merch and a rewards club for a loc salon, plus a studio app for the team. Built into an Android app by the client's agency.", cover: "locart", href: "/projects/locart-stylist" },
+  { id: "locart-stylist", title: "LocArt Stylist", year: "2021–24", kind: "Mobile app", summary: "Booking, classes, merch and a rewards club for a loc salon, plus a studio app for the team. Built into an Android app by the client's agency.", cover: "locart", href: "/projects/locart-stylist" },
+  { id: "tff", title: "Technology for the Future", year: "2021", kind: "Gamified mentoring app", summary: "WUV, a mentoring app where young people earn keys to open doors to mentors. I designed the reward system and the flows across about 175 mobile and desktop screens.", cover: "tff", href: "/projects/technology-for-the-future" },
+  { id: "innervrse", title: "InnerVRse", year: "2022", updated: { date: "Dec 2026", year: "2026", note: "library upgrades, fixes and minor tweaks" }, kind: "Web VR", summary: "A browser-based VR relaxation experience with 11 calming 360° landscapes, ambient sound you mix yourself and guided breathing. Built in 2022, finished and put online in 2026.", cover: "innervrse", href: "/projects/innervrse", live: { href: "https://faizux.github.io/innerverse/", label: "Live demo" } },
   { id: "gameplan", title: "Gameplan", year: "2022", kind: "B2B software", summary: "Production-planning software for manufacturers, using a digital twin and gamification. Visual design of the UI, icons and presentations.", cover: "gameplan", href: "/projects/gameplan-soft" },
-  { id: "schedule-us", title: "Schedule Us", year: "2022", kind: "Mobile and web", summary: "Group availability and event scheduling for mobile and web.", cover: "schedule-us", href: "/projects/responsive-webapp" },
-  { id: "innervrse", title: "InnerVRse", year: "2022", kind: "Web VR", summary: "A browser-based VR relaxation experience with calming landscapes and ambient sound.", cover: "innervrse", href: "/projects/innervrse" },
-  { id: "product-ui", title: "Web & industrial UI", year: "2020–21", kind: "Four client projects", summary: "", href: "" },
-  { id: "identity", title: "Identity Systems", year: "2014–19", kind: "Branding", summary: "55+ brand marks and visual identities for clients worldwide.", cover: "identity", href: "/projects/logoidentity_design" },
+  { id: "schedule-us", title: "Schedule Us", year: "2020", kind: "Mobile and web", summary: "Group availability and event scheduling for mobile and web.", cover: "schedule-us", href: "/projects/responsive-webapp" },
+  { id: "mehna", title: "Mehna", year: "2022", kind: "Arabic app concept", summary: "", href: "" },
+  { id: "identity", title: "Identity Systems", year: "2016–19", kind: "Branding", summary: "55+ brand marks and visual identities for clients worldwide.", cover: "identity", href: "/projects/logoidentity_design" },
+  { id: "family-platform", title: "Family platform (NDA)", year: "2023–25", kind: "Family management platform", summary: "A platform for organising large, multi-household families: members and households, roles, shared plans and the everyday admin of a big family. My largest project, covered by an NDA, so no client name or screens here. Happy to walk through it on a call.", href: "" },
 ];
+
+function UpdatedMark({ updated, short, className }: { updated: NonNullable<PreAiProject["updated"]>; short?: boolean; className: string }) {
+  return (
+    <span className={`inline-flex items-center gap-1 whitespace-nowrap ${className}`} title={`Updated ${updated.date}: ${updated.note}`}>
+      <svg viewBox="0 0 12 12" className="w-2.5 h-2.5 shrink-0" fill="currentColor" aria-hidden>
+        <path d="M6 0c.5 3.6 2.4 5.5 6 6-3.6.5-5.5 2.4-6 6-.5-3.6-2.4-5.5-6-6 3.6-.5 5.5-2.4 6-6Z" />
+      </svg>
+      {short ? (
+        <>
+          <span className="sr-only">updated </span>
+          {updated.year}
+        </>
+      ) : (
+        `Updated ${updated.date}`
+      )}
+    </span>
+  );
+}
 
 function ProjectCard({
   meta,
+  updated,
   title,
   summary,
   cover,
@@ -100,6 +156,7 @@ function ProjectCard({
   origin,
 }: {
   meta: string[];
+  updated?: PreAiProject["updated"];
   title: string;
   summary: string;
   cover: CoverId;
@@ -119,6 +176,7 @@ function ProjectCard({
                 {m}
               </span>
             ))}
+            {updated && <UpdatedMark updated={updated} className="ml-1 text-[#0E6B62]" />}
           </span>
           <span className="flex flex-wrap gap-2">
             <Link
@@ -174,10 +232,238 @@ function ProjectCard({
   );
 }
 
+/* ------------------------------------------------------------------ */
+/* Phones: every project as a swipeable card, with name chips to jump. */
+/* ------------------------------------------------------------------ */
+type MobileItem = { id: string; title: string; meta: string; summary: string; cover?: CoverId; image?: string; href: string; live?: { href: string; label: string } };
+
+const MOBILE_ITEMS: MobileItem[] = [
+  { id: "guestnix", title: "Guestnix", meta: "AI product · 2025–now · Private beta", summary: "Eight AI agents handle guest messages, cleaning schedules and maintenance. Anything that matters waits for the manager to approve it.", cover: "guestnix", href: "/projects/guestnix", live: { href: PROFILE.guestnixUrl, label: "guestnix.com" } },
+  { id: "musawwir", title: "Musawwir AI", meta: "AI product · 2023–26 · Live beta", summary: "Type one sentence and a team of AI agents writes the Arabic copy, makes the photos and lays out a post you can edit layer by layer.", cover: "musawwir", href: "/projects/musawwir-ai", live: { href: "https://musawwir.app", label: "musawwir.app" } },
+  ...PRE_AI_PROJECTS.map((p) => ({
+    id: p.id,
+    title: p.title,
+    meta: `${p.kind} · ${p.year}`,
+    summary:
+      p.id === "xitplan"
+        ? "End-to-end product design for a fintech savings startup: research, card sorting, wireframes, a style guide and a Figma prototype."
+        : p.id === "family-platform"
+          ? "My largest project: a platform for large, multi-household families. Under NDA, so no screens here. Happy to walk through it on a call."
+          : p.id === "mehna"
+          ? "Home screens for an Arabic marketplace for home services and courses, designed right to left from the start."
+          : p.summary,
+    cover: p.cover,
+    image: p.id === "mehna" ? "/images/mehna/mockup.webp" : undefined,
+    href: p.href,
+    live: p.live,
+  })),
+];
+
+/** Cover for the NDA project: type only, no client screens. */
+function NdaTile({ large = false }: { large?: boolean }) {
+  return (
+    <div className={`relative aspect-[1.6] overflow-hidden ${large ? "rounded-2xl" : "rounded-lg"} bg-[#0E292E] text-white`}>
+      <svg aria-hidden viewBox="0 0 400 250" className="absolute inset-0 w-full h-full opacity-[0.14]" fill="none" stroke="#7CF0C8" strokeWidth="1.5">
+        <circle cx="300" cy="70" r="16" /><circle cx="250" cy="140" r="12" /><circle cx="350" cy="140" r="12" />
+        <circle cx="220" cy="205" r="9" /><circle cx="280" cy="205" r="9" /><circle cx="330" cy="205" r="9" /><circle cx="375" cy="205" r="9" />
+        <path d="M300 86v22M250 108h100M250 108v20M350 108v20M250 152v20M220 172h60M220 172v24M280 172v24M350 152v20M330 172h45M330 172v24M375 172v24" />
+      </svg>
+      <div className={`absolute inset-0 flex flex-col justify-end ${large ? "p-[6%]" : "p-[7%]"}`}>
+        <span className={`inline-flex w-fit items-center rounded-full border border-[#7CF0C8]/50 px-2.5 py-0.5 font-semibold text-[#7CF0C8] ${large ? "text-[0.85rem]" : "text-[0.62rem]"}`}>Under NDA</span>
+        <span className={`mt-3 font-semibold tracking-[-0.03em] leading-[1.05] ${large ? "text-[clamp(1.8rem,3.4vw,3rem)]" : "text-[1.15rem]"}`}>
+          Big families,
+          <br />
+          organised.
+        </span>
+        {large && <span className="mt-2 text-[1rem] text-[#B7CCD0]">Multi-household family management · 2023–25</span>}
+      </div>
+    </div>
+  );
+}
+
+/** The desktop (landscape) cover, drawn at 560px and scaled down to the card, so phone cards stay short. */
+function ScaledCover({ id }: { id: CoverId }) {
+  const box = useRef<HTMLDivElement>(null);
+  const [k, setK] = useState(0.5);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setK(el.clientWidth / 560));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <div ref={box} className="relative aspect-[1.6] overflow-hidden rounded-lg">
+      <div className="absolute left-0 top-0 w-[560px] origin-top-left" style={{ transform: `scale(${k})` }}>
+        <ProjectCover id={id} />
+      </div>
+    </div>
+  );
+}
+
+function MobileWork() {
+  const track = useRef<HTMLDivElement>(null);
+  const chips = useRef<HTMLDivElement>(null);
+  const [at, setAt] = useState(0);
+  const last = MOBILE_ITEMS.length - 1;
+
+  const onScroll = () => {
+    const el = track.current;
+    const first = el?.children[0] as HTMLElement | undefined;
+    if (!el || !first) return;
+    const step = first.offsetWidth + 12;
+    setAt(Math.max(0, Math.min(last, Math.round(el.scrollLeft / step))));
+  };
+  const go = (n: number) => {
+    const el = track.current;
+    const card = el?.children[Math.max(0, Math.min(last, n))] as HTMLElement | undefined;
+    if (el && card) el.scrollTo({ left: card.offsetLeft - parseFloat(getComputedStyle(el).paddingLeft), behavior: "smooth" });
+  };
+  // Keep the current chip in view.
+  useEffect(() => {
+    const row = chips.current;
+    const chip = row?.children[at] as HTMLElement | undefined;
+    if (row && chip) row.scrollTo({ left: chip.offsetLeft - row.clientWidth / 2 + chip.offsetWidth / 2, behavior: "smooth" });
+  }, [at]);
+
+  const arrow = "grid place-items-center w-10 h-10 rounded-full border border-[#C9D6D4] text-[#0E292E] disabled:opacity-30 transition-opacity";
+  return (
+    <div className="md:hidden min-w-0">
+      <div className="flex items-center justify-between gap-4">
+        <h2 className="text-[0.85rem] font-medium text-[#526468]">Selected work</h2>
+        <div className="flex items-center gap-2">
+          <span className="text-[0.8rem] tabular-nums text-[#6B7E82] mr-1" aria-live="polite">
+            {at + 1} / {last + 1}
+          </span>
+          <button type="button" className={arrow} onClick={() => go(at - 1)} disabled={at === 0} aria-label="Previous project">
+            <ArrowUpRight className="w-4 h-4 -rotate-[135deg]" strokeWidth={2.2} aria-hidden />
+          </button>
+          <button type="button" className={arrow} onClick={() => go(at + 1)} disabled={at === last} aria-label="Next project">
+            <ArrowUpRight className="w-4 h-4 rotate-45" strokeWidth={2.2} aria-hidden />
+          </button>
+        </div>
+      </div>
+
+      <div ref={chips} className="relative mt-4 -mx-[5.6vw] px-[5.6vw] flex gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {MOBILE_ITEMS.map((m, i) => (
+          <button
+            key={m.id}
+            type="button"
+            onClick={() => go(i)}
+            aria-current={i === at ? "true" : undefined}
+            className={`shrink-0 h-9 px-3.5 rounded-full text-[0.85rem] whitespace-nowrap border transition-colors ${
+              i === at ? "bg-[#0E292E] border-[#0E292E] text-white font-semibold" : "border-[#DCE4E3] text-[#2B3D41]"
+            }`}
+          >
+            {m.title}
+          </button>
+        ))}
+      </div>
+
+      <div
+        ref={track}
+        onScroll={onScroll}
+        className="relative mt-4 -mx-[5.6vw] px-[5.6vw] scroll-px-[5.6vw] flex gap-3 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {MOBILE_ITEMS.map((m) => (
+          <article key={m.id} className="snap-start shrink-0 w-[86%] flex flex-col border border-[#DCE4E3] bg-white rounded-2xl overflow-hidden">
+            <div className="bg-[#F3F6F5] p-2.5">
+              {m.id === "family-platform" ? (
+                <NdaTile />
+              ) : m.cover ? (
+                <ScaledCover id={m.cover} />
+              ) : (
+                <img src={m.image} alt="" loading="lazy" className="block w-full aspect-[1.6] object-cover rounded-lg" />
+              )}
+            </div>
+            <div className="flex-1 flex flex-col p-4">
+              <div className="text-[0.78rem] font-medium text-[#6B7E82]">{m.meta}</div>
+              <h3 className="mt-1 text-[1.3rem] font-semibold tracking-[-0.025em] leading-tight">{m.title}</h3>
+              <p className="mt-2 text-[0.9rem] leading-[1.55] text-[#2B3D41] line-clamp-4">{m.summary}</p>
+              <div className="mt-auto pt-4 flex flex-wrap gap-2">
+                {m.href && (
+                  <Link href={m.href} className="inline-flex items-center gap-2 h-10 pl-1.5 pr-4 rounded-full bg-[#0E292E] text-white text-[0.86rem] font-semibold">
+                    <span className="grid place-items-center w-7 h-7 rounded-full bg-white/12">
+                      <BookOpen className="w-4 h-4" strokeWidth={2} aria-hidden />
+                    </span>
+                    Case study
+                  </Link>
+                )}
+                {m.live && (
+                  <a
+                    href={m.live.href}
+                    target={m.live.href.startsWith("/") ? undefined : "_blank"}
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-full border border-[#C9D6D4] text-[#0E292E] text-[0.86rem] font-semibold"
+                  >
+                    {m.live.label}
+                    <ArrowUpRight className="w-4 h-4 text-[#6B7E82]" strokeWidth={2} aria-hidden />
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function PortfolioHome() {
   const [activeId, setActiveId] = useState<ExhibitId>("guestnix");
   const [preAiOpen, setPreAiOpen] = useState(false);
-  const activePreAi = PRE_AI_PROJECTS.find((p) => p.id === activeId && p.id !== "xitplan" && p.id !== "product-ui");
+  const indexRef = useRef<HTMLDivElement>(null);
+  const [indexTop, setIndexTop] = useState<number | undefined>(undefined);
+  const [indexH, setIndexH] = useState(0);
+  /*
+   * A sticky index taller than the window slides with the page, so when it is too tall it is pinned by its bottom edge.
+   * Its height is also kept as the project column's minimum, so a short project never changes the section's height
+   * and the menu does not get pushed around when switching.
+   */
+  useEffect(() => {
+    const el = indexRef.current;
+    if (!el) return;
+    const fit = () => {
+      const gap = 40;
+      const over = el.offsetHeight + gap * 2 - window.innerHeight;
+      setIndexTop(over > 0 ? gap - over : undefined);
+      setIndexH(el.offsetHeight);
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    window.addEventListener("resize", fit);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", fit);
+    };
+  }, []);
+  const stageRef = useRef<HTMLDivElement>(null);
+  /** Where the menu sat on screen when a project was picked, and whether the reader was scrolled into the old project. */
+  const pick = useRef<{ menuTop: number; scrolledIn: boolean } | null>(null);
+  /** Switch project without moving the menu. The new project starts level with the menu if the reader had scrolled into the old one. */
+  const selectProject = (id: ExhibitId) => {
+    const menu = indexRef.current?.getBoundingClientRect().top;
+    const stage = stageRef.current?.getBoundingClientRect().top;
+    if (menu !== undefined && stage !== undefined) pick.current = { menuTop: menu, scrolledIn: stage < menu - 1 };
+    setActiveId(id);
+  };
+  useLayoutEffect(() => {
+    const p = pick.current;
+    pick.current = null;
+    const menu = indexRef.current;
+    const stage = stageRef.current;
+    if (!p || !menu || !stage) return;
+    const jump = (by: number) => window.scrollTo({ top: window.scrollY + by, behavior: "instant" });
+    if (p.scrolledIn) jump(stage.getBoundingClientRect().top - p.menuTop);
+    // If the new project changed how far the menu is pushed, scroll it back to where it was.
+    for (let i = 0; i < 3; i++) {
+      const d = menu.getBoundingClientRect().top - p.menuTop;
+      if (Math.abs(d) < 1) break;
+      jump(d);
+    }
+  }, [activeId]);
+  const activePreAi = PRE_AI_PROJECTS.find((p) => p.id === activeId && p.id !== "xitplan" && p.id !== "mehna" && p.id !== "family-platform");
 
   // Client reviews expansion
   const [showAllReviews, setShowAllReviews] = useState(false);
@@ -194,48 +480,29 @@ export function PortfolioHome() {
       {/* ================================================================= */}
       <header className="bg-[#0E292E] text-[#F4F8F7]">
         <div className="w-[min(90%,82rem)] mx-auto">
-          <div className="flex flex-wrap justify-between items-center gap-4 py-5 border-b border-white/15 text-[0.875rem]">
-            <span className="font-medium text-white/90">Independent practice</span>
-            <nav aria-label="Main navigation" className="flex flex-wrap gap-7 sm:gap-11 text-white/80">
-              <a href="#work" className="hover:text-white transition-colors">
-                Work
-              </a>
-              <a href="#experience" className="hover:text-white transition-colors">
-                Experience
-              </a>
-              <a href="#reviews" className="hover:text-white transition-colors">
-                Reviews
-              </a>
-              <a href="#contact" className="hover:text-white transition-colors">
-                Contact
-              </a>
-              <a
-                href={PROFILE.resumePath}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 -my-2 h-10 px-5 rounded-xl bg-white text-[#0E292E] font-semibold hover:bg-[#7CF0C8] transition-colors"
-              >
-                Resume
-              </a>
-            </nav>
+          <div className="flex flex-wrap justify-between items-center gap-x-8 gap-y-4 py-5 border-b border-white/15 text-[0.875rem]">
+            <a href="/" className="font-semibold text-[0.95rem] tracking-[-0.01em] text-white hover:text-[#7CF0C8] transition-colors">
+              ship<span className="text-[#7CF0C8]">ai</span>with.me
+            </a>
+            <SiteNav />
           </div>
 
-          <h1 className="font-bold text-[clamp(3.2rem,11vw,10rem)] leading-[0.95] tracking-[-0.045em] py-[clamp(1.75rem,3.6vw,3.4rem)] -ml-[0.03em]">
-            Faizul Hassan
-          </h1>
+          {/* The name runs the full width of the header, edge to edge. */}
+          <div className="[container-type:inline-size]">
+            <h1 className="font-bold text-[16cqw] leading-[0.9] tracking-[-0.045em] whitespace-nowrap pt-[clamp(1.5rem,3.2vw,3rem)] pb-[clamp(1.25rem,2.6vw,2.5rem)] -ml-[0.04em]">
+              Faizul Hassan
+            </h1>
+          </div>
 
-          <div className="grid md:grid-cols-[1fr_1.65fr_auto] gap-5 md:gap-10 items-end border-t border-white/15 pt-5 pb-8">
-            <p className="font-medium text-[clamp(1.05rem,1.45vw,1.3rem)] leading-[1.28] tracking-[-0.02em]">
-              AI Product Builder
+          <div className="flex flex-wrap justify-between items-end gap-x-10 gap-y-4 border-t border-white/15 pt-5 pb-9">
+            <p className="font-medium text-[clamp(1.15rem,1.7vw,1.5rem)] leading-[1.2] tracking-[-0.02em]">
+              AI Product Designer
               <br />
-              &amp; Product Designer
+              &amp; Design Engineer
             </p>
-            <p className="max-w-[40ch] text-[clamp(0.98rem,1.2vw,1.12rem)] leading-[1.48] text-[#B7CCD0]">
-              Ten years of product and visual craft — now building software where AI agents handle
-              routine operations and humans own the final decision.
-            </p>
-            <p className="text-[0.85rem] text-[#98B3B8] whitespace-nowrap">
-              Rawalpindi · Remote
+            <p className="max-w-[44ch] text-[clamp(0.98rem,1.2vw,1.12rem)] leading-[1.5] text-[#B7CCD0] md:text-right">
+              Ten years of product and visual craft. Now building software where AI agents handle
+              routine operations and people make the final call.
             </p>
           </div>
         </div>
@@ -251,7 +518,8 @@ export function PortfolioHome() {
           className="py-[clamp(3.5rem,6vw,6rem)] grid md:grid-cols-[minmax(13.5rem,0.72fr)_minmax(0,1.95fr)] gap-12 md:gap-[clamp(3rem,6.5vw,6.5rem)] items-start"
         >
           {/* Sticky Left Index — Pure Typography, Zero Noise */}
-          <div className="md:sticky md:top-10">
+          <MobileWork />
+          <div ref={indexRef} className="max-md:hidden md:sticky transition-[top] duration-300" style={{ top: indexTop !== undefined ? indexTop : "2.5rem" }}>
             <h2 id="work-heading" className="text-[0.85rem] font-medium text-[#526468] mb-5">
               Selected work
             </h2>
@@ -263,7 +531,7 @@ export function PortfolioHome() {
                   <button
                     key={item.id}
                     type="button"
-                    onClick={() => setActiveId(item.id)}
+                    onClick={() => selectProject(item.id)}
                     aria-current={isCurrent ? "true" : undefined}
                     className={`w-full text-left rounded-2xl px-4 py-3.5 cursor-pointer group transition-colors ${
                       isCurrent ? "bg-[#0E292E] text-white" : "hover:bg-[#F3F6F5]"
@@ -297,7 +565,7 @@ export function PortfolioHome() {
                 >
                   <span className="flex items-baseline justify-between gap-3">
                     <span className="text-[clamp(1.35rem,2vw,1.9rem)] tracking-[-0.03em] leading-[1.15] text-[#526468] group-hover:text-[#0C1B1E]">
-                      Pre-AI era
+                      Designed by hand
                     </span>
                     <span
                       aria-hidden
@@ -309,7 +577,7 @@ export function PortfolioHome() {
                     </span>
                   </span>
                   <span className="block mt-1 text-[0.84rem] leading-[1.4] text-[#6B7E82]">
-                    Client and product work · 2014–24
+                    Client work before AI tools · 2016–25
                   </span>
                 </button>
 
@@ -321,7 +589,7 @@ export function PortfolioHome() {
                         <li key={p.id}>
                           <button
                             type="button"
-                            onClick={() => setActiveId(p.id)}
+                            onClick={() => selectProject(p.id)}
                             aria-current={isCurrent ? "true" : undefined}
                             className={`w-full flex items-baseline justify-between gap-3 text-left rounded-xl px-3.5 py-2.5 cursor-pointer transition-colors ${
                               isCurrent ? "bg-[#0E292E] text-white" : "text-[#2B3D41] hover:bg-[#F3F6F5]"
@@ -332,6 +600,7 @@ export function PortfolioHome() {
                             </span>
                             <span className={`text-[0.78rem] tabular-nums shrink-0 ${isCurrent ? "text-[#9AB6BB]" : "text-[#6B7E82]"}`}>
                               {p.year}
+                              {p.updated && <UpdatedMark updated={p.updated} short className={`ml-1.5 ${isCurrent ? "text-[#7CF0C8]" : "text-[#0E6B62]"}`} />}
                             </span>
                           </button>
                         </li>
@@ -343,20 +612,20 @@ export function PortfolioHome() {
             </nav>
           </div>
 
-          {/* Right Live Exhibit Stage — One Focal Point at a Time */}
-          <div className="min-w-0">
+          {/* Right Live Exhibit Stage — One Focal Point at a Time. Min height stops the page shrinking under the reader when a shorter project is picked. */}
+          <div ref={stageRef} className="max-md:hidden min-w-0 md:min-h-[var(--index-h)] [overflow-anchor:none]" style={{ "--index-h": `${indexH}px` } as React.CSSProperties}>
             {/* 1. GUESTNIX */}
             {activeId === "guestnix" && (
               <ProjectCard
-                meta={["AI product", "Short-term rentals", "2026", "Live"]}
+                meta={["AI product", "Short-term rentals", "Since 2025", "Private beta"]}
                 title="An AI property manager for short-term rentals"
                 summary="Eight AI agents handle guest messages, cleaning schedules and maintenance. Anything that matters, like a refund or a door code, waits for the manager to approve it."
                 cover="guestnix"
                 href="/projects/guestnix"
                 facts={[
-                  { label: "My role", value: "Creator and product lead: specs, UX, guardrails, built with AI coding agents" },
+                  { label: "My role", value: "Founder and designer: specs, UX, guardrails, built with AI coding agents" },
                   { label: "Proof", value: "1,100+ automated tests, 78+ agent eval cases, two security audits" },
-                  { label: "Status", value: "Live at guestnix.com" },
+                  { label: "Status", value: "Private beta, looking for first pilot properties. Product site live at guestnix.com" },
                 ]}
                 live={{ href: PROFILE.guestnixUrl, label: "guestnix.com", logo: "/images/guestnix/mark-ink.svg" }}
               />
@@ -371,7 +640,7 @@ export function PortfolioHome() {
                 cover="musawwir"
                 href="/projects/musawwir-ai"
                 facts={[
-                  { label: "My role", value: "Founder: product, AI pipeline, design and build" },
+                  { label: "My role", value: "Founder and designer: product, AI pipeline, design and build" },
                   { label: "Proof", value: "Live beta, 12-tool MCP connector, critic that scores every design" },
                   { label: "Status", value: "Live beta at musawwir.app" },
                 ]}
@@ -400,30 +669,41 @@ export function PortfolioHome() {
               />
             )}
 
-            {/* 4. PRODUCT UI (four smaller client projects, no case-study pages) */}
-            {activeId === "product-ui" && (
+            {/* MEHNA (Arabic RTL concept, a visual tile with no case study) */}
+            {activeId === "family-platform" && (
               <article>
                 <div className="flex flex-wrap gap-x-2 text-[0.82rem] font-medium text-[#526468] border border-[#DCE4E3] rounded-2xl px-4 sm:px-5 py-3">
-                  <span>Web &amp; industrial UI</span>
+                  <span>Family management platform</span>
                   <span aria-hidden className="text-[#B8C6C4]">·</span>
-                  <span>Four client projects</span>
+                  <span>2023–25</span>
                   <span aria-hidden className="text-[#B8C6C4]">·</span>
-                  <span>2020–21</span>
+                  <span>Under NDA</span>
+                </div>
+                <div className="mt-6 rounded-2xl overflow-hidden">
+                  <NdaTile large />
                 </div>
                 <p className="mt-6 max-w-[62ch] text-[1.04rem] leading-[1.65] text-[#2B3D41]">
-                  Freelance UI and UX for data-heavy web apps and an industrial touch screen. Smaller projects, so no case studies, just what each one was.
+                  {PRE_AI_PROJECTS.find((p) => p.id === "family-platform")!.summary}
                 </p>
-                <div className="mt-8 space-y-12">
-                  {PRODUCT_UI.map((p) => (
-                    <section key={p.title}>
-                      <ProjectCover id={p.cover} />
-                      <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                        <p className="max-w-[56ch] text-[0.98rem] leading-[1.6] text-[#2B3D41]">{p.text}</p>
-                        <span className="text-[0.84rem] text-[#526468]">
-                          {p.kind} · <span className="tabular-nums">{p.year}</span>
-                        </span>
-                      </div>
-                    </section>
+              </article>
+            )}
+
+            {activeId === "mehna" && (
+              <article>
+                <div className="flex flex-wrap gap-x-2 text-[0.82rem] font-medium text-[#526468] border border-[#DCE4E3] rounded-2xl px-4 sm:px-5 py-3">
+                  <span>Arabic app concept</span>
+                  <span aria-hidden className="text-[#B8C6C4]">·</span>
+                  <span>Right to left</span>
+                  <span aria-hidden className="text-[#B8C6C4]">·</span>
+                  <span>2022</span>
+                </div>
+                <img src="/images/mehna/mockup.webp" alt="Mehna Arabic home screens on three phones" width={1600} height={1200} loading="lazy" className="mt-6 block w-full h-auto rounded-2xl" />
+                <p className="mt-6 max-w-[62ch] text-[1.04rem] leading-[1.65] text-[#2B3D41]">
+                  Home screens for Mehna, an Arabic marketplace for home services and courses. Three right-to-left directions, with Arabic type, service categories and pro profiles laid out for an Arabic reader from the start.
+                </p>
+                <div dir="rtl" className="mt-6 grid grid-cols-3 gap-3 sm:gap-5 rounded-2xl bg-[#F3F6F5] p-4 sm:p-6">
+                  {["home-1", "home-2", "home-3"].map((n, i) => (
+                    <img key={n} src={`/images/mehna/${n}.webp`} alt={`Mehna home screen, direction ${i + 1}`} width={375} height={812} loading="lazy" className="block w-full h-auto rounded-[1.1rem] border border-[#DCE4E3] bg-white" />
                   ))}
                 </div>
               </article>
@@ -432,11 +712,13 @@ export function PortfolioHome() {
             {/* 5. OTHER PRE-AI PROJECTS */}
             {activePreAi && (
               <ProjectCard
-                meta={[activePreAi.kind, activePreAi.year]}
+                meta={[activePreAi.kind, activePreAi.year, ...(activePreAi.live ? ["Live"] : [])]}
+                updated={activePreAi.updated}
                 title={activePreAi.title}
                 summary={activePreAi.summary}
                 cover={activePreAi.cover!}
                 href={activePreAi.href}
+                live={activePreAi.live}
               />
             )}
           </div>
@@ -501,7 +783,7 @@ export function PortfolioHome() {
 
           <div className="flex flex-col items-start gap-5">
             {(() => {
-              const first = wpData.testimonials[0];
+              const first = REVIEWS[0];
               const { name, role } = splitName(first.name);
               return (
                 <figure className="m-0 w-full bg-[#0E292E] text-[#F4F8F7] p-7 sm:p-10 rounded-2xl">
@@ -512,7 +794,7 @@ export function PortfolioHome() {
                     className="m-0 mt-4 text-[clamp(1.2rem,1.8vw,1.55rem)] leading-[1.45] text-white max-w-[48ch]"
                     style={{ fontFamily: SERIF }}
                   >
-                    {first.text}
+                    {tidy(first.text)}
                   </blockquote>
                   <figcaption className="mt-7 pt-5 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
                     <span>
@@ -528,7 +810,7 @@ export function PortfolioHome() {
             })()}
 
             <div className="w-full grid sm:grid-cols-2 gap-5">
-              {wpData.testimonials
+              {REVIEWS
                 .slice(1, showAllReviews ? undefined : 5)
                 .map((rev, i) => {
                   const { name, role } = splitName(rev.name);
@@ -557,7 +839,7 @@ export function PortfolioHome() {
                 })}
             </div>
 
-            {wpData.testimonials.length > 5 && (
+            {REVIEWS.length > 5 && (
               <button
                 type="button"
                 onClick={() => setShowAllReviews((v) => !v)}
@@ -601,17 +883,21 @@ export function PortfolioHome() {
             <p className="max-w-[52ch] text-[1rem] leading-[1.55] text-[#2B3D41]">
               {PROFILE.availability}
             </p>
-            <div className="flex flex-wrap gap-3 pt-2">
-              <EmailLink className={BTN_PRIMARY}>
+            <div className="flex flex-wrap gap-x-7 gap-y-3 pt-3">
+              <EmailLink className="lnk lnk-go">
                 Email me
               </EmailLink>
-              <a href={PROFILE.resumePath} target="_blank" rel="noopener noreferrer" className={BTN_GHOST}>
+              <a href={PROFILE.resumePath} target="_blank" rel="noopener noreferrer" className="lnk">
                 Resume (PDF)
               </a>
-              <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" className={BTN_GHOST}>
+              <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" className="lnk">
                 LinkedIn
               </a>
-              <a href={PROFILE.guestnixUrl} target="_blank" rel="noopener noreferrer" className={BTN_LIVE}> guestnix.com
+              <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" className="lnk">
+                GitHub
+              </a>
+              <a href={PROFILE.guestnixUrl} target="_blank" rel="noopener noreferrer" className="lnk">
+                guestnix.com
               </a>
             </div>
           </div>

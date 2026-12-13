@@ -11,6 +11,7 @@ export function StageHeader({
   lead,
   meta,
   links = [],
+  clip,
   art,
   next,
 }: {
@@ -19,6 +20,8 @@ export function StageHeader({
   lead: string;
   meta: MetaItem[];
   links?: { href: string; label: string }[];
+  /** Looping clip on a black background, shown under the links and blended into the header. */
+  clip?: { src: string; poster: string };
   art: HeaderArt;
   next: NavProject;
 }) {
@@ -35,13 +38,16 @@ export function StageHeader({
           </span>
           <ArrowRight aria-hidden />
         </Link>
-        <a
-          href={PROFILE.resumePath}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center -my-2 h-10 px-5 rounded-xl bg-white text-[#0E292E] font-semibold hover:bg-[#7CF0C8] transition-colors"
-        >
-          Resume
+        <span className="max-sm:hidden mr-4">
+          <a href={PROFILE.resumePath} target="_blank" rel="noopener noreferrer" className="cs-link">
+            Resume
+          </a>
+        </span>
+        <a href={PROFILE.processPath} target="_blank" rel="noopener noreferrer" title="How I design AI products (PDF)" className="lnk lnk-hi -my-2">
+          <span aria-hidden className="rounded-[3px] bg-[#0E292E] px-1.5 py-[3px] text-[0.66rem] font-bold leading-none tracking-[0.05em] text-[#7CF0C8]">PDF</span>
+          <span className="sm:hidden">My process</span>
+          <span className="max-sm:hidden">How I design AI products</span>
+          <span className="sr-only"> (PDF)</span>
         </a>
       </div>
 
@@ -49,7 +55,7 @@ export function StageHeader({
         <div className="cs-text">
           <div className="text-[0.85rem] text-[#9AB6BB]">{kicker}</div>
           <h1 data-size={size}>{title}</h1>
-          <p>{lead}</p>
+          {size !== "long" && <p>{lead}</p>}
           {links.length > 0 && (
             <div className="flex flex-wrap gap-3 mt-7">
               {links.map((l, i) => (
@@ -69,6 +75,7 @@ export function StageHeader({
               ))}
             </div>
           )}
+          {clip && <video src={clip.src} poster={clip.poster} className="cs-clip" autoPlay muted loop playsInline aria-hidden />}
         </div>
         <div className="cs-art" data-count={art.shots.length} aria-hidden="true">
           {art.shots.map((src) => (
@@ -78,6 +85,11 @@ export function StageHeader({
       </div>
 
       <div className="cs-facts">
+        {size === "long" && (
+          <p className="cs-facts-lead">
+            <span>{lead}</span>
+          </p>
+        )}
         <dl style={{ ["--cols" as string]: meta.length }}>
           {meta.map((m) => (
             <div key={m.label}>

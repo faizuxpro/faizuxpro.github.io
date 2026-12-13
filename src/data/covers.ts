@@ -11,13 +11,17 @@ export type Cover = {
   shots: string[];
   /**
    * bleed: runs off the right and bottom edges. wide: runs off the right edge only.
+   * cutout: transparent artwork standing on the bottom edge, shown whole.
    * small: inset, for low-resolution screenshots that would blur if enlarged.
+   * wall: a wide grid of logo cards with its own spacing, no shadow.
    */
-  layout: "bleed" | "wide" | "small" | "phones";
+  layout: "bleed" | "wide" | "cutout" | "small" | "phones" | "wall";
   /** object-position, when the left edge is not the best part to keep. */
   focus?: string;
   /** Cut-out strip sitting on the top edge of the screenshot. */
   topper?: string;
+  /** Looping clip for the topper strip, on a black background (blended into the cover). topper is its poster. */
+  topperVideo?: string;
 };
 
 export const COVERS = {
@@ -29,7 +33,8 @@ export const COVERS = {
     alt: "Guestnix Inbox with a drafted guest reply waiting for approval",
     shots: ["/images/guestnix/screens/inbox.webp"],
     layout: "bleed",
-    topper: "/images/guestnix/crew-line.webp",
+    topper: "/images/guestnix/crew-line-poster.webp",
+    topperVideo: "/images/guestnix/crew-line.mp4",
   },
   musawwir: {
     logo: "/images/musawwir/mark.svg",
@@ -63,63 +68,39 @@ export const COVERS = {
     sub: "UI, icon and presentation\ndesign for manufacturers",
     alt: "Gameplan 3D factory floor planner",
     shots: ["/images/gameplan/screen-1.webp"],
-    layout: "wide",
+    layout: "bleed",
   },
   "schedule-us": {
     name: "Schedule Us",
     headline: "Find a time\nthat works for\neveryone.",
     sub: "Group scheduling\nfor mobile and web",
-    alt: "Schedule Us mobile screens",
-    shots: ["/images/schedule-us/featured.webp"],
-    layout: "bleed",
+    alt: "Schedule Us welcome, events dashboard, new event and confirmation screens",
+    shots: ["m-home", "m-dashboard", "m-step-1", "m-step-5"].map((n) => `/images/schedule-us/cs/${n}.webp`),
+    layout: "phones",
   },
   innervrse: {
     name: "InnerVRse",
     headline: "A calm place,\nright in the\nbrowser.",
     sub: "A browser-based VR\nrelaxation experience",
-    alt: "InnerVRse scene picker in virtual reality",
-    shots: ["/images/innervrse/ui.webp"],
-    layout: "wide",
+    alt: "A person in a VR headset using the InnerVRse landscape picker and sound mixer",
+    shots: ["/images/innervrse/cover-headset.webp"],
+    layout: "cutout",
   },
   identity: {
     name: "Identity Systems",
     headline: "55+ brand\nmarks and\nidentities.",
     sub: "Logos and visual identities\nfor clients worldwide",
-    alt: "Business cards showing a selection of logos",
-    shots: ["/images/identity/collage.webp"],
-    layout: "bleed",
-  },
-  "noah-portal": {
-    name: "NOAH Portal",
-    headline: "Inventory and\nspend, in\none view.",
-    sub: "Procurement and inventory\nweb app",
-    alt: "NOAH Portal item table and spend chart",
-    shots: ["/images/noah-portal.jpg"],
-    layout: "small",
-  },
-  "gas-detection": {
-    name: "Gas Detection HMI",
-    headline: "Sensor status\nyou can read\nat a glance.",
-    sub: "Touch interface for an\nindustrial gas-detection system",
-    alt: "Gas detection touch screen with colour-coded sensor states",
-    shots: ["/images/gas-detector.jpg"],
-    layout: "small",
+    alt: "A wall of client logos, including Aleena, Amal, Hiro, ViperTec and Happy Tummy",
+    shots: ["/images/identity/logo-wall.webp"],
+    layout: "wall",
   },
   tff: {
     name: "Technology for the Future",
-    headline: "Students and\nsponsors,\none portal.",
-    sub: "Accessible web portal with\na gamified milestone system",
-    alt: "Technology for the Future achievement screen",
-    shots: ["/images/tff-screen.jpg"],
-    layout: "small",
-  },
-  "network-qualifications": {
-    name: "Network Service Qualifications",
-    headline: "Lots of rows,\nstill\nreadable.",
-    sub: "Enterprise telecom\ndata-table tool",
-    alt: "Service qualifications table with status badges",
-    shots: ["/images/service-portal.jpg"],
-    layout: "small",
+    headline: "Keys that\nopen doors\nto mentors.",
+    sub: "Gamified mentoring app,\nmobile and desktop",
+    alt: "WUV desktop dashboard with dream cards, hero army and share-to-earn panel",
+    shots: ["/images/tff/dashboard.webp"],
+    layout: "bleed",
   },
 } satisfies Record<string, Cover>;
 

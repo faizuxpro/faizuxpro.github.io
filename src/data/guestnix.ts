@@ -1,20 +1,16 @@
-/**
- * Guestnix case-study content. Facts are taken from the guestnix-os and guestnix-landing repositories
- * (README, PROGRESS.md build log, docs/plan, security audits, content/agents.ts) as of 2 Dec 2026.
- * Images are copied from guestnix-landing/public and guestnix-os/docs/mockups (read-only sources).
- */
+/** Guestnix case-study content. */
 
 const IMG = "/images/guestnix";
 
 export const GX = {
-  period: "Sep 2026 – present",
+  period: "2025 – present · Private beta",
   liveUrl: "https://guestnix.com",
   liveDisplay: "guestnix.com",
   lead: "A property management system run by eight AI specialists. The agents do the daily work; the manager decides what matters.",
   meta: [
     {
       label: "My role",
-      value: "Creator and product lead: specs, design direction, every ship-or-cut decision",
+      value: "Founder and designer: specs, design direction, every ship-or-cut decision",
     },
     {
       label: "How it was built",
@@ -24,15 +20,13 @@ export const GX = {
       label: "Stack",
       value: "Next.js, Supabase, an always-on agent worker, Channex for Airbnb, Booking.com, Vrbo and Expedia",
     },
-    { label: "Status", value: "Running on staging since 1 Nov 2026 · product site live" },
+    { label: "Status", value: "Private beta: demo sign-ups open, looking for the first pilot properties" },
   ],
   stats: [
     { value: "8", label: "AI specialists, each with its own area" },
     { value: "24", label: "Written specs before and during the build" },
-    { value: "1,100+", label: "Automated tests in 160 test files" },
     { value: "78+", label: "Agent evaluation cases" },
     { value: "2", label: "Security audits before launch" },
-    { value: "261", label: "Commits in eight weeks" },
   ],
   images: {
     cover: "/images/covers/guestnix.webp",
@@ -174,10 +168,6 @@ export const GX_LESSONS = [
   {
     title: "Evals before features",
     text: "A saved baseline across 78+ evaluation cases gives every prompt or model change a number to beat.",
-  },
-  {
-    title: "Say what's done, honestly",
-    text: "The build log marks a phase done only when its checks passed, and records what could not be verified yet.",
   },
 ];
 

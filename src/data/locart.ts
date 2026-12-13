@@ -7,7 +7,7 @@
 const IMG = "/images/locart";
 
 export const LA = {
-  year: "2024",
+  year: "2021–24",
   lead: "A booking app for a loc salon that is also a school, a shop and a members' club: services, classes, merch and rewards behind one home screen, plus a studio side for the team.",
   note: "Designed from scratch for the client. Their software agency built the Android app from these designs. Names, prices and card numbers in the screens are placeholders.",
   meta: [
