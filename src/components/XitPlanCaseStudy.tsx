@@ -1,4 +1,4 @@
-import { Layers, MonitorSmartphone, PenTool, Rocket } from "lucide-react";
+import { ArrowUpRight, Layers, MonitorSmartphone, PenTool, Rocket } from "lucide-react";
 import { CaseTracker } from "@/components/case/CaseTracker";
 import { Figure } from "@/components/case/Media";
 import { PhoneCarousel } from "@/components/case/PhoneCarousel";
@@ -159,6 +159,15 @@ export function XitPlanCaseStudy({
                   the Hook Model's variable reward, daily goals as gentle nudges.
                 </p>
                 <p className="text-[0.92rem] leading-[1.8] text-[#2B3D41] mt-6">{XP.principles.join(" · ")}</p>
+                <a
+                  href="https://docs.google.com/document/d/1mWHXd2qAXbA9ySkSdDSibdSja49F8Oe2hqgzDg5sL7A/edit?usp=sharing"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6 inline-flex items-center gap-2 h-10 px-4 rounded-full bg-white border border-[#C9D6D4] text-[#0E292E] text-[0.88rem] font-semibold hover:border-[#0E292E] transition-colors"
+                >
+                  Read the full principles doc
+                  <ArrowUpRight className="w-4 h-4 text-[#6B7E82]" strokeWidth={2} aria-hidden />
+                </a>
               </div>
               <div className="bg-white p-6 border border-[#DCE4E3] flex justify-center rounded-2xl">
                 <img src={XP.images.hook} alt="The Hook Model: trigger, action, variable reward, investment" className="block w-full max-w-[22rem] h-auto" loading="lazy" />

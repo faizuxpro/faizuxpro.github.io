@@ -38,7 +38,7 @@ export function MusawwirCaseStudy({ prevProject, nextProject }: { prevProject: N
       <StageHeader
         next={nextProject}
         title="Musawwir AI"
-        kicker={`Case study · AI product · ${MW.year} · Solo founder`}
+        kicker={`Case study · AI product · ${MW.year} · Founder`}
         lead={MW.lead}
         art={headerArt("musawwir")}
         links={MW.links}
@@ -176,17 +176,6 @@ export function MusawwirCaseStudy({ prevProject, nextProject }: { prevProject: N
             <Figure item={{ src: "/images/musawwir/agent-timeline-top.jpg", alt: "Agent steps listed in the studio panel", caption: "A real run, step by step." }} frame="board" className="max-w-[26rem] md:justify-self-end w-full" />
           </div>
 
-          <div className="mt-16">
-            <Figure
-              item={{
-                src: "/images/musawwir/draft-vs-polished.jpg",
-                alt: "First draft scored 6 out of 10 next to the revised version scored 8 out of 10",
-                caption:
-                  "A real run for a Riyadh restaurant's iftar offer. The first render scored 6/10: the text overflowed and the photo got lost. After seeing its own render and the critic's notes, the art director redid it for 8/10. A redo only replaces the draft if it scores higher.",
-              }}
-              frame="board"
-            />
-          </div>
         </section>
 
         {/* ============================ DESIGNS ============================ */}
@@ -333,7 +322,7 @@ export function MusawwirCaseStudy({ prevProject, nextProject }: { prevProject: N
           </ol>
         </section>
       </main>
-      <CaseNav prev={prevProject} next={nextProject} />
+      <CaseNav prev={prevProject} next={nextProject} links={MW.links} />
     </CaseShell>
   );
 }

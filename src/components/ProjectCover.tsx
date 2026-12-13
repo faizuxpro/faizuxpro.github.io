@@ -12,7 +12,11 @@ export function ProjectCover({ id }: { id: CoverId }) {
           <p className="pc-sub">{c.sub}</p>
         </div>
         <div className={`pc-shot pc-${c.layout}`}>
-          {c.topper && <img src={c.topper} alt="" className="pc-topper" />}
+          {c.topperVideo ? (
+            <video src={c.topperVideo} poster={c.topper} className="pc-topper pc-topper-video" autoPlay muted loop playsInline aria-hidden />
+          ) : (
+            c.topper && <img src={c.topper} alt="" className="pc-topper" />
+          )}
           {c.shots.map((src, i) => (
             <img key={src} src={src} alt={i === 0 ? c.alt : ""} className="pc-img" style={c.focus ? { objectPosition: c.focus } : undefined} />
           ))}

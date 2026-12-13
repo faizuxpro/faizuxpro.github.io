@@ -1,13 +1,13 @@
-/** Content for the Musawwir AI case study (route /projects/urducanvas, also /projects/musawwir-ai). */
+/** Content for the Musawwir AI case study (route /projects/musawwir-ai; the old /projects/urducanvas address still works). */
 
 const m = (file: string) => `/images/musawwir/${file}`;
 
 export const MW = {
   year: "2023–26",
   lead:
-    "Musawwir turns one sentence into an Arabic social post, or a whole campaign, that you can still edit layer by layer. It's my third go at better design tools for right-to-left languages, after an Urdu editor with thousands of users and a fine-tuning experiment that failed usefully.",
+    "Musawwir turns one sentence into an Arabic social post or a whole campaign, editable layer by layer.",
   meta: [
-    { label: "Role", value: "Solo founder: product, AI pipeline, UX, build" },
+    { label: "Role", value: "Founder and designer: product, AI pipeline, UX, build" },
     { label: "For", value: "Small businesses in the Gulf posting in Arabic" },
     { label: "Built with", value: "Next.js, FastAPI, PydanticAI, FLUX, Supabase" },
     { label: "Status", value: "Free public beta, plus a Claude connector" },

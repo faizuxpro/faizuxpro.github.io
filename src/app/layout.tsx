@@ -61,15 +61,17 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://shipaiwith.me"),
-  title: "Faizul Hassan — AI Product Builder & Product Designer",
+  title: "Faizul Hassan — AI Product Designer & Design Engineer",
   description:
     "Ten years of product and visual design craft; now conceiving, specifying, and shipping AI-native software products from 0 to 1.",
   openGraph: {
-    title: "Faizul Hassan — AI Product Builder & Product Designer",
+    title: "Faizul Hassan — AI Product Designer & Design Engineer",
     description:
-      "Creator of GuestNix and UrduCanvas. Ten years of UX/UI and product craft, shipping human-in-the-loop AI systems.",
+      "Founder and designer of Guestnix and Musawwir AI. Ten years of UX/UI and product craft, shipping human-in-the-loop AI products.",
     type: "website",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Faizul Hassan, AI Product Designer & Design Engineer" }],
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({

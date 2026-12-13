@@ -150,6 +150,7 @@ export function GuestnixCaseStudy({
         lead={GX.lead}
         art={headerArt("guestnix")}
         links={[{ href: GX.liveUrl, label: GX.liveDisplay }]}
+        clip={{ src: "/images/guestnix/crew-line.mp4", poster: "/images/guestnix/crew-line-poster.webp" }}
         meta={[
           { icon: Target, label: GX.meta[0].label, value: GX.meta[0].value },
           { icon: Bot, label: GX.meta[1].label, value: GX.meta[1].value },
@@ -188,7 +189,7 @@ export function GuestnixCaseStudy({
 
         {/* ============================ NUMBERS ============================ */}
         <section className={`${WRAP} py-12 sm:py-14 border-b border-[#DCE4E3]`}>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-x-6 gap-y-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-8">
             {GX.stats.map((s) => (
               <div key={s.label}>
                 <div className="text-[clamp(1.9rem,3vw,2.6rem)] font-semibold tracking-[-0.04em] leading-none">
@@ -481,8 +482,7 @@ export function GuestnixCaseStudy({
               {[
                 ["Requirements first", "24 written specs, from scope and data model to the agent harness and every screen."],
                 ["Mock up, then build", "Every visible change was approved as a clickable mockup before the agents touched the app."],
-                ["Done means used", "A feature counted as done only after I used it in the running app with real data."],
-                ["No silent cuts", "Each phase listed what it would do and, afterwards, what was simplified."],
+                ["Done means used", "A feature counted as done only after I had used it end to end in the running app."],
               ].map(([t, d]) => (
                 <li key={t} className="py-4">
                   <div className="font-semibold text-[0.98rem]">{t}</div>
@@ -493,18 +493,8 @@ export function GuestnixCaseStudy({
           </div>
 
           <div>
-            <Eyebrow>Build log, 2026</Eyebrow>
-            <ol className="list-none p-0 m-0 mt-6 relative border-l border-[#CFDAD8] ml-1.5 space-y-7">
-              {GX_BUILD_LOG.map((e) => (
-                <li key={e.date} className="pl-6 relative">
-                  <span className="absolute -left-[5px] top-1.5 w-[9px] h-[9px] rounded-full bg-[var(--accent)]" />
-                  <div className="text-[0.82rem] font-semibold text-[var(--accent)] tabular-nums">{e.date}</div>
-                  <p className="text-[0.95rem] leading-[1.55] text-[#2B3D41] mt-1">{e.text}</p>
-                </li>
-              ))}
-            </ol>
 
-            <div className="mt-12 bg-[#0E292E] text-[#F4F8F7] p-7 rounded-2xl">
+            <div className="bg-[#0E292E] text-[#F4F8F7] p-7 rounded-2xl">
               <div className="text-[0.8rem] text-[#9AB6BB]">What I learned</div>
               <ul className="list-none p-0 m-0 mt-4 space-y-5">
                 {GX_LESSONS.map((l) => (

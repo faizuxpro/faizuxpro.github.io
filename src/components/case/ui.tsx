@@ -145,9 +145,43 @@ export function Pull({ text, author, role }: { text: string; author: string; rol
   );
 }
 
-/** Closing band: the next case study, large, then previous and home. */
-export function CaseNav({ prev, next }: { prev: NavProject; next: NavProject }) {
+/** Closing band: the project's own links (if any), then the next case study, large, then previous and home. */
+export function CaseNav({
+  prev,
+  next,
+  links = [],
+}: {
+  prev: NavProject;
+  next: NavProject;
+  /** Same links as the header, repeated here so readers don't scroll back up for them. */
+  links?: { href: string; label: string }[];
+}) {
   return (
+    <>
+      {links.length > 0 && (
+        <section aria-label="Project links" className="cn-try">
+          <div className={`${WRAP} flex flex-wrap items-center justify-between gap-6`}>
+            <h2 className="text-[clamp(1.5rem,2.6vw,2.1rem)] font-semibold tracking-[-0.03em] text-[#0C1B1E]">See it for yourself</h2>
+            <div className="flex flex-wrap gap-3">
+              {links.map((l, i) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center h-12 px-6 rounded-xl text-[0.95rem] font-semibold transition-colors ${
+                    i === 0
+                      ? "bg-[#0E6B62] text-white hover:bg-[#0E292E]"
+                      : "border-[1.5px] border-[#0E292E] text-[#0E292E] hover:bg-[#0E292E] hover:text-white"
+                  }`}
+                >
+                  {l.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
     <nav aria-label="More projects" className="cn">
       <div className={WRAP}>
         <Link href={`/projects/${next.slug}`} className="cn-next">
@@ -168,5 +202,6 @@ export function CaseNav({ prev, next }: { prev: NavProject; next: NavProject }) 
         </div>
       </div>
     </nav>
+    </>
   );
 }

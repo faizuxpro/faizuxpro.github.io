@@ -119,7 +119,7 @@ export function ProjectCaseStudy({ work, prev, next }: { work: Work; prev: NavPr
         ))}
         <div className="h-16" />
       </main>
-      <CaseNav prev={prev} next={next} />
+      <CaseNav prev={prev} next={next} links={p.links} />
     </CaseShell>
   );
 }
